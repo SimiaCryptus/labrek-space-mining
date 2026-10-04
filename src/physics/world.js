@@ -1,46 +1,56 @@
-// World state and step pipeline (physics.md §A.9). Implemented so far: steps 0, 3 (mass props),
-// 6 (clusters + particles). Gravity, contacts, stress, topology and thermal slot in as they land.
-// External forces: accumulate into c.F / c.T (frame coords, torque about X) or particles.a before
-// calling step(); accumulators are cleared at the end of the step.
+// World state and step pipeline (physics.md §A.9), stages implemented so far:
+//   mass props → re-base Ω → forces (gravity, inputs) → particles → clusters → advance frame.
+// The frame is advanced at the *end* of the step so that q_f always matches the coordinates
+// the state is expressed in while forces are being computed (inputs may use toFrame exactly).
+// Pending stages: contacts, stress, faces, topology, thermal (see tests/sim.test.js todos).
 import { makeParams } from './params.js';
 import { createMaterials } from './materials.js';
-import { createRng } from './rng.js';
 import { createVoxelPool } from './voxels.js';
 import { createFrame, advanceFrame, maybeRebase } from './frame.js';
+import { updateMassProps } from './clusters.js';
+import { clearForces, integrateClusters, applyForce } from './rigid.js';
 import { createParticlePool, stepParticles } from './particles.js';
-import { recomputeMassProps } from './clusters.js';
-import { integrateClusters } from './rigid.js';
-import { v3 } from './math.js';
+import { directGravity, accelAt } from './gravity/direct.js';
 
-export function createWorld(overrides = {}, opts = {}) {
+// Minimal face pool until faces.js lands (hash.js reads hi/alive/state/dmg).
+function faceStub() {
+  return { hi: 0, alive: new Uint8Array(0), state: new Uint8Array(0), dmg: new Float32Array(0) };
+}
+
+export function createWorld(overrides = {}, materialOverrides = {}) {
   const params = makeParams(overrides);
   return {
-    params,
-    mats: createMaterials(opts.materials || {}),
-    rng: createRng(opts.seed ?? 'labrek'),
-    tick: 0, time: 0,
-    frame: createFrame(params),
+    params, mats: createMaterials(materialOverrides), tick: 0,
+    frame: createFrame(params, params.Omega),
     voxels: createVoxelPool(params.vcap),
-    // faces.js pending (§B.3); empty stub keeps hashState and tooling stable
-    faces: { hi: 0, alive: new Uint8Array(0), state: new Uint8Array(0), dmg: new Float32Array(0) },
+    faces: faceStub(),
     particles: createParticlePool(params.particleCap),
-    clusters: [],
-    events: [],
-    escapedP: v3.create(), escapedM: 0, escapedE: 0, Eheat: 0,
+    clusters: [], events: [],
+    escaped: { P: new Float64Array(3), L: new Float64Array(3), K: 0, M: 0 },
   };
 }
 
-export function step(world) {
-  const p = world.params;
-  // 3. pending mass-property updates (before re-basing, which reads X)
-  for (const c of world.clusters) if (c.alive && c.massDirty) recomputeMassProps(world, c);
-  // 0. frame
-  if (p.Omega === null) maybeRebase(world);
-  advanceFrame(world.frame);
-  // 6. integrate
+// inputs: [{ cluster, F?: [3] (frame), at?: [3] (frame point), T?: [3] (frame torque) }],
+// applied in the given order.
+function applyInputs(world, inputs) {
+  for (const inp of inputs) {
+    const c = world.clusters[inp.cluster]; if (!c || !c.alive) continue;
+    if (inp.F) applyForce(c, inp.F, inp.at || null);
+    if (inp.T) { c.T[0] += inp.T[0]; c.T[1] += inp.T[1]; c.T[2] += inp.T[2]; }
+  }
+}
+
+export function emit(world, type, data = {}) { world.events.push({ tick: world.tick, type, ...data }); }
+
+export function step(world, inputs = null) {
+  for (const c of world.clusters) if (c.alive && c.massDirty) updateMassProps(world, c);
+  if (maybeRebase(world)) emit(world, 'rebase', { Om: [...world.frame.Om] });
+  clearForces(world);
+  const grav = world.params.gravity !== false;
+  if (grav) directGravity(world);
+  if (inputs) applyInputs(world, inputs);
+  stepParticles(world, grav ? accelAt : null);
   integrateClusters(world);
-  stepParticles(world);
-  for (const c of world.clusters) { v3.zero(c.F); v3.zero(c.T); }
+  advanceFrame(world.frame);
   world.tick++;
-  world.time = world.tick * p.dt; // no accumulated drift
 }

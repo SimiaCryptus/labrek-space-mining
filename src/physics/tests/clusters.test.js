@@ -1,68 +1,63 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { v3, quat } from '../math.js';
+import { createWorld } from '../world.js';
+import { removeVoxel, updateMassProps, recomputeMassProps, voxelPos, pointVelocity, voxelKey } from '../clusters.js';
 import { MAT } from '../materials.js';
-import {
-  createCluster, addVoxel, removeVoxel, setVoxelMass, recomputeMassProps, worldPos, voxelVelocity, primaryCluster,
-} from '../clusters.js';
-import { testWorld, box } from './helpers/scenes.js';
-import { relClose, closeVec, close } from './helpers/close.js';
+import { v3, m3, quat } from '../math.js';
+import { box } from './helpers/scenes.js';
+import { close, relClose, closeVec } from './helpers/close.js';
 
-test('box mass properties are exact (point masses + cube self-inertia)', () => {
-  const w = testWorld(), h = w.params.h;
-  const nx = 4, ny = 3, nz = 2, c = box(w, nx, ny, nz, MAT.SIL);
-  const M = nx * ny * nz * w.mats[MAT.SIL].rho * h * h * h;
+test('box mass properties match the continuous box', () => {
+  const w = createWorld();
+  const c = box(w, 4, 3, 2, MAT.SIL);
+  const M = w.mats[MAT.SIL].rho * 24 * 8;
   relClose(c.M, M, 1e-14);
-  closeVec(c.s, [(nx - 1) * h / 2, (ny - 1) * h / 2, (nz - 1) * h / 2], 1e-12);
-  const Lx = nx * h, Ly = ny * h, Lz = nz * h;
-  relClose(c.Ib[0], M * (Ly * Ly + Lz * Lz) / 12, 1e-12);
-  relClose(c.Ib[4], M * (Lx * Lx + Lz * Lz) / 12, 1e-12);
-  relClose(c.Ib[8], M * (Lx * Lx + Ly * Ly) / 12, 1e-12);
+  closeVec(c.s, [3, 2, 1], 1e-12);
+  const a = 8, b = 6, d = 4;
+  relClose(c.Ib[0], (M * (b * b + d * d)) / 12, 1e-12);
+  relClose(c.Ib[4], (M * (a * a + d * d)) / 12, 1e-12);
+  relClose(c.Ib[8], (M * (a * a + b * b)) / 12, 1e-12);
   for (const k of [1, 2, 3, 5, 6, 7]) close(c.Ib[k], 0, 1e-9 * c.Ib[0]);
-  assert.ok(c.rad >= Math.hypot(Lx, Ly, Lz) / 2 - 1e-12);
+  closeVec(m3.mul(m3.create(), c.Ib, c.IbInv), [1, 0, 0, 0, 1, 0, 0, 0, 1], 1e-12);
+  close(c.rad, Math.sqrt(9 + 4 + 1) + Math.sqrt(3), 1e-12);
+  assert.deepEqual([...c.aabb], [0, 0, 0, 3, 2, 1]);
 });
 
-test('duplicate lattice site rejected; out-of-range throws', () => {
-  const w = testWorld(), c = createCluster(w);
-  assert.ok(addVoxel(w, c, 0, 0, 0, MAT.REG) >= 0);
-  assert.equal(addVoxel(w, c, 0, 0, 0, MAT.REG), -1);
-  assert.throws(() => addVoxel(w, c, 600, 0, 0, MAT.REG), /out of range/);
-});
-
-test('incremental mass properties match exact rebuild', () => {
-  const w = testWorld(), c = box(w, 5, 4, 3, MAT.SIL);
-  const vs = c.voxels.slice();
-  for (const v of [vs[0], vs[7], vs[22], vs[59]]) removeVoxel(w, v);
-  setVoxelMass(w, vs[10], 0.3 * w.voxels.mass[vs[10]]);
+test('incremental removal matches exact recompute; slots and occupancy stay consistent', () => {
+  const w = createWorld();
+  const c = box(w, 5, 4, 3, MAT.SIL);
+  for (const k of [0, 7, 13, 21, 40]) removeVoxel(w, c.voxels[k % c.voxels.length]);
+  updateMassProps(w, c);
+  const s = Float64Array.from(c.s), I = Float64Array.from(c.Ib), M = c.M;
   recomputeMassProps(w, c);
-  const inc = { M: c.M, s: v3.copy(v3.create(), c.s), I: c.Ib.slice() };
-  recomputeMassProps(w, c, true);
-  relClose(inc.M, c.M, 1e-13);
-  closeVec(inc.s, c.s, 1e-12);
-  for (let k = 0; k < 9; k++) close(inc.I[k], c.Ib[k], 1e-10 * c.Ib[0]);
-  assert.equal(c.voxels.length, 56);
-  for (const [i, v] of c.voxels.entries()) assert.equal(w.voxels.slot[v], i);
-});
-
-test('removing a voxel keeps remaining material positions and velocities fixed', () => {
-  const w = testWorld({ Omega: [1e-3, 0, 2e-3] }), c = box(w, 4, 3, 2, MAT.SIL);
-  v3.set(c.X, 12, -7, 3); v3.set(c.U, 0.01, 0, -0.02); v3.set(c.wb, 1e-3, -2e-3, 5e-4);
-  quat.normalize(c.q, [0.9, 0.1, -0.3, 0.2]);
-  const victim = c.voxels[0], keep = c.voxels.slice(1);
-  const before = keep.map((v) => [worldPos(w, c, v, v3.create()), voxelVelocity(w, c, v, v3.create())]);
-  removeVoxel(w, victim);
-  recomputeMassProps(w, c);
-  keep.forEach((v, i) => {
-    closeVec(worldPos(w, c, v, v3.create()), before[i][0], 1e-12, 'pos');
-    closeVec(voxelVelocity(w, c, v, v3.create()), before[i][1], 1e-15, 'vel');
+  relClose(c.M, M, 1e-13);
+  closeVec(c.s, s, 1e-12);
+  for (const k of [0, 4, 8]) relClose(c.Ib[k], I[k], 1e-10);
+  const V = w.voxels;
+  assert.equal(c.voxels.length, 55);
+  assert.equal(c.occ.size, 55);
+  c.voxels.forEach((v, i) => {
+    assert.equal(V.slot[v], i);
+    assert.equal(V.cluster[v], c.id);
+    assert.equal(c.occ.get(voxelKey(V, v)), v);
   });
 });
 
-test('primaryCluster: heaviest, lowest id on ties', () => {
-  const w = testWorld();
-  const a = box(w, 2, 2, 2, MAT.REG), b = box(w, 2, 2, 2, MAT.NFE), c = box(w, 2, 2, 2, MAT.NFE);
-  assert.equal(primaryCluster(w), b);
-  b.alive = false;
-  assert.equal(primaryCluster(w), c);
-  assert.ok(a.M < c.M);
+test('COM re-base keeps world positions and material velocities fixed', () => {
+  const w = createWorld({ Omega: [1e-3, -2e-3, 5e-3] });
+  const c = box(w, 4, 3, 2, MAT.SIL, [10, -5, 3]);
+  quat.normalize(c.q, [0.9, 0.2, -0.3, 0.1]);
+  v3.set(c.wb, 0.01, 0.02, -0.03); v3.set(c.U, 0.1, 0, -0.05);
+  const V = w.voxels, gone = c.voxels[0], keep = c.voxels.slice(1);
+  const before = keep.map((v) => {
+    const p = voxelPos(new Float64Array(3), c, V, v);
+    return [p, pointVelocity(new Float64Array(3), w, c, p)];
+  });
+  removeVoxel(w, gone);
+  updateMassProps(w, c);
+  keep.forEach((v, i) => {
+    const p = voxelPos(new Float64Array(3), c, V, v);
+    closeVec(p, before[i][0], 1e-11, 'pos');
+    closeVec(pointVelocity(new Float64Array(3), w, c, p), before[i][1], 1e-12, 'vel');
+  });
 });

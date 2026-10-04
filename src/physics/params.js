@@ -4,7 +4,7 @@ export const DEFAULTS = Object.freeze({
   // resolution / time
   h: 2.0, ng: 2, dt: 1 / 60,
   // gravity
-  G: 6.674e-11, Gmult: 1,
+G: 6.674e-11, Gmult: 1, gravity: true, // gravity:false disables all gravity (tests, sandbox)
   Ngrid: 2000, Smax: 4, epsM: 0.005, marginCells: 2, gravityWorkQuantum: 4096,
   gradientOrder: 2,          // 2 | 4   (B.10 Q2: configurable)
   greenFunction: 'point',    // 'point' | 'integrated'

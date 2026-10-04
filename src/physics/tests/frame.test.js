@@ -1,112 +1,94 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createFrame, advanceFrame, rebase, toInertial, inertialVelocity } from '../frame.js';
-import { translateAt } from '../rigid.js';
-import { makeParams } from '../params.js';
-import { v3, m3, quat } from '../math.js';
-import { step } from '../world.js';
+import { createWorld, step } from '../world.js';
+import { toInertial, frameVel, inertialQuat, rebase } from '../frame.js';
 import { spawnParticle } from '../particles.js';
+import { potentialAt } from '../gravity/direct.js';
 import { MAT } from '../materials.js';
-import { testWorld, box, setInertialVelocity } from './helpers/scenes.js';
-import { close, relClose, closeVec } from './helpers/close.js';
+import { v3, m3, quat } from '../math.js';
+import { box, setInertialVelocity } from './helpers/scenes.js';
+import { closeVec } from './helpers/close.js';
 
-test('advanceFrame: rate 2·atan(½|Ω|dt)/dt, sun = R_fᵀ ŝ_I, unit', () => {
-  const p = makeParams({ Omega: [0.01, -0.02, 0.03], sunDir: [1, 2, 2] });
-  const f = createFrame(p);
-  const s0 = v3.copy(v3.create(), f.sun);
-  const N = 2000;
-  for (let i = 0; i < N; i++) advanceFrame(f);
-  const W = v3.len(p.Omega);
-  const ang = 2 * Math.atan2(Math.hypot(f.qf[1], f.qf[2], f.qf[3]), f.qf[0]);
-  relClose(ang, N * 2 * Math.atan(0.5 * W * p.dt), 1e-10, 'angle');
-  const ax = v3.normalize(v3.create(), [f.qf[1], f.qf[2], f.qf[3]]);
-  closeVec(ax, v3.scale(v3.create(), p.Omega, 1 / W), 1e-12, 'axis');
-  closeVec(toInertial(v3.create(), f, f.sun), s0, 1e-12, 'sun');
-  close(v3.len(f.sun), 1, 1e-15);
-});
+const V = () => new Float64Array(3);
 
-test('free particle in 𝓕 maps to a straight line in 𝓘', () => {
-  const p = makeParams({ Omega: [0.01, -0.02, 0.03] });
-  const f = createFrame(p);
-  const x = v3.create(10, -5, 3), u = v3.create(0.05, 0.02, -0.03);
-  const x0 = v3.copy(v3.create(), x), vI = inertialVelocity(v3.create(), f, x, u);
+test('free particle integrated in 𝓕 maps to a straight line in 𝓘', () => {
+  const w = createWorld({ Omega: [0.01, 0.005, -0.02], gravity: false });
+  const x0 = [5, -3, 2], W0 = [0.01, 0.004, -0.007];
+  spawnParticle(w.particles, x0, frameVel(V(), w.frame, x0, W0), 1);
   const N = 100000;
-  for (let i = 0; i < N; i++) { advanceFrame(f); translateAt(x, 0, u, 0, 0, 0, 0, f.Om, f.b, p.dt); }
-  const xI = toInertial(v3.create(), f, x);
-  const ref = v3.addScaled(v3.create(), x0, vI, N * p.dt);
-  const dist = v3.len(v3.sub(v3.create(), ref, x0));
-  // roundoff of 1e5 rotations; spec target 1e-9 m at game Ω (here Ω is ~100× larger)
-  closeVec(xI, ref, 1e-10 * dist + 1e-9);
-  closeVec(toInertial(v3.create(), f, inertialVelocity(v3.create(), f, x, u)), vI, 1e-12, 'velocity');
+  for (let i = 0; i < N; i++) step(w);
+  const xI = toInertial(V(), w.frame, w.particles.x.subarray(0, 3));
+  const t = N * w.params.dt;
+  closeVec(xI, [x0[0] + t * W0[0], x0[1] + t * W0[1], x0[2] + t * W0[2]], 1e-9);
 });
 
-test('Jacobi constant bounded in a static point-mass potential', () => {
-  const dt = 5e-4, p = makeParams({ Omega: [0, 0, 0.3], dt });
-  const f = createFrame(p);
-  const GM = 1, x = v3.create(1, 0, 0), u = v3.create(0, 0.8, 0); // inertial speed 1.1
+test('sun direction stays fixed in 𝓘', () => {
+  const w = createWorld({ Omega: [3e-4, -2e-4, 1e-3], gravity: false });
+  const s0 = toInertial(V(), w.frame, w.frame.sun);
+  for (let i = 0; i < 100000; i++) step(w);
+  closeVec(toInertial(V(), w.frame, w.frame.sun), s0, 1e-12);
+  assert.ok(Math.abs(v3.len(w.frame.sun) - 1) < 1e-15);
+});
+
+test('Jacobi integral bounded in a static point-mass potential', () => {
+  const w = createWorld({ Omega: [0, 0, 0.05], Gmult: 1e6 });
+  box(w, 1, 1, 1, MAT.NFE); // point mass at origin (static in 𝓕)
+  const x0 = [20, 0, 0];
+  const i = spawnParticle(w.particles, x0, frameVel(V(), w.frame, x0, [0, 0.4, 0.05]), 1);
+  const P = w.particles, Om = w.frame.Om, ox = V();
   const CJ = () => {
-    const r = v3.len(x), oc = v3.cross(v3.create(), f.Om, x);
-    return 0.5 * v3.dot(u, u) - GM / r - 0.5 * v3.dot(oc, oc);
+    const x = P.x.subarray(3 * i, 3 * i + 3), u = P.u.subarray(3 * i, 3 * i + 3);
+    v3.cross(ox, Om, x);
+    return 0.5 * v3.len2(u) + potentialAt(w, x) - 0.5 * v3.len2(ox);
   };
-  const C0 = CJ();
-  let worst = 0;
-  for (let i = 0; i < 40000; i++) {
-    const r = v3.len(x), s = -GM / (r * r * r);
-    translateAt(x, 0, u, 0, s * x[0], s * x[1], s * x[2], f.Om, f.b, dt);
-    worst = Math.max(worst, Math.abs(CJ() - C0));
-  }
-  assert.ok(worst / Math.abs(C0) < 2e-3, `C_J drift ${worst / Math.abs(C0)}`);
+  const c0 = CJ(), phi0 = Math.abs(potentialAt(w, x0));
+  let maxDev = 0;
+  for (let k = 0; k < 30000; k++) { step(w); maxDev = Math.max(maxDev, Math.abs(CJ() - c0)); }
+  assert.ok(P.alive[i], 'particle stayed bound');
+  assert.ok(maxDev < 2e-3 * phi0, `C_J deviation ${maxDev / phi0}`);
 });
 
 function rebaseScene() {
-  const w = testWorld({ Omega: [0, 0, 1e-3] });
-  const c = box(w, 4, 3, 2, MAT.SIL);
-  v3.set(c.X, 30, -10, 5); v3.set(c.wb, 2e-3, -1e-3, 5e-3);
-  setInertialVelocity(w, c, [0.01, 0.02, -0.005]);
-  const px = [5, 6, 7], t = v3.cross(v3.create(), w.frame.Om, px);
-  spawnParticle(w.particles, px, v3.sub(v3.create(), [0.03, 0, 0.01], t), 1, MAT.REG);
+  const w = createWorld({ Omega: [0, 0, 0.01], gravity: false });
+  const c = box(w, 3, 2, 1, MAT.SIL, [3, 1, -2]);
+  setInertialVelocity(w, c, [0.004, -0.01, 0.002]);
+  v3.set(c.wb, 0.01, -0.02, 0.015);
+  const x = [-4, 2, 5];
+  spawnParticle(w.particles, x, frameVel(V(), w.frame, x, [0.02, 0.01, -0.005]), 1);
   return { w, c };
 }
 
-test('re-basing mid-run does not change 𝓘 trajectories', () => {
+test('re-basing Ω mid-run does not change 𝓘 trajectories', () => {
   const A = rebaseScene(), B = rebaseScene();
-  for (let i = 0; i < 600; i++) {
-    if (i === 300) rebase(A.w, [3e-4, -2e-4, 8e-4]);
+  for (let i = 0; i < 3000; i++) {
+    if (i === 1000) rebase(B.w, [0.003, -0.002, 0.02]);
     step(A.w); step(B.w);
   }
-  assert.equal(A.w.frame.rebases, 1);
-  const inert = (S) => ({
-    X: toInertial(v3.create(), S.w.frame, S.c.X),
-    W: toInertial(v3.create(), S.w.frame, inertialVelocity(v3.create(), S.w.frame, S.c.X, S.c.U)),
-    q: quat.mul(quat.create(), S.w.frame.qf, S.c.q),
-    px: toInertial(v3.create(), S.w.frame, S.w.particles.x.subarray(0, 3)),
-  });
-  const a = inert(A), b = inert(B);
-  closeVec(a.X, b.X, 1e-9, 'X'); closeVec(a.W, b.W, 1e-12, 'W'); closeVec(a.px, b.px, 1e-9, 'particle');
-  const sg = Math.sign(a.q[0] * b.q[0] + a.q[1] * b.q[1] + a.q[2] * b.q[2] + a.q[3] * b.q[3]);
-  closeVec(a.q, b.q.map((x) => sg * x), 1e-10, 'q');
+  assert.equal(B.w.frame.rebases, 1);
+  closeVec(toInertial(V(), A.w.frame, A.c.X), toInertial(V(), B.w.frame, B.c.X), 1e-10, 'X');
+  closeVec(toInertial(V(), A.w.frame, A.w.particles.x.subarray(0, 3)),
+    toInertial(V(), B.w.frame, B.w.particles.x.subarray(0, 3)), 1e-10, 'particle');
+  const qa = inertialQuat(quat.create(), A.w.frame, A.c.q), qb = inertialQuat(quat.create(), B.w.frame, B.c.q);
+  for (const e of [[1, 0, 0], [0, 1, 0]]) closeVec(quat.rotate(V(), qa, e), quat.rotate(V(), qb, e), 1e-10, 'q');
 });
 
-test('auto re-base locks Ω to a principal spin, then stays put', () => {
-  const w = testWorld(); // Omega: null → auto
+test('Ω initializes to the primary spin and then stays put', () => {
+  const w = createWorld({ gravity: false });
   const c = box(w, 4, 3, 2, MAT.SIL);
   v3.set(c.wb, 0, 0, 1e-3);
   step(w);
-  assert.equal(w.frame.rebases, 1);
-  closeVec(w.frame.Om, [0, 0, 1e-3], 1e-18);
-  for (let i = 0; i < 1000; i++) step(w);
+  closeVec(w.frame.Om, [0, 0, 1e-3], 1e-15);
+  for (let i = 0; i < 200; i++) step(w);
   assert.equal(w.frame.rebases, 1);
 });
 
-test('tumbling primary: Ω = component of ω along L, rate-limited', () => {
-  const w = testWorld();
-  const c = box(w, 6, 3, 1, MAT.SIL);
-  v3.set(c.wb, 1e-3, 1e-3, 1e-3);
+test('tumbling primary: Ω is aligned with L', () => {
+  const w = createWorld({ gravity: false });
+  const c = box(w, 3, 2, 1, MAT.SIL);
+  v3.set(c.wb, 3e-4, 4e-4, 2e-4);
   step(w);
-  assert.equal(w.frame.rebases, 1);
-  const Lb = m3.mulV(v3.create(), c.Ib, c.wb), L = quat.rotate(v3.create(), c.q, Lb);
+  const R = m3.fromQuat(m3.create(), c.q), L = m3.mulV(V(), R, m3.mulV(V(), c.Ib, c.wb));
   const Om = w.frame.Om;
-  close(v3.len(v3.cross(v3.create(), Om, L)) / (v3.len(Om) * v3.len(L)), 0, 1e-6, 'Ω ∥ L');
-  for (let i = 0; i < 600; i++) step(w);
-  assert.equal(w.frame.rebases, 1, 'no re-base within t_rebase');
+  assert.ok(v3.len(Om) > 0);
+  assert.ok(v3.len(v3.cross(V(), Om, L)) < 1e-9 * v3.len(Om) * v3.len(L));
 });

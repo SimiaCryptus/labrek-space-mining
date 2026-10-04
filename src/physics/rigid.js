@@ -1,64 +1,72 @@
 // Rigid-cluster integrator in the rotating frame (physics.md §A.6.3).
-import { v3, m3, quat, cayleySolve } from './math.js';
+// Translation: symplectic Euler on the inertial velocity W = U + Ω×X, then re-expression in
+// the next frame by C(b) = R_stepᵀ (Coriolis/centrifugal are exactly the observer rotation).
+// Rotation: explicit torque + one-Newton implicit gyroscopic step (Catto) on absolute ω_b.
+// Orientation: q⁺ = q_step⁻¹ ⊗ q ⊗ normalize([1, ½dt ω_b⁺]).
+import { v3, m3, quat, cayleyRotate } from './math.js';
 
-const _t = new Float64Array(3);
+const _W = new Float64Array(3), _R = new Float64Array(9), _tb = new Float64Array(3), _t = new Float64Array(3);
+const _w0 = new Float64Array(3), _Iw = new Float64Array(3), _f = new Float64Array(3), _wn = new Float64Array(3);
+const _S1 = new Float64Array(9), _S2 = new Float64Array(9), _J = new Float64Array(9);
+const _dq = new Float64Array(4), _q = new Float64Array(4);
 
-// Translation (point mass or COM) at offsets xo/uo of SoA arrays.
-//   W = U + Ω×X;  W += dt·a;  X' = X + dt·W;  X⁺ = C(b)X';  W⁺ = C(b)W;  U⁺ = W⁺ − Ω×X⁺
-// a = acceleration from real forces, frame axes. C(b) = R_stepᵀ, b = ½·dt·Ω.
-export function translateAt(x, xo, u, uo, ax, ay, az, Om, b, dt) {
-  const O0 = Om[0], O1 = Om[1], O2 = Om[2], b0 = b[0], b1 = b[1], b2 = b[2];
-  const X0 = x[xo], X1 = x[xo + 1], X2 = x[xo + 2];
-  const W0 = u[uo] + (O1 * X2 - O2 * X1) + dt * ax;
-  const W1 = u[uo + 1] + (O2 * X0 - O0 * X2) + dt * ay;
-  const W2 = u[uo + 2] + (O0 * X1 - O1 * X0) + dt * az;
-  const Y0 = X0 + dt * W0, Y1 = X1 + dt * W1, Y2 = X2 + dt * W2;
-  _t[0] = Y0 - (b1 * Y2 - b2 * Y1); _t[1] = Y1 - (b2 * Y0 - b0 * Y2); _t[2] = Y2 - (b0 * Y1 - b1 * Y0);
-  cayleySolve(x, xo, b, _t);
-  _t[0] = W0 - (b1 * W2 - b2 * W1); _t[1] = W1 - (b2 * W0 - b0 * W2); _t[2] = W2 - (b0 * W1 - b1 * W0);
-  cayleySolve(_t, 0, b, _t);
-  const N0 = x[xo], N1 = x[xo + 1], N2 = x[xo + 2];
-  u[uo] = _t[0] - (O1 * N2 - O2 * N1);
-  u[uo + 1] = _t[1] - (O2 * N0 - O0 * N2);
-  u[uo + 2] = _t[2] - (O0 * N1 - O1 * N0);
+export function clearForces(world) {
+  for (const c of world.clusters) if (c.alive) { v3.zero(c.F); v3.zero(c.T); }
 }
 
-const _tb = v3.create(), _a = v3.create(), _w0 = v3.create(), _Iw = v3.create(), _f = v3.create();
-const _wold = v3.create(), _J = m3.create(), _S = m3.create(), _dq = new Float64Array(4);
-
-// Rotation: explicit torque, one Newton step of implicit gyroscopics (Catto), Cayley orientation.
-// qstepConj = q_step⁻¹ undoes the frame increment on the left.
-export function rotateStep(c, dt, qstepConj) {
-  quat.rotateInv(_tb, c.q, c.T);                 // τ_b = Rᵀ τ
-  m3.mulV(_a, c.IbInv, _tb);
-  v3.addScaled(_w0, c.wb, _a, dt);               // ω₀
-  m3.mulV(_Iw, c.Ib, _w0);
-  v3.cross(_f, _w0, _Iw); v3.scale(_f, _f, dt);  // f(ω₀) = dt ω₀ × I ω₀
-  m3.skew(_S, _w0); m3.mul(_J, _S, c.Ib);
-  m3.skew(_S, _Iw);
-  for (let k = 0; k < 9; k++) _J[k] = c.Ib[k] + dt * (_J[k] - _S[k]);
-  m3.solve(_a, _J, _f);
-  v3.copy(_wold, c.wb);
-  v3.sub(c.wb, _w0, _a);
-  // absolute angular acceleration, frame coords (for the stress solver)
-  v3.sub(_a, c.wb, _wold); v3.scale(_a, _a, 1 / dt);
-  quat.rotate(c.alpha, c.q, _a);
-  // q⁺ = normalize(q_step⁻¹ ⊗ q ⊗ normalize([1, ½dt ω_b⁺]))
-  _dq[0] = 1; _dq[1] = 0.5 * dt * c.wb[0]; _dq[2] = 0.5 * dt * c.wb[1]; _dq[3] = 0.5 * dt * c.wb[2];
-  quat.normalize(_dq, _dq);
-  quat.mul(c.q, c.q, _dq);
-  quat.mul(c.q, qstepConj, c.q);
-  quat.normalize(c.q, c.q);
-}
-
-const _qc = new Float64Array(4);
-export function integrateClusters(world) {
-  const f = world.frame, dt = world.params.dt;
-  quat.conj(_qc, f.qstep);
-  for (const c of world.clusters) {
-    if (!c.alive || !(c.M > 0)) continue;
-    v3.scale(c.A, c.F, 1 / c.M);
-    translateAt(c.X, 0, c.U, 0, c.A[0], c.A[1], c.A[2], f.Om, f.b, dt);
-    rotateStep(c, dt, _qc);
+// Frame force F applied at frame point p (at the COM if p is null).
+export function applyForce(c, F, p = null) {
+  c.F[0] += F[0]; c.F[1] += F[1]; c.F[2] += F[2];
+  if (p) {
+    const rx = p[0] - c.X[0], ry = p[1] - c.X[1], rz = p[2] - c.X[2];
+    c.T[0] += ry * F[2] - rz * F[1];
+    c.T[1] += rz * F[0] - rx * F[2];
+    c.T[2] += rx * F[1] - ry * F[0];
   }
+}
+
+export function integrateCluster(world, c) {
+  if (!c.alive || !(c.M > 0)) return;
+  const fr = world.frame, Om = fr.Om, dt = world.params.dt, X = c.X, U = c.U;
+  const iM = 1 / c.M;
+  c.A[0] = c.F[0] * iM; c.A[1] = c.F[1] * iM; c.A[2] = c.F[2] * iM;
+
+  // --- translation ---
+  _W[0] = U[0] + (Om[1] * X[2] - Om[2] * X[1]) + dt * c.A[0];
+  _W[1] = U[1] + (Om[2] * X[0] - Om[0] * X[2]) + dt * c.A[1];
+  _W[2] = U[2] + (Om[0] * X[1] - Om[1] * X[0]) + dt * c.A[2];
+  X[0] += dt * _W[0]; X[1] += dt * _W[1]; X[2] += dt * _W[2];
+  cayleyRotate(X, fr.b, X);
+  cayleyRotate(_W, fr.b, _W);
+  U[0] = _W[0] - (Om[1] * X[2] - Om[2] * X[1]);
+  U[1] = _W[1] - (Om[2] * X[0] - Om[0] * X[2]);
+  U[2] = _W[2] - (Om[0] * X[1] - Om[1] * X[0]);
+
+  // --- rotation (body coordinates, absolute spin) ---
+  m3.fromQuat(_R, c.q);
+  m3.mulTV(_tb, _R, c.T);
+  m3.mulV(_t, c.IbInv, _tb);
+  v3.addScaled(_w0, c.wb, _t, dt);
+  m3.mulV(_Iw, c.Ib, _w0);
+  v3.cross(_f, _w0, _Iw); v3.scale(_f, _f, dt);
+  m3.skew(_S1, _w0); m3.mul(_S1, _S1, c.Ib);
+  m3.skew(_S2, _Iw);
+  for (let k = 0; k < 9; k++) _J[k] = c.Ib[k] + dt * (_S1[k] - _S2[k]);
+  m3.solve(_t, _J, _f);
+  v3.sub(_wn, _w0, _t);
+  // absolute angular acceleration in frame coordinates (stress solver input, §A.7.2.1)
+  v3.sub(_t, _wn, c.wb); v3.scale(_t, _t, 1 / dt); m3.mulV(c.alpha, _R, _t);
+  v3.copy(c.wb, _wn);
+
+  // --- orientation ---
+  const hd = 0.5 * dt;
+  _dq[0] = 1; _dq[1] = hd * _wn[0]; _dq[2] = hd * _wn[1]; _dq[3] = hd * _wn[2];
+  quat.normalize(_dq, _dq);
+  quat.mul(_q, c.q, _dq);
+  quat.mul(_q, fr.qstepInv, _q);
+  quat.normalize(c.q, _q);
+}
+
+export function integrateClusters(world) {
+  for (const c of world.clusters) integrateCluster(world, c);
 }
