@@ -1,4 +1,4 @@
-import { L } from './voxels.js';
+import { L, V_VOX, MATERIALS } from './voxels.js';
 import { key, applyImpulse } from './clusters.js';
 import { gAccel } from './gravity.js';
 import { add, sub, scale, cross, dot, len, mv, mtv, quatToMat } from './math.js';
@@ -22,8 +22,36 @@ export class ParticlePool {
   }
   kill(id) { this.alive[id] = 0; this.free.push(id); this.count--; }
 
+  // Attach m kg of material to cluster c at the surface voxel `hit`.
+  // 1) top up a partially filled voxel; 2) otherwise grow a new partial voxel on the outward face;
+  // 3) if that is impossible, overfill the hit voxel (mass-conserving fallback).
+  deposit(world, c, hit, pl, cx, cy, cz, m, mat) {
+    const vox = world.vox;
+    const full = vox.mass[hit] / Math.max(vox.fill[hit], 1e-3);
+    const room = (1 - vox.fill[hit]) * full;
+    if (room >= m) {
+      vox.mass[hit] += m; vox.fill[hit] += m / full;
+      c.massDirty = true; return true;
+    }
+    const dl = [pl[0] - cx * L, pl[1] - cy * L, pl[2] - cz * L];
+    const ax0 = Math.abs(dl[0]), ax1 = Math.abs(dl[1]), ax2 = Math.abs(dl[2]);
+    const ax = ax0 >= ax1 && ax0 >= ax2 ? 0 : (ax1 >= ax2 ? 1 : 2);
+    const nb = [cx, cy, cz]; nb[ax] += dl[ax] >= 0 ? 1 : -1;
+    if (!c.occ.has(key(nb[0], nb[1], nb[2])) && vox.count < vox.cap * 0.9) {
+      const md = MATERIALS[mat], rho = 0.5 * (md.rho[0] + md.rho[1]);
+      const id = world.addVoxel(c, nb[0], nb[1], nb[2], mat, Math.min(1, m / (rho * V_VOX)), 0.1);
+      if (id >= 0) {
+        vox.mass[id] = m; // exact mass conservation
+        world.bondAllNeighbors(c, id);
+        c.massDirty = true; return true;
+      }
+    }
+    vox.mass[hit] += m; // overfill fallback: mass is conserved, density bumps slightly
+    c.massDirty = true; return true;
+  }
+
   step(world, list) {
-    const dt = world.dt, vox = world.vox, bound = world.escapeBound;
+    const dt = world.dt, bound = world.escapeBound;
     const Rs = list.map((c) => quatToMat(c.q));
     for (let i = 0; i < this.top; i++) {
       if (!this.alive[i]) continue;
@@ -48,12 +76,9 @@ export class ParticlePool {
         const vrel = sub(v, vs);
         const vesc = Math.sqrt(2 * world.G * c.M / c.rad);
         if (len(vrel) < 0.3 * vesc || this.age[i] > 600) {
-          // re-deposit: mass + momentum into the hit voxel / cluster
+          // re-deposit: momentum into the cluster, mass into the surface
           applyImpulse(c, p, scale(vrel, m * c.M / (c.M + m)));
-           // full-voxel mass must be taken *before* adding the deposit
-           const full = vox.mass[hit] / Math.max(vox.fill[hit], 1e-3);
-           vox.mass[hit] += m; vox.fill[hit] = Math.min(1, vox.fill[hit] + m / full);
-          c.massDirty = true;
+          this.deposit(world, c, hit, pl, cx, cy, cz, m, this.mat[i]);
           this.kill(i); dead = true; break;
         }
         const dl = [pl[0] - cx * L, pl[1] - cy * L, pl[2] - cz * L];

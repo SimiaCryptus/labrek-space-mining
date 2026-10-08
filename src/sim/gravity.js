@@ -7,7 +7,8 @@ export function gAccel(world, src, p) {
   const d = sub(p, src.X);
   const g = src.grid;
   if (g) {
-    const R = quatToMat(src.q);
+    if (src._Rq !== src.q) { src._R = quatToMat(src.q); src._Rq = src.q; }
+    const R = src._R;
     const pl = add(mtv(R, d), src.com);
     const s = sampleGrid(g, pl);
     if (s) return mv(R, scale(s, world.G));

@@ -79,7 +79,7 @@ function log(ev) {
 }
 
 addEventListener('keydown', (e) => {
-  if (e.target.tagName === 'INPUT') return;
+  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
   if (e.key === '1' || e.key === '2') {
     colorMode = e.key === '1' ? 'material' : 'stress';
     for (const v of views.values()) v.recolor(colorMode);

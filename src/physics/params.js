@@ -19,6 +19,7 @@ G: 6.674e-11, Gmult: 1, gravity: true, // gravity:false disables all gravity (te
   Kc: 8, e: 0.2, vBounce: 5e-3, beta: 0.2, slopFrac: 0.01, vPush: 5e-3, sepFrac: 0.05,
   // stress
   Ks: 40, Ku: 2, stressTol: 1e-3, epsSigma: 1e-3, stressEvery: 30, alphaActive: 1e-7, fatigueOnset: 0.6,
+  kFatigue: 0.05,
   // thermal
   Nth: 4, dTmin: 1e-6, Tref: 0, T0: 200, sun: true, S0: 1361, rAU: 1, sunDir: [1, 0, 0],
   sigmaSB: 5.670374419e-8, kSub: 1e-4, vJet: 300, Lsub: 2.8e6, Tsinter: 1400, tSinter: 60,

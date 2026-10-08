@@ -8,6 +8,7 @@ import { hashString } from './rng.js';
 let world = null, survey = null, paused = false, warp = 1, timer = null, engine = null;
 const WARPS = [1, 10, 100]; // ≥1000× needs quiescence detection (M5)
 const sentOrder = new Map();
+let lastStressTick = -1e9;
 
 function largest() { let b = null; for (const c of world.clusters.values()) if (!b || c.M > b.M) b = c; return b; }
 self.onerror = (e) => { self.postMessage({ type: 'error', message: String(e.message || e) }); };
@@ -19,7 +20,7 @@ self.onmessage = (e) => {
      // per-voxel strength/density heterogeneity must follow the asteroid seed
      world = new World({ seed: hashString(String(m.seed) + '|vox'), G: 6.674e-11 * (m.gmul || 1) });
     survey = generateAsteroid(world, { seed: m.seed, cls: m.cls, radius: m.radius });
-    sentOrder.clear(); engine = null;
+    sentOrder.clear(); engine = null; lastStressTick = -1e9;
     for (const c of world.clusters.values()) c.dirty = true;
     self.postMessage({ type: 'survey', survey, gmul: m.gmul || 1 });
     if (!timer) timer = setInterval(loop, 16);
@@ -72,7 +73,8 @@ function loop() {
 
 function post(steps) {
   const clusters = [], transfer = [];
-  const sendStress = world.tick % 10 === 0;
+  const sendStress = steps > 0 && world.tick - lastStressTick >= 10;
+  if (sendStress) lastStressTick = world.tick;
   const main = largest();
   for (const c of world.clusters.values()) {
     const rec = { id: c.id, X: c.X, q: c.q, V: c.V, w: c.w, M: c.M, n: c.voxels.size, rad: c.rad };

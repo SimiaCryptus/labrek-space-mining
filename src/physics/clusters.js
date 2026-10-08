@@ -4,6 +4,7 @@
 // that world positions and material velocities are unchanged.
 import { v3, m3 } from './math.js';
 import { packKey, allocVoxel, freeVoxel } from './voxels.js';
+import { killVoxelFaces } from './faces.js';
 
 const _R = new Float64Array(9), _d = new Float64Array(3), _w = new Float64Array(3);
 const HALF_DIAG = Math.sqrt(3) / 2;
@@ -17,6 +18,7 @@ export function createCluster(world) {
     voxels: [], occ: new Map(),
     F: new Float64Array(3), T: new Float64Array(3), A: new Float64Array(3), alpha: new Float64Array(3),
     rad: 0, aabb: new Int32Array(6), init: false, massDirty: true,
+    stressActive: false, lastStress: -1,
   };
   world.clusters.push(c);
   return c;
@@ -65,6 +67,7 @@ export function addVoxel(world, c, kx, ky, kz, mat, fill = 1) {
 export function removeVoxel(world, v) {
   const V = world.voxels, c = world.clusters[V.cluster[v]];
   if (c) detachVoxel(c, V, v);
+  if (world.faces && world.faces.vface) killVoxelFaces(world, v);
   freeVoxel(V, v);
 }
 

@@ -2,11 +2,13 @@ import { L } from './voxels.js';
 import { BT, UnionFind } from './bonds.js';
 import { add, sub, scale, cross, dot, len, mv, quatToMat } from './math.js';
 import { sampleGrid } from './gravity.js';
+import { worldInvInertia } from './clusters.js';
 
 const K_FATIGUE = 0.05;
 
 // Spanning-tree load solver. Returns [{bond, ratio}] for over-limit bonds.
-// v1 simplifications: no bending-moment shear, no parallel-bond cut sharing yet.
+// v1 simplifications: no bending-moment shear, no parallel-bond cut sharing yet
+// (the staged src/physics/stress.js replaces this with a minimum-compliance PCG solve).
 export function evaluateStress(world, c, extMap, dtSince) {
   const vox = world.vox, bonds = world.bonds;
   const ids = [...c.voxels]; const N = ids.length;
@@ -43,6 +45,14 @@ export function evaluateStress(world, c, extMap, dtSince) {
     const fe = extMap.get(id); if (fe) fi = sub(fi, fe);
     f[i] = fi;
   }
+  // rigid-mode projection (§A.7.2.1): grid interpolation error leaves a net force/torque; remove it
+  let eF = [0, 0, 0], eT = [0, 0, 0];
+  for (let i = 0; i < N; i++) { eF = add(eF, f[i]); eT = add(eT, cross(pos[i], f[i])); }
+  const kap = mv(worldInvInertia(c, R), eT), iM = 1 / c.M;
+  for (let i = 0; i < N; i++) {
+    const m = vox.mass[ids[i]];
+    f[i] = sub(f[i], scale(add(scale(eF, iM), cross(kap, pos[i])), m));
+  }
   // BFS from root (per component, in case graph is disconnected)
   const parent = new Int32Array(N).fill(-2), pbond = new Int32Array(N).fill(-1), order = [];
   const seeds = [root, ...Array.from({ length: N }, (_, i) => i)];
@@ -56,7 +66,7 @@ export function evaluateStress(world, c, extMap, dtSince) {
   }
   const sum = f.map((x) => x.slice());
   const out = [];
-   for (let i = 0; i < N; i++) vox.stress[ids[i]] = 0;
+  for (let i = 0; i < N; i++) vox.stress[ids[i]] = 0;
   for (let k = order.length - 1; k >= 0; k--) {
     const n = order[k], p = parent[n];
     if (p < 0) continue;
