@@ -1,24 +1,154 @@
 import { createRenderer } from './render/renderer.js';
-import { ClusterView } from './render/clusterMesh.js';
+import { ClusterView, setStressPalette } from './render/clusterMesh.js';
 import { ParticleView } from './render/particles.js';
 import { Overlays } from './render/overlays.js';
+import { themes, applyTheme } from '../themes.js';
+import { createThemeSync } from './color/themeSync.js';
+import { parseOklchToOklab, tokenToLinearSrgb } from './color/oklab.js';
 
 const $ = (id) => document.getElementById(id);
-const { renderer, scene, camera, controls } = createRenderer($('view'));
+const { renderer, scene, camera, controls, applyPalette } = createRenderer($('view'));
 const views = new Map();
 const particles = new ParticleView(scene);
 const overlays = new Overlays(scene);
 let colorMode = 'material', lastSnap = null, gmul = 1;
 
+const themesById = new Map(themes.map((t) => [t.id, t]));
+
+function buildScenePalette(themeId) {
+  const entry = themesById.get(themeId) || themes[0];
+  const tok = entry.tokens;
+  return {
+    isLight: entry.colorScheme === 'light',
+    canvas: tokenToLinearSrgb(tok['--color-canvas']),
+    sceneAmbient: tokenToLinearSrgb(tok['--color-scene-ambient']),
+    sceneSun: tokenToLinearSrgb(tok['--color-scene-sun']),
+    particleDust: tokenToLinearSrgb(tok['--color-particle-dust']),
+    warning: tokenToLinearSrgb(tok['--color-warning']),
+    success: tokenToLinearSrgb(tok['--color-success']),
+    overlayMomentum: tokenToLinearSrgb(tok['--color-overlay-momentum']),
+    overlayVel: tokenToLinearSrgb(tok['--color-overlay-vel']),
+    stressLowLab: parseOklchToOklab(tok['--color-stress-low']),
+    stressMidLab: parseOklchToOklab(tok['--color-stress-mid']),
+    stressOver: tokenToLinearSrgb(tok['--color-stress-over']),
+  };
+}
+
+let updatePickerUI = () => {};
+
+const themeSync = createThemeSync({
+  gameId: 'labrek-space-mining',
+  themes,
+  onApply(themeId) {
+    applyTheme(themeId);
+    const palette = buildScenePalette(themeId);
+    applyPalette(palette);
+    particles.applyPalette(palette);
+    overlays.applyPalette(palette);
+    setStressPalette(palette);
+    if (colorMode === 'stress') {
+      for (const v of views.values()) v.recolor(colorMode);
+    }
+    updatePickerUI(themeId);
+  },
+});
+
+function initThemePicker(container) {
+  if (!container) return;
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'theme-picker-btn';
+  btn.setAttribute('aria-haspopup', 'menu');
+  btn.setAttribute('aria-expanded', 'false');
+
+  const btnSwatches = document.createElement('span');
+  btnSwatches.className = 'theme-swatches';
+  const btnLabel = document.createElement('span');
+  btn.append(btnSwatches, btnLabel);
+
+  const menu = document.createElement('div');
+  menu.className = 'theme-picker-menu';
+  menu.setAttribute('role', 'menu');
+
+  const optionEls = new Map();
+  for (const t of themes) {
+    const opt = document.createElement('button');
+    opt.type = 'button';
+    opt.className = 'theme-option';
+    opt.setAttribute('role', 'menuitemradio');
+    opt.dataset.themeOption = t.id;
+
+    const label = document.createElement('span');
+    label.textContent = t.label;
+
+    const dots = document.createElement('span');
+    dots.className = 'theme-swatches';
+    for (const color of [t.swatches.canvas, t.swatches.brand, t.swatches.accent]) {
+      const dot = document.createElement('span');
+      dot.className = 'theme-swatch-dot';
+      dot.style.background = color;
+      dots.appendChild(dot);
+    }
+
+    opt.append(label, dots);
+    opt.addEventListener('click', () => {
+      themeSync.select(t.id);
+      closeMenu();
+    });
+    menu.appendChild(opt);
+    optionEls.set(t.id, opt);
+  }
+
+  function closeMenu() {
+    menu.classList.remove('open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const next = !menu.classList.contains('open');
+    menu.classList.toggle('open', next);
+    btn.setAttribute('aria-expanded', String(next));
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!container.contains(e.target)) closeMenu();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeMenu();
+  });
+
+  updatePickerUI = (activeId) => {
+    const active = themesById.get(activeId) || themes[0];
+    btnLabel.textContent = active.label;
+    btnSwatches.replaceChildren();
+    for (const color of [active.swatches.canvas, active.swatches.brand, active.swatches.accent]) {
+      const dot = document.createElement('span');
+      dot.className = 'theme-swatch-dot';
+      dot.style.background = color;
+      btnSwatches.appendChild(dot);
+    }
+    for (const [id, el] of optionEls) {
+      el.setAttribute('aria-checked', String(id === active.id));
+    }
+  };
+
+  container.append(btn, menu);
+  updatePickerUI(themeSync.getTheme());
+}
+
+initThemePicker($('theme-picker'));
+
 const worker = new Worker(new URL('./sim/worker.js', import.meta.url), { type: 'module' });
 worker.onerror = (e) => {
-   const msg = e.message || 'worker failed to load (missing vendor/simplex-noise? run node scripts/vendor.mjs)';
-   console.error(msg); $('survey').textContent = 'Simulation error: ' + msg;
+  const msg = e.message || 'worker failed to load (missing vendor/simplex-noise? run node scripts/vendor.mjs)';
+  console.error(msg); $('survey').textContent = 'Simulation error: ' + msg;
 };
 worker.onmessage = (e) => {
   const m = e.data;
-   if (m.type === 'error') { $('survey').textContent = 'Simulation error: ' + m.message; log({ tick: '-', type: 'error', message: m.message }); }
-   else if (m.type === 'survey') { gmul = m.gmul; showSurvey(m.survey); }
+  if (m.type === 'error') { $('survey').textContent = 'Simulation error: ' + m.message; log({ tick: '-', type: 'error', message: m.message }); }
+  else if (m.type === 'survey') { gmul = m.gmul; showSurvey(m.survey); }
   else if (m.type === 'snap') applySnap(m);
 };
 
@@ -73,6 +203,7 @@ function showSurvey(s) {
 function log(ev) {
   const div = document.createElement('div');
   const { tick, type, ...rest } = ev;
+  if (type === 'error') div.className = 'log-error';
   div.textContent = `[${tick}] ${type} ${JSON.stringify(rest)}`;
   $('log').prepend(div);
   while ($('log').childElementCount > 200) $('log').lastChild.remove();

@@ -5,6 +5,7 @@
   "type": "module",
   "description": "Labrek Space Mining — headless physics core (src/sim) and browser game",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "solve:theme": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   }
 }

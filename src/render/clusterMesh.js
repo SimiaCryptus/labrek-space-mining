@@ -1,15 +1,27 @@
 import * as THREE from 'three';
 import { MATERIALS, L } from '../sim/voxels.js';
+import { lerpOklab, oklabToLinearSrgb } from '../color/oklab.js';
 
 const tmpM = new THREE.Matrix4(), tmpC = new THREE.Color();
 const MAT_COLORS = MATERIALS.map((m) => new THREE.Color(m.color));
 const BOX = new THREE.BoxGeometry(L * 0.97, L * 0.97, L * 0.97);
 
-// Colorblind-safe ramp: blue -> orange -> white (over limit)
+let stressLowLab = { L: 0.62, a: -0.05, b: -0.14 };
+let stressMidLab = { L: 0.72, a: 0.09, b: 0.13 };
+let stressOverRgb = [0.95, 0.97, 0.99];
+
+export function setStressPalette(p) {
+  stressLowLab = p.stressLowLab;
+  stressMidLab = p.stressMidLab;
+  stressOverRgb = p.stressOver;
+}
+
+// Colorblind-safe ramp derived from theme tokens: stressLow -> stressMid -> stressOver (over limit)
 export function stressColor(r, out) {
-  if (r >= 1) return out.setRGB(1, 1, 1);
+  if (r >= 1) return out.setRGB(stressOverRgb[0], stressOverRgb[1], stressOverRgb[2]);
   const t = Math.max(0, Math.min(1, r));
-  return out.setRGB(0.1 + 0.9 * t, 0.3 + 0.3 * t, 0.8 - 0.7 * t);
+  const rgb = oklabToLinearSrgb(lerpOklab(stressLowLab, stressMidLab, t));
+  return out.setRGB(rgb[0], rgb[1], rgb[2]);
 }
 
 export class ClusterView {

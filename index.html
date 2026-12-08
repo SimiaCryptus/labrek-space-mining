@@ -4,6 +4,33 @@
 <meta charset="utf-8">
 <title>Labrek Space Mining</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+  (() => {
+    try {
+      const override = localStorage.getItem('cognotik:theme:game:labrek-space-mining');
+      const choice = override || localStorage.getItem('cognotik:theme') || 'auto';
+      const dark = !window.matchMedia || matchMedia('(prefers-color-scheme: dark)').matches;
+      const aliases = {
+        saveRoom: 'hydroZone',
+        voidRunner: 'mainMenu',
+        finalBoss: 'synthwave',
+        lavaLevel: 'synthwave',
+        rainbowRoad: 'questLog',
+      };
+      const lightSet = new Set(['newGame', 'questLog', 'powerUp', 'rainbowRoad']);
+      const raw = choice === 'auto' ? (dark ? 'mainMenu' : 'newGame') : choice;
+      const resolved = aliases[raw] || raw;
+      const root = document.documentElement;
+      root.setAttribute('data-theme', resolved);
+      root.dataset.themeChoice = choice;
+      root.dataset.themeScheme = lightSet.has(resolved) ? 'light' : 'dark';
+    } catch (_) {
+      document.documentElement.setAttribute('data-theme', 'mainMenu');
+      document.documentElement.dataset.themeScheme = 'dark';
+    }
+  })();
+</script>
+<link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="style.css">
 <script type="importmap">
 { "imports": {
@@ -29,6 +56,7 @@
   <label>G× <select id="gmul"><option>1</option><option>10</option><option>100</option></select></label>
   <button id="gen">Generate</button>
   <span id="time"></span>
+  <div id="theme-picker" class="theme-picker"></div>
 </div>
 <div id="left">
   <h3>Test actions</h3>
@@ -47,7 +75,7 @@
    import('./src/main.js').catch((err) => {
      console.error(err);
      const d = document.createElement('pre');
-     d.style.cssText = 'position:absolute;inset:36px 240px 90px 200px;padding:16px;color:#ffb080;white-space:pre-wrap';
+     d.className = 'load-error';
      d.textContent = 'Failed to load game modules:\n' + err.message +
        '\n\nVendored libraries are missing. From the game folder run:\n  node scripts/vendor.mjs\n' +
        'then serve the folder over HTTP (e.g. python3 -m http.server).';
