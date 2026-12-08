@@ -7,5 +7,5 @@
     "section": "games",
     "icon": "LS",
     "launchLabel": "Play Labrek Space Mining",
-    "pitch": "A microgravity engineering sandbox. Land robots on a tumbling, self-gravitating rubble pile, anchor, mine and build, then turn the rock itself into a spacecraft. Every voxel has mass, every push pushes back, and strapping a big rocket to loose gravel tears it apart."
+    "pitch": "A microgravity physics sandbox where you generate tumbling, self-gravitating asteroids and test thrust, spin, and fracture. Every voxel has mass, every push pushes back, and firing a bare rocket on loose rubble tears it apart."
 }

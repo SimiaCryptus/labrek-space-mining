@@ -5,6 +5,7 @@ import { Overlays } from './render/overlays.js';
 import { themes, applyTheme } from '../themes.js';
 import { createThemeSync } from './color/themeSync.js';
 import { parseOklchToOklab, tokenToLinearSrgb } from './color/oklab.js';
+import { createUrlSettings, parsers } from './urlSettings.js';
 
 const $ = (id) => document.getElementById(id);
 const { renderer, scene, camera, controls, applyPalette } = createRenderer($('view'));
@@ -152,12 +153,106 @@ worker.onmessage = (e) => {
   else if (m.type === 'snap') applySnap(m);
 };
 
-function generate() {
+const ASTEROID_CLASSES = ['rubble', 'monolith', 'stratified', 'cometary', 'metal', 'binary'];
+const urlSettings = createUrlSettings({
+  schema: {
+    seed: {
+      key: 'seed',
+      default: 'labrek-1',
+      parse: (raw) => raw.trim() || 'labrek-1',
+    },
+    cls: {
+      key: 'class',
+      default: 'rubble',
+      parse: parsers.enumOf(ASTEROID_CLASSES, 'rubble'),
+    },
+    radius: {
+      key: 'radius',
+      default: 24,
+      parse: parsers.int(8, 60, 24),
+    },
+    gmul: {
+      key: 'g',
+      default: 1,
+      parse: (raw) => {
+        const n = Number.parseInt(raw, 10);
+        return n === 10 || n === 100 ? n : 1;
+      },
+    },
+    colorMode: {
+      key: 'view',
+      default: 'material',
+      parse: parsers.enumOf(['material', 'stress'], 'material'),
+    },
+    vel: {
+      key: 'vel',
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+    axes: {
+      key: 'axes',
+      default: false,
+      parse: parsers.bool,
+      serialize: (v) => (v ? '1' : null),
+    },
+  },
+});
+
+function readUiSettings() {
+  const seed = $('seed').value.trim() || 'labrek-1';
+  const cls = ASTEROID_CLASSES.includes($('cls').value) ? $('cls').value : 'rubble';
+  const rawRadius = Number.parseInt($('radius').value, 10);
+  const radius = Number.isFinite(rawRadius) ? Math.min(60, Math.max(8, rawRadius)) : 24;
+  const rawG = Number.parseInt($('gmul').value, 10);
+  const gmulVal = rawG === 10 || rawG === 100 ? rawG : 1;
+  return {
+    seed,
+    cls,
+    radius,
+    gmul: gmulVal,
+    colorMode,
+    vel: overlays.show.vel,
+    axes: overlays.show.axes,
+  };
+}
+
+function applySettingsToUi(s) {
+  $('seed').value = s.seed;
+  $('cls').value = s.cls;
+  $('radius').value = String(s.radius);
+  $('gmul').value = String(s.gmul);
+  colorMode = s.colorMode;
+  overlays.show.vel = s.vel;
+  overlays.show.axes = s.axes;
+}
+
+function syncUrlSettings() {
+  urlSettings.write(readUiSettings());
+}
+
+let activeGenKey = '';
+
+function generate({ syncUrl = true } = {}) {
+  const s = readUiSettings();
+  $('seed').value = s.seed;
+  $('radius').value = String(s.radius);
+  activeGenKey = `${s.seed}|${s.cls}|${s.radius}|${s.gmul}`;
+  if (syncUrl) urlSettings.write(s);
   for (const v of views.values()) v.dispose(scene);
   views.clear();
-  worker.postMessage({ type: 'init', seed: $('seed').value, cls: $('cls').value, radius: +$('radius').value, gmul: +$('gmul').value });
+  worker.postMessage({ type: 'init', seed: s.seed, cls: s.cls, radius: s.radius, gmul: s.gmul });
 }
-$('gen').onclick = generate;
+$('gen').onclick = () => generate();
+for (const id of ['seed', 'cls', 'radius', 'gmul']) {
+  $(id).addEventListener('change', syncUrlSettings);
+}
+urlSettings.onNavigate((next) => {
+  applySettingsToUi(next);
+  for (const v of views.values()) v.recolor(colorMode);
+  const nextKey = `${next.seed}|${next.cls}|${next.radius}|${next.gmul}`;
+  if (nextKey !== activeGenKey) generate({ syncUrl: false });
+});
 document.querySelectorAll('[data-cmd]').forEach((b) => (b.onclick = () => worker.postMessage({ type: 'cmd', cmd: b.dataset.cmd })));
 
 function applySnap(s) {
@@ -214,8 +309,14 @@ addEventListener('keydown', (e) => {
   if (e.key === '1' || e.key === '2') {
     colorMode = e.key === '1' ? 'material' : 'stress';
     for (const v of views.values()) v.recolor(colorMode);
-  } else if (e.key === '4') overlays.show.vel = !overlays.show.vel;
-  else if (e.key === '6') overlays.show.axes = !overlays.show.axes;
+    syncUrlSettings();
+  } else if (e.key === '4') {
+    overlays.show.vel = !overlays.show.vel;
+    syncUrlSettings();
+  } else if (e.key === '6') {
+    overlays.show.axes = !overlays.show.axes;
+    syncUrlSettings();
+  }
   else if (e.key === ' ') { worker.postMessage({ type: 'pause' }); e.preventDefault(); }
   else if (e.key === ',') worker.postMessage({ type: 'warp', dir: -1 });
   else if (e.key === '.') worker.postMessage({ type: 'warp', dir: 1 });
@@ -227,5 +328,6 @@ function frame() {
   controls.update();
   renderer.render(scene, camera);
 }
+applySettingsToUi(urlSettings.read());
 frame();
-generate();
+generate({ syncUrl: false });

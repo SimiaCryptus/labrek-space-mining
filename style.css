@@ -24,29 +24,30 @@ a {
   color: var(--color-link);
 }
 
+:root {
+  --top-h: 44px;
+}
+
 #view {
   position: absolute;
-  inset: 36px 240px 90px 200px;
+  inset: calc(var(--cognotik-bar-height, 0px) + var(--top-h)) 240px 90px 200px;
 }
 
 #top {
   position: absolute;
-  top: 0;
+  top: var(--cognotik-bar-height, 0px);
   left: 0;
   right: 0;
-  height: 36px;
+  height: var(--top-h);
   display: flex;
   gap: 10px;
   align-items: center;
   padding: 0 10px;
+  padding-left: max(10px, var(--cognotik-safe-left, 0px));
+  box-sizing: border-box;
   background: var(--color-surface-1);
   border-bottom: 1px solid var(--color-border);
   z-index: 20;
-}
-
-#top b {
-  color: var(--color-brand);
-  letter-spacing: 0.06em;
 }
 
 #top label {
@@ -58,7 +59,7 @@ a {
 
 #left {
   position: absolute;
-  top: 36px;
+  top: calc(var(--cognotik-bar-height, 0px) + var(--top-h));
   left: 0;
   width: 200px;
   bottom: 90px;
@@ -83,7 +84,7 @@ a {
 
 #right {
   position: absolute;
-  top: 36px;
+  top: calc(var(--cognotik-bar-height, 0px) + var(--top-h));
   right: 0;
   width: 240px;
   bottom: 90px;
@@ -253,8 +254,14 @@ select:focus-visible {
 
 .load-error {
   position: absolute;
-  inset: 36px 240px 90px 200px;
+  inset: calc(var(--cognotik-bar-height, 0px) + var(--top-h)) 240px 90px 200px;
   padding: 16px;
   color: var(--color-warning);
   white-space: pre-wrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button {
+    transition: none;
+  }
 }
