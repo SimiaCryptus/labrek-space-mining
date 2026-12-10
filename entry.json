@@ -5,6 +5,15 @@
     "href": "index.html",
     "readme": "README.md",
     "thumbnail": "logo.svg",
+    "screenshots": [
+        "demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
+        "demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
+        "demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
+        "demo/series/03-impacts-and-overlays/screenshots/03-03-stress-and-vectors.png",
+        "demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
+        "demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png"
+    ],
+    "display": "catalog-display.js",
     "section": "games",
     "icon": "LS",
     "launchLabel": "Play Labrek Space Mining",
