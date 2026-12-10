@@ -1,0 +1,20 @@
+1
+00:00:03,165 --> 00:00:11,965
+In Labrek, physics is the game. Every push has an equal push back, and bonds snap whenever local load exceeds rock cohesion.
+
+2
+00:00:12,769 --> 00:00:22,609
+Let's bolt a bare fifty-kilonewton engine onto this loose rubble pile and fire it. Watch the event log and cluster count as thrust shears the rock right around the nozzle.
+
+3
+00:00:23,376 --> 00:00:33,296
+Cutting the engine lets the debris drift in near-weightlessness. Next, we spin the asteroid up by twenty-five percent per click to push it toward rotational breakup.
+
+4
+00:00:34,015 --> 00:00:45,055
+Now compare the exact same fifty-kilonewton burn on a solid monolith. Instead of tearing apart, the cohesive rock holds together and accelerates cleanly as one body.
+
+5
+00:00:50,157 --> 00:01:00,477
+Understanding how thrust and spin load an asteroid is the heart of Labrek. Next, we throw boulders, trigger dust bursts, and inspect live physics overlays.
+

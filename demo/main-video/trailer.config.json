@@ -1,0 +1,63 @@
+{
+  "projectName": "Labrek Space Mining",
+  "tagline": "Build tumbling 3D asteroids of rubble, ice, or metal, bolt on thrusters, and test microgravity fracture physics.",
+  "repoUrl": "games.cognotik.com/games/labrek-space-mining/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#060e18",
+    "surface": "#121a25",
+    "brand": "#4fb6f3",
+    "accent": "#ff927b",
+    "text": "#dae6f1",
+    "textMuted": "#a4b0ba"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Games",
+    "title": "Labrek Space Mining",
+    "subtitle": "3D microgravity asteroid physics, thrusters, impacts, and stress diagnostics.",
+    "badges": [
+      "3D Fracture Physics",
+      "Rubble, Ice & Metal",
+      "8 ThemeCAD Palettes"
+    ]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Play Labrek Space Mining",
+    "subtitle": "Play free in your browser — zero installs, open source on GitHub.",
+    "url": "games.cognotik.com/games/labrek-space-mining/",
+    "cta": "Play Now"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 13,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-asteroid-survey",
+      "label": "Asteroid Generation & Survey"
+    },
+    {
+      "slug": "02-thrust-and-fracture",
+      "label": "Thrust, Spin & Microgravity Fracture"
+    },
+    {
+      "slug": "03-impacts-and-overlays",
+      "label": "Impacts, Dust & Diagnostic Overlays"
+    },
+    {
+      "slug": "04-gravity-classes-and-themes",
+      "label": "Gravity, Asteroid Classes & Themes"
+    }
+  ]
+}

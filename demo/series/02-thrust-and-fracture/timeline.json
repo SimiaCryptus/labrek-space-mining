@@ -1,0 +1,742 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-thrust-and-fracture",
+  "title": "Episode 2 — Thrust, Spin & Microgravity Fracture",
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:46:32.022Z",
+  "clockOriginEpochMs": 1796931918406,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 65160,
+    "rawVideoDurationMs": 64640
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 2,
+      "endMs": 2520,
+      "durationMs": 2518,
+      "label": "Thrust, Spin & Fracture"
+    },
+    "gameplay": {
+      "startMs": 2520,
+      "endMs": 60939,
+      "durationMs": 58419,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 60939,
+      "endMs": 64815,
+      "durationMs": 3876,
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox"
+    },
+    "sections": [
+      {
+        "title": "Episode 2: Bare 50 kN engine burn, spin-up breakup, and monolith comparison",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 64817,
+        "durationMs": 64889
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Thrust, Spin & Fracture",
+      "startMs": 2,
+      "endMs": 2520,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 2",
+        "title": "Thrust, Spin & Fracture",
+        "subtitle": "Fire a bare 50 kN rocket into loose rubble, cut thrust, spin toward breakup, and compare against a solid monolith.",
+        "commands": [
+          "Mount 50 kN engine",
+          "Engine off",
+          "Spin up ×1.25"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2518
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3165,
+      "endMs": 11965,
+      "durationMs": 8800,
+      "data": {
+        "cueIndex": 1,
+        "text": "In Labrek, physics is the game. Every push has an equal push back, and bonds snap whenever local load exceeds rock cohesion.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-rubble-ready",
+      "startMs": 12426,
+      "endMs": 12768,
+      "data": {
+        "slug": "01-rubble-ready",
+        "narrative": "Intact rubble pile before mounting the bare 50 kN engine.",
+        "imageRelPath": "screenshots/01-01-rubble-ready.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 342
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12769,
+      "endMs": 22609,
+      "durationMs": 9840,
+      "data": {
+        "cueIndex": 2,
+        "text": "Let's bolt a bare fifty-kilonewton engine onto this loose rubble pile and fire it. Watch the event log and cluster count as thrust shears the rock right around the nozzle.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "click",
+      "label": "Mount 50 kN engine (bare)",
+      "startMs": 13955,
+      "endMs": 14353,
+      "point": {
+        "x": 99.5,
+        "y": 97,
+        "normX": 0.0691,
+        "normY": 0.097
+      },
+      "box": {
+        "x": 8,
+        "y": 84,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.084,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Mount 50 kN engine (bare)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12769
+      },
+      "id": 5,
+      "durationMs": 398
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-rubble-engine-burn",
+      "startMs": 23080,
+      "endMs": 23376,
+      "data": {
+        "slug": "02-rubble-engine-burn",
+        "narrative": "Bare 50 kN engine firing into the rubble pile and logging fracture events.",
+        "imageRelPath": "screenshots/02-02-rubble-engine-burn.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 296
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 23376,
+      "endMs": 33296,
+      "durationMs": 9920,
+      "data": {
+        "cueIndex": 3,
+        "text": "Cutting the engine lets the debris drift in near-weightlessness. Next, we spin the asteroid up by twenty-five percent per click to push it toward rotational breakup.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "Engine off",
+      "startMs": 24615,
+      "endMs": 24964,
+      "point": {
+        "x": 99.5,
+        "y": 127,
+        "normX": 0.0691,
+        "normY": 0.127
+      },
+      "box": {
+        "x": 8,
+        "y": 114,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.114,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Engine off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 23376
+      },
+      "id": 8,
+      "durationMs": 349
+    },
+    {
+      "kind": "click",
+      "label": "Spin up ×1.25",
+      "startMs": 26107,
+      "endMs": 26496,
+      "point": {
+        "x": 99.5,
+        "y": 157,
+        "normX": 0.0691,
+        "normY": 0.157
+      },
+      "box": {
+        "x": 8,
+        "y": 144,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.144,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Spin up ×1.25"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24964
+      },
+      "id": 9,
+      "durationMs": 389
+    },
+    {
+      "kind": "click",
+      "label": "Spin up ×1.25",
+      "startMs": 27617,
+      "endMs": 27932,
+      "point": {
+        "x": 99.5,
+        "y": 157,
+        "normX": 0.0691,
+        "normY": 0.157
+      },
+      "box": {
+        "x": 8,
+        "y": 144,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.144,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Spin up ×1.25"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26496
+      },
+      "id": 10,
+      "durationMs": 315
+    },
+    {
+      "kind": "click",
+      "label": "Spin up ×1.25",
+      "startMs": 29063,
+      "endMs": 29429,
+      "point": {
+        "x": 99.5,
+        "y": 157,
+        "normX": 0.0691,
+        "normY": 0.157
+      },
+      "box": {
+        "x": 8,
+        "y": 144,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.144,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Spin up ×1.25"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27932
+      },
+      "id": 11,
+      "durationMs": 366
+    },
+    {
+      "kind": "click",
+      "label": "Spin up ×1.25",
+      "startMs": 30657,
+      "endMs": 31075,
+      "point": {
+        "x": 99.5,
+        "y": 157,
+        "normX": 0.0691,
+        "normY": 0.157
+      },
+      "box": {
+        "x": 8,
+        "y": 144,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.144,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Spin up ×1.25"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29429
+      },
+      "id": 12,
+      "durationMs": 418
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-spin-up-breakup",
+      "startMs": 33763,
+      "endMs": 34015,
+      "data": {
+        "slug": "03-spin-up-breakup",
+        "narrative": "After cutting thrust and spinning up by ×1.25 per click.",
+        "imageRelPath": "screenshots/03-03-spin-up-breakup.png",
+        "index": 3
+      },
+      "id": 13,
+      "durationMs": 252
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34015,
+      "endMs": 45055,
+      "durationMs": 11040,
+      "data": {
+        "cueIndex": 4,
+        "text": "Now compare the exact same fifty-kilonewton burn on a solid monolith. Instead of tearing apart, the cohesive rock holds together and accelerates cleanly as one body.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "seed",
+      "startMs": 35276,
+      "endMs": 35453,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34036
+      },
+      "id": 15,
+      "durationMs": 177
+    },
+    {
+      "kind": "type",
+      "label": "seed",
+      "startMs": 35453,
+      "endMs": 35985,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "text": "iron-core"
+      },
+      "id": 16,
+      "durationMs": 532
+    },
+    {
+      "kind": "select",
+      "label": "cls",
+      "startMs": 35985,
+      "endMs": 37528,
+      "point": {
+        "x": 283.6,
+        "y": 21.5,
+        "normX": 0.197,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 219.1,
+        "y": 7.5,
+        "width": 129,
+        "height": 28,
+        "normX": 0.1522,
+        "normY": 0.0075,
+        "normWidth": 0.0896,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "cls",
+        "text": "Rubble pile Monolith Stratified Cometary Metal fragment Contact binary"
+      },
+      "data": {
+        "value": "monolith"
+      },
+      "id": 17,
+      "durationMs": 1543
+    },
+    {
+      "kind": "click",
+      "label": "radius",
+      "startMs": 38800,
+      "endMs": 38969,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37543
+      },
+      "id": 18,
+      "durationMs": 169
+    },
+    {
+      "kind": "type",
+      "label": "radius",
+      "startMs": 38969,
+      "endMs": 39261,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "text": "22"
+      },
+      "id": 19,
+      "durationMs": 292
+    },
+    {
+      "kind": "click",
+      "label": "gen",
+      "startMs": 40446,
+      "endMs": 40898,
+      "point": {
+        "x": 620.3,
+        "y": 21.5,
+        "normX": 0.4307,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 583.2,
+        "y": 8.5,
+        "width": 74.1,
+        "height": 26,
+        "normX": 0.405,
+        "normY": 0.0085,
+        "normWidth": 0.0515,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "id": "gen",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 39261
+      },
+      "id": 20,
+      "durationMs": 452
+    },
+    {
+      "kind": "click",
+      "label": "Mount 50 kN engine (bare)",
+      "startMs": 42221,
+      "endMs": 42710,
+      "point": {
+        "x": 99.5,
+        "y": 97,
+        "normX": 0.0691,
+        "normY": 0.097
+      },
+      "box": {
+        "x": 8,
+        "y": 84,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.084,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Mount 50 kN engine (bare)"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41000
+      },
+      "id": 21,
+      "durationMs": 489
+    },
+    {
+      "kind": "key",
+      "label": "2",
+      "startMs": 42714,
+      "endMs": 42985,
+      "data": {
+        "key": "2"
+      },
+      "id": 22,
+      "durationMs": 271
+    },
+    {
+      "kind": "drag",
+      "label": "#view canvas",
+      "startMs": 46171,
+      "endMs": 47743,
+      "from": {
+        "x": 820,
+        "y": 494.3,
+        "normX": 0.5694,
+        "normY": 0.4943
+      },
+      "to": {
+        "x": 620,
+        "y": 425,
+        "normX": 0.4306,
+        "normY": 0.425
+      },
+      "box": {
+        "x": 200,
+        "y": 44,
+        "width": 1000,
+        "height": 866,
+        "normX": 0.1389,
+        "normY": 0.044,
+        "normWidth": 0.6944,
+        "normHeight": 0.866
+      },
+      "target": {
+        "selector": "#view canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.62,
+          0.52
+        ],
+        "toNorm": [
+          0.42,
+          0.44
+        ],
+        "glideStartMs": 45506
+      },
+      "id": 23,
+      "durationMs": 1572
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-monolith-thrust",
+      "startMs": 48171,
+      "endMs": 48457,
+      "data": {
+        "slug": "04-monolith-thrust",
+        "narrative": "Solid monolith sustaining the 50 kN burn intact under live stress coloring.",
+        "imageRelPath": "screenshots/04-04-monolith-thrust.png",
+        "index": 4
+      },
+      "id": 24,
+      "durationMs": 286
+    },
+    {
+      "kind": "click",
+      "label": "Engine off",
+      "startMs": 49799,
+      "endMs": 50157,
+      "point": {
+        "x": 99.5,
+        "y": 127,
+        "normX": 0.0691,
+        "normY": 0.127
+      },
+      "box": {
+        "x": 8,
+        "y": 114,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.114,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Engine off"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 48457
+      },
+      "id": 25,
+      "durationMs": 358
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 50157,
+      "endMs": 60477,
+      "durationMs": 10320,
+      "data": {
+        "cueIndex": 5,
+        "text": "Understanding how thrust and spin load an asteroid is the heart of Labrek. Next, we throw boulders, trigger dust bursts, and inspect live physics overlays.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+      "startMs": 60939,
+      "endMs": 64815,
+      "box": {
+        "x": 168.4,
+        "y": 206.6,
+        "width": 1103.2,
+        "height": 622.7,
+        "normX": 0.1169,
+        "normY": 0.2066,
+        "normWidth": 0.7661,
+        "normHeight": 0.6227
+      },
+      "data": {
+        "heading": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+        "repoUrl": "https://games.cognotik.com/games/labrek-space-mining/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 27,
+      "durationMs": 3876
+    }
+  ]
+}

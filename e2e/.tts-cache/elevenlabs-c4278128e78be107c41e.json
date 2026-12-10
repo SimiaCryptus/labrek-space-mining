@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "In Labrek, physics is the game. Every push has an equal push back, and bonds snap whenever local load exceeds rock cohesion.",
+  "durationMs": 8800,
+  "createdAt": "2026-12-10T19:45:04.306Z"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Drag anywhere in the viewport to orbit the tumbling rubble pile, and press F to re-center. On the right, the Inspector and Survey panels track live mass, spin period, escape speed, and material composition.",
+  "durationMs": 12960,
+  "createdAt": "2026-12-10T19:43:41.230Z"
+}

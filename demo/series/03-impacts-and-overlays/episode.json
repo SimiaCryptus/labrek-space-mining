@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-impacts-and-overlays",
+  "title": "Episode 3 — Impacts, Dust & Diagnostic Overlays",
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:48:09.123Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 70.56,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Boulder impacts, dust bursts, stress & vector overlays, and time warp",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Silicate boulder projectile thrown at ×10 time warp.",
+          "imageRelPath": "screenshots/01-01-boulder-throw.png",
+          "alt": "Silicate boulder projectile thrown at ×10 time warp."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Three hundred regolith dust particles dispersing in microgravity.",
+          "imageRelPath": "screenshots/02-02-dust-burst.png",
+          "alt": "Three hundred regolith dust particles dispersing in microgravity."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live stress coloring (2) with relative velocity vectors (4) and spin/angular-momentum axes (6).",
+          "imageRelPath": "screenshots/03-03-stress-and-vectors.png",
+          "alt": "Live stress coloring (2) with relative velocity vectors (4) and spin/angular-momentum axes (6)."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Returned to material view (1) at ×1 warp and paused with Space.",
+          "imageRelPath": "screenshots/04-04-paused-material-view.png",
+          "alt": "Returned to material view (1) at ×1 warp and paused with Space."
+        }
+      ],
+      "durationMs": 70012
+    }
+  ]
+}

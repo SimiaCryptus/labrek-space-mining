@@ -1,0 +1,1023 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-gravity-classes-and-themes",
+  "title": "Episode 4 — Gravity, Asteroid Classes & Themes",
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:49:47.799Z",
+  "clockOriginEpochMs": 1796932107766,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 72880,
+    "rawVideoDurationMs": 72360
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 26,
+      "endMs": 2537,
+      "durationMs": 2511,
+      "label": "Gravity, Classes & Themes"
+    },
+    "gameplay": {
+      "startMs": 2537,
+      "endMs": 68558,
+      "durationMs": 66021,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 68558,
+      "endMs": 72452,
+      "durationMs": 3894,
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox"
+    },
+    "sections": [
+      {
+        "title": "Episode 4: Gravity multiplier, stratified & cometary bodies, and ThemeCAD themes",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 72453,
+        "durationMs": 72518
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Gravity, Classes & Themes",
+      "startMs": 26,
+      "endMs": 2537,
+      "box": {
+        "x": 164.3,
+        "y": 306.3,
+        "width": 1111.5,
+        "height": 405.6,
+        "normX": 0.1141,
+        "normY": 0.3063,
+        "normWidth": 0.7718,
+        "normHeight": 0.4056
+      },
+      "data": {
+        "badge": "Episode 4",
+        "title": "Gravity, Classes & Themes",
+        "subtitle": "Compare stratified, cometary, and contact binary bodies, boost gravity to 100×, and switch ThemeCAD palettes live.",
+        "commands": [
+          "Stratified",
+          "Cometary",
+          "G× 100",
+          "Theme Picker"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2511
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3181,
+      "endMs": 12941,
+      "durationMs": 9760,
+      "data": {
+        "cueIndex": 1,
+        "text": "Labrek includes six distinct asteroid classes and an adjustable gravity multiplier so you can compare realistic microgravity against accelerated dynamics.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13396,
+      "endMs": 20036,
+      "durationMs": 6640,
+      "data": {
+        "cueIndex": 2,
+        "text": "Here is a stratified asteroid with layered internal materials, visible right in the Survey composition breakdown.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "drag",
+      "label": "#view canvas",
+      "startMs": 14091,
+      "endMs": 15729,
+      "from": {
+        "x": 840,
+        "y": 477,
+        "normX": 0.5833,
+        "normY": 0.477
+      },
+      "to": {
+        "x": 540,
+        "y": 407.7,
+        "normX": 0.375,
+        "normY": 0.4077
+      },
+      "box": {
+        "x": 200,
+        "y": 44,
+        "width": 1000,
+        "height": 866,
+        "normX": 0.1389,
+        "normY": 0.044,
+        "normWidth": 0.6944,
+        "normHeight": 0.866
+      },
+      "target": {
+        "selector": "#view canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.64,
+          0.5
+        ],
+        "toNorm": [
+          0.34,
+          0.42
+        ],
+        "glideStartMs": 13406
+      },
+      "id": 4,
+      "durationMs": 1638
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-stratified-body",
+      "startMs": 20495,
+      "endMs": 20781,
+      "data": {
+        "slug": "01-stratified-body",
+        "narrative": "Stratified asteroid body at realistic 1× microgravity.",
+        "imageRelPath": "screenshots/01-01-stratified-body.png",
+        "index": 1
+      },
+      "id": 5,
+      "durationMs": 286
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 20781,
+      "endMs": 33901,
+      "durationMs": 13120,
+      "data": {
+        "cueIndex": 3,
+        "text": "Now let's generate an icy cometary body and boost gravity to one hundred times normal. The Inspector flags unphysical gravity while escape speed jumps tenfold, pulling ejected dust right back toward the surface.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 6
+    },
+    {
+      "kind": "click",
+      "label": "seed",
+      "startMs": 22023,
+      "endMs": 22320,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 20801
+      },
+      "id": 7,
+      "durationMs": 297
+    },
+    {
+      "kind": "type",
+      "label": "seed",
+      "startMs": 22320,
+      "endMs": 22800,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "text": "comet-4"
+      },
+      "id": 8,
+      "durationMs": 480
+    },
+    {
+      "kind": "select",
+      "label": "cls",
+      "startMs": 22800,
+      "endMs": 24158,
+      "point": {
+        "x": 283.6,
+        "y": 21.5,
+        "normX": 0.197,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 219.1,
+        "y": 7.5,
+        "width": 129,
+        "height": 28,
+        "normX": 0.1522,
+        "normY": 0.0075,
+        "normWidth": 0.0896,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "cls",
+        "text": "Rubble pile Monolith Stratified Cometary Metal fragment Contact binary"
+      },
+      "data": {
+        "value": "cometary"
+      },
+      "id": 9,
+      "durationMs": 1358
+    },
+    {
+      "kind": "click",
+      "label": "radius",
+      "startMs": 25402,
+      "endMs": 25609,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24174
+      },
+      "id": 10,
+      "durationMs": 207
+    },
+    {
+      "kind": "type",
+      "label": "radius",
+      "startMs": 25609,
+      "endMs": 25897,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "text": "24"
+      },
+      "id": 11,
+      "durationMs": 288
+    },
+    {
+      "kind": "select",
+      "label": "gmul",
+      "startMs": 25897,
+      "endMs": 27471,
+      "point": {
+        "x": 544.7,
+        "y": 21.5,
+        "normX": 0.3783,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 516.2,
+        "y": 7.5,
+        "width": 57,
+        "height": 28,
+        "normX": 0.3585,
+        "normY": 0.0075,
+        "normWidth": 0.0396,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "gmul",
+        "text": "1 10 100"
+      },
+      "data": {
+        "value": "100"
+      },
+      "id": 12,
+      "durationMs": 1574
+    },
+    {
+      "kind": "click",
+      "label": "gen",
+      "startMs": 28654,
+      "endMs": 29131,
+      "point": {
+        "x": 620.3,
+        "y": 21.5,
+        "normX": 0.4307,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 583.2,
+        "y": 8.5,
+        "width": 74.1,
+        "height": 26,
+        "normX": 0.405,
+        "normY": 0.0085,
+        "normWidth": 0.0515,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "id": "gen",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 27471
+      },
+      "id": 13,
+      "durationMs": 477
+    },
+    {
+      "kind": "click",
+      "label": "Dust burst",
+      "startMs": 30787,
+      "endMs": 31279,
+      "point": {
+        "x": 99.5,
+        "y": 217,
+        "normX": 0.0691,
+        "normY": 0.217
+      },
+      "box": {
+        "x": 8,
+        "y": 204,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.204,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Dust burst"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 29192
+      },
+      "id": 14,
+      "durationMs": 492
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-cometary-high-g",
+      "startMs": 34374,
+      "endMs": 34769,
+      "data": {
+        "slug": "02-cometary-high-g",
+        "narrative": "Cometary asteroid at 100× gravity with active dust burst and unphysical gravity warning.",
+        "imageRelPath": "screenshots/02-02-cometary-high-g.png",
+        "index": 2
+      },
+      "id": 15,
+      "durationMs": 395
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 34769,
+      "endMs": 45009,
+      "durationMs": 10240,
+      "data": {
+        "cueIndex": 4,
+        "text": "Finally, Labrek supports full perceptual color themes that restyle both the HUD and the Three.js lighting live. Let's inspect a contact binary in Synthwave.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
+    },
+    {
+      "kind": "click",
+      "label": "seed",
+      "startMs": 36278,
+      "endMs": 36525,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34785
+      },
+      "id": 17,
+      "durationMs": 247
+    },
+    {
+      "kind": "type",
+      "label": "seed",
+      "startMs": 36525,
+      "endMs": 36945,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "text": "twin-8"
+      },
+      "id": 18,
+      "durationMs": 420
+    },
+    {
+      "kind": "select",
+      "label": "cls",
+      "startMs": 36945,
+      "endMs": 38769,
+      "point": {
+        "x": 283.6,
+        "y": 21.5,
+        "normX": 0.197,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 219.1,
+        "y": 7.5,
+        "width": 129,
+        "height": 28,
+        "normX": 0.1522,
+        "normY": 0.0075,
+        "normWidth": 0.0896,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "cls",
+        "text": "Rubble pile Monolith Stratified Cometary Metal fragment Contact binary"
+      },
+      "data": {
+        "value": "binary"
+      },
+      "id": 19,
+      "durationMs": 1824
+    },
+    {
+      "kind": "click",
+      "label": "radius",
+      "startMs": 40268,
+      "endMs": 40439,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 38788
+      },
+      "id": 20,
+      "durationMs": 171
+    },
+    {
+      "kind": "type",
+      "label": "radius",
+      "startMs": 40439,
+      "endMs": 40729,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "text": "26"
+      },
+      "id": 21,
+      "durationMs": 290
+    },
+    {
+      "kind": "select",
+      "label": "gmul",
+      "startMs": 40729,
+      "endMs": 42401,
+      "point": {
+        "x": 544.7,
+        "y": 21.5,
+        "normX": 0.3783,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 516.2,
+        "y": 7.5,
+        "width": 57,
+        "height": 28,
+        "normX": 0.3585,
+        "normY": 0.0075,
+        "normWidth": 0.0396,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "gmul",
+        "text": "1 10 100"
+      },
+      "data": {
+        "value": "10"
+      },
+      "id": 22,
+      "durationMs": 1672
+    },
+    {
+      "kind": "click",
+      "label": "gen",
+      "startMs": 43696,
+      "endMs": 44059,
+      "point": {
+        "x": 620.3,
+        "y": 21.5,
+        "normX": 0.4307,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 583.2,
+        "y": 8.5,
+        "width": 74.1,
+        "height": 26,
+        "normX": 0.405,
+        "normY": 0.0085,
+        "normWidth": 0.0515,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "id": "gen",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 42401
+      },
+      "id": 23,
+      "durationMs": 363
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 45140,
+      "endMs": 45457,
+      "point": {
+        "x": 1368.7,
+        "y": 21.5,
+        "normX": 0.9505,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 1307.3,
+        "y": 9,
+        "width": 122.7,
+        "height": 25,
+        "normX": 0.9079,
+        "normY": 0.009,
+        "normWidth": 0.0852,
+        "normHeight": 0.025
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-picker-btn",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44167
+      },
+      "id": 24,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 46511,
+      "endMs": 46989,
+      "point": {
+        "x": 1337.5,
+        "y": 150.5,
+        "normX": 0.9288,
+        "normY": 0.1505
+      },
+      "box": {
+        "x": 1250,
+        "y": 136,
+        "width": 175,
+        "height": 29,
+        "normX": 0.8681,
+        "normY": 0.136,
+        "normWidth": 0.1215,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "menuitemradio",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 45465
+      },
+      "id": 25,
+      "durationMs": 478
+    },
+    {
+      "kind": "drag",
+      "label": "#view canvas",
+      "startMs": 47678,
+      "endMs": 48808,
+      "from": {
+        "x": 840,
+        "y": 494.3,
+        "normX": 0.5833,
+        "normY": 0.4943
+      },
+      "to": {
+        "x": 580,
+        "y": 425,
+        "normX": 0.4028,
+        "normY": 0.425
+      },
+      "box": {
+        "x": 200,
+        "y": 44,
+        "width": 1000,
+        "height": 866,
+        "normX": 0.1389,
+        "normY": 0.044,
+        "normWidth": 0.6944,
+        "normHeight": 0.866
+      },
+      "target": {
+        "selector": "#view canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.64,
+          0.52
+        ],
+        "toNorm": [
+          0.38,
+          0.44
+        ],
+        "glideStartMs": 47108
+      },
+      "id": 26,
+      "durationMs": 1130
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-theme-synthwave",
+      "startMs": 49239,
+      "endMs": 49475,
+      "data": {
+        "slug": "03-theme-synthwave",
+        "narrative": "Contact binary rendered with the Synthwave ThemeCAD palette.",
+        "imageRelPath": "screenshots/03-03-theme-synthwave.png",
+        "index": 3
+      },
+      "id": 27,
+      "durationMs": 236
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 49475,
+      "endMs": 57555,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 5,
+        "text": "Switching to New Game transforms the entire sandbox into a crisp daylight palette while keeping stress overlays and telemetry legible.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 28
+    },
+    {
+      "kind": "click",
+      "label": "Synthwave",
+      "startMs": 50465,
+      "endMs": 50752,
+      "point": {
+        "x": 1369,
+        "y": 21.5,
+        "normX": 0.9507,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 1308.1,
+        "y": 9,
+        "width": 121.9,
+        "height": 25,
+        "normX": 0.9084,
+        "normY": 0.009,
+        "normWidth": 0.0847,
+        "normHeight": 0.025
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-picker-btn",
+        "text": "Synthwave"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 49475
+      },
+      "id": 29,
+      "durationMs": 287
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 51755,
+      "endMs": 52176,
+      "point": {
+        "x": 1337.5,
+        "y": 88.5,
+        "normX": 0.9288,
+        "normY": 0.0885
+      },
+      "box": {
+        "x": 1250,
+        "y": 74,
+        "width": 175,
+        "height": 29,
+        "normX": 0.8681,
+        "normY": 0.074,
+        "normWidth": 0.1215,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "menuitemradio",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 50762
+      },
+      "id": 30,
+      "durationMs": 421
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-theme-newgame",
+      "startMs": 58021,
+      "endMs": 58200,
+      "data": {
+        "slug": "04-theme-newgame",
+        "narrative": "Same contact binary scene restyled live with the light New Game palette.",
+        "imageRelPath": "screenshots/04-04-theme-newgame.png",
+        "index": 4
+      },
+      "id": 31,
+      "durationMs": 179
+    },
+    {
+      "kind": "click",
+      "label": "New Game",
+      "startMs": 59116,
+      "endMs": 59433,
+      "point": {
+        "x": 1368.7,
+        "y": 21.5,
+        "normX": 0.9505,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 1307.3,
+        "y": 9,
+        "width": 122.7,
+        "height": 25,
+        "normX": 0.9079,
+        "normY": 0.009,
+        "normWidth": 0.0852,
+        "normHeight": 0.025
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-picker-btn",
+        "text": "New Game"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 58200
+      },
+      "id": 32,
+      "durationMs": 317
+    },
+    {
+      "kind": "click",
+      "label": "Main Menu",
+      "startMs": 60393,
+      "endMs": 60834,
+      "point": {
+        "x": 1337.5,
+        "y": 57.5,
+        "normX": 0.9288,
+        "normY": 0.0575
+      },
+      "box": {
+        "x": 1250,
+        "y": 43,
+        "width": 175,
+        "height": 29,
+        "normX": 0.8681,
+        "normY": 0.043,
+        "normWidth": 0.1215,
+        "normHeight": 0.029
+      },
+      "target": {
+        "tag": "button",
+        "className": "theme-option",
+        "role": "menuitemradio",
+        "text": "Main Menu"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 59439
+      },
+      "id": 33,
+      "durationMs": 441
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 60897,
+      "endMs": 68097,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 6,
+        "text": "That wraps up our tour of Labrek Space Mining. Pick a seed, fire a thruster, and see what survives microgravity.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 34
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+      "startMs": 68558,
+      "endMs": 72452,
+      "box": {
+        "x": 168.4,
+        "y": 206.6,
+        "width": 1103.2,
+        "height": 622.7,
+        "normX": 0.1169,
+        "normY": 0.2066,
+        "normWidth": 0.7661,
+        "normHeight": 0.6227
+      },
+      "data": {
+        "heading": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+        "repoUrl": "https://games.cognotik.com/games/labrek-space-mining/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "mainMenu",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 35,
+      "durationMs": 3894
+    }
+  ]
+}

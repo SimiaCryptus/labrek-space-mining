@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "That wraps up our tour of Labrek Space Mining. Pick a seed, fire a thruster, and see what survives microgravity.",
+  "durationMs": 7200,
+  "createdAt": "2026-12-10T19:48:27.675Z"
+}

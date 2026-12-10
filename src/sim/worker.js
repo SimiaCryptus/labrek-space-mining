@@ -18,13 +18,14 @@ self.onmessage = (e) => {
   const m = e.data;
   if (m.type === 'init') {
      // per-voxel strength/density heterogeneity must follow the asteroid seed
-     world = new World({ seed: hashString(String(m.seed) + '|vox'), G: 6.674e-11 * (m.gmul || 1) });
-    survey = generateAsteroid(world, { seed: m.seed, cls: m.cls, radius: m.radius });
+     world = new World({ seed: hashString(String(m.seed) + '|vox'), G: 6.674e-11 * (m.gmul || 1), planar: !!m.classic });
+    survey = generateAsteroid(world, { seed: m.seed, cls: m.cls, radius: m.radius, classic: !!m.classic });
     sentOrder.clear(); engine = null; lastStressTick = -1e9;
     for (const c of world.clusters.values()) c.dirty = true;
-    self.postMessage({ type: 'survey', survey, gmul: m.gmul || 1 });
+    self.postMessage({ type: 'survey', survey, gmul: m.gmul || 1, classic: !!m.classic });
     if (!timer) timer = setInterval(loop, 16);
   } else if (m.type === 'pause') paused = !paused;
+  else if (m.type === 'setPaused') paused = !!m.paused;
   else if (m.type === 'warp') { const i = Math.max(0, Math.min(WARPS.length - 1, WARPS.indexOf(warp) + m.dir)); warp = WARPS[i]; }
   else if (m.type === 'cmd' && world) command(m.cmd);
 };
@@ -49,15 +50,18 @@ function command(cmd) {
   else if (cmd === 'spin') { c.w = scale(c.w, 1.25); c.stressActive = true; world.emit('spin', { cluster: c.id }); }
   else if (cmd === 'throw') {
     const nc = world.newCluster();
-    for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < 3; z++) world.addVoxel(nc, x, y, z, MAT.SIL, 1);
+    const zMax = world.planar ? 1 : 3;
+    for (let x = 0; x < 3; x++) for (let y = 0; y < 3; y++) for (let z = 0; z < zMax; z++) world.addVoxel(nc, x, y, z, MAT.SIL, 1);
     for (const id of nc.voxels) world.bondNeighbors(nc, id);
-    nc.X = add(c.X, [0, c.rad + 20, 0]); nc.V = add(c.V, [0, -0.3, 0]);
+    nc.X = add(c.X, [0, c.rad + 20, 0]); nc.V = add(c.V, [0, world.planar ? -0.35 : -0.3, 0]);
     world.emit('throw', { cluster: nc.id });
   } else if (cmd === 'dust') {
-    const R = quatToMat(c.q), id = surfaceVoxel(c, [0, 0, 1]);
+    const R = quatToMat(c.q), id = surfaceVoxel(c, world.planar ? [0, 1, 0] : [0, 0, 1]);
     const p = worldPos(world.vox, c, id, R);
     for (let i = 0; i < 300; i++) {
-      const d = norm([world.rng() - 0.5, world.rng() - 0.5, world.rng() + 0.2]);
+      const d = world.planar
+        ? norm([world.rng() - 0.5, world.rng() + 0.2, 0])
+        : norm([world.rng() - 0.5, world.rng() - 0.5, world.rng() + 0.2]);
       world.particles.spawn(add(p, scale(d, 2.5)), add(c.V, scale(d, 0.005 + 0.1 * world.rng())), 5, MAT.REG);
     }
   }

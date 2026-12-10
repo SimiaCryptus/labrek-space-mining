@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Press one to return to material coloring, comma to step time warp back down, and Space to pause the simulation for a clean inspection frame.",
+  "durationMs": 8960,
+  "createdAt": "2026-12-10T19:46:46.367Z"
+}

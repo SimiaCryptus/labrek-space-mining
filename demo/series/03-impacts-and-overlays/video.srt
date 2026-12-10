@@ -1,0 +1,24 @@
+1
+00:00:03,332 --> 00:00:12,532
+Beyond engines and spin, Labrek lets you test kinetic impacts, eject regolith plumes, and inspect internal forces with diagnostic overlays.
+
+2
+00:00:12,989 --> 00:00:21,869
+Clicking Throw boulder spawns a silicate projectile on a collision course. Speeding up time warp with the period key brings the impact into view quickly.
+
+3
+00:00:22,609 --> 00:00:31,329
+Triggering a dust burst ejects three hundred fine regolith particles into microgravity, forming a slow drifting cloud around the tumbling body.
+
+4
+00:00:32,090 --> 00:00:43,370
+Hotkeys reveal what is happening inside the rock: press two for live per-voxel stress, four for relative velocity vectors, and six for spin and angular-momentum axes.
+
+5
+00:00:44,263 --> 00:00:53,223
+Press one to return to material coloring, comma to step time warp back down, and Space to pause the simulation for a clean inspection frame.
+
+6
+00:00:54,395 --> 00:01:05,595
+These diagnostic views make it easy to trace every fracture and momentum exchange. In our final episode, we explore gravity multipliers, exotic classes, and color themes.
+

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Triggering a dust burst ejects three hundred fine regolith particles into microgravity, forming a slow drifting cloud around the tumbling body.",
+  "durationMs": 8720,
+  "createdAt": "2026-12-10T19:46:40.493Z"
+}

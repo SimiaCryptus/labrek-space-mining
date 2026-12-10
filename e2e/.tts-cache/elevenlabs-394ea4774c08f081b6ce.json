@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Switching to a contact binary creates two weakly joined lobes with a much slower breakup limit—ideal for testing tidal and rotational stress.",
+  "durationMs": 9040,
+  "createdAt": "2026-12-10T19:43:47.930Z"
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-gravity-classes-and-themes",
+  "title": "Episode 4 — Gravity, Asteroid Classes & Themes",
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:49:47.801Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 72.88,
+    "cueCount": 6
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 4: Gravity multiplier, stratified & cometary bodies, and ThemeCAD themes",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Stratified asteroid body at realistic 1× microgravity.",
+          "imageRelPath": "screenshots/01-01-stratified-body.png",
+          "alt": "Stratified asteroid body at realistic 1× microgravity."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Cometary asteroid at 100× gravity with active dust burst and unphysical gravity warning.",
+          "imageRelPath": "screenshots/02-02-cometary-high-g.png",
+          "alt": "Cometary asteroid at 100× gravity with active dust burst and unphysical gravity warning."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Contact binary rendered with the Synthwave ThemeCAD palette.",
+          "imageRelPath": "screenshots/03-03-theme-synthwave.png",
+          "alt": "Contact binary rendered with the Synthwave ThemeCAD palette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Same contact binary scene restyled live with the light New Game palette.",
+          "imageRelPath": "screenshots/04-04-theme-newgame.png",
+          "alt": "Same contact binary scene restyled live with the light New Game palette."
+        }
+      ],
+      "durationMs": 72518
+    }
+  ]
+}

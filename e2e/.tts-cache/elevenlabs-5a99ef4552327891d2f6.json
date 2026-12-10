@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Switching to New Game transforms the entire sandbox into a crisp daylight palette while keeping stress overlays and telemetry legible.",
+  "durationMs": 8080,
+  "createdAt": "2026-12-10T19:48:25.203Z"
+}

@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Clicking Throw boulder spawns a silicate projectile on a collision course. Speeding up time warp with the period key brings the impact into view quickly.",
+  "durationMs": 8880,
+  "createdAt": "2026-12-10T19:46:37.898Z"
+}

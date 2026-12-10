@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:49:48.038Z",
+  "episodes": [
+    {
+      "slug": "01-asteroid-survey",
+      "title": "Episode 1 — Asteroid Generation & Survey",
+      "duration": "62.7s",
+      "durationSec": 62.68,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-thrust-and-fracture",
+      "title": "Episode 2 — Thrust, Spin & Microgravity Fracture",
+      "duration": "65.2s",
+      "durationSec": 65.16,
+      "provider": "elevenlabs",
+      "cueCount": 5,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-impacts-and-overlays",
+      "title": "Episode 3 — Impacts, Dust & Diagnostic Overlays",
+      "duration": "70.6s",
+      "durationSec": 70.56,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-gravity-classes-and-themes",
+      "title": "Episode 4 — Gravity, Asteroid Classes & Themes",
+      "duration": "72.9s",
+      "durationSec": 72.88,
+      "provider": "elevenlabs",
+      "cueCount": 6,
+      "hasVideo": true,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

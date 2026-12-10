@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Hotkeys reveal what is happening inside the rock: press two for live per-voxel stress, four for relative velocity vectors, and six for spin and angular-momentum axes.",
+  "durationMs": 11280,
+  "createdAt": "2026-12-10T19:46:43.545Z"
+}

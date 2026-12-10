@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Labrek includes six distinct asteroid classes and an adjustable gravity multiplier so you can compare realistic microgravity against accelerated dynamics.",
+  "durationMs": 9760,
+  "createdAt": "2026-12-10T19:48:12.724Z"
+}

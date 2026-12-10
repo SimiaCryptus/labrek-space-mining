@@ -1,0 +1,769 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-asteroid-survey",
+  "title": "Episode 1 — Asteroid Generation & Survey",
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:45:01.038Z",
+  "clockOriginEpochMs": 1796931831772,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 62680,
+    "rawVideoDurationMs": 62160
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 15,
+      "endMs": 2542,
+      "durationMs": 2527,
+      "label": "Asteroid Generation & Survey"
+    },
+    "gameplay": {
+      "startMs": 2542,
+      "endMs": 58919,
+      "durationMs": 56377,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 58919,
+      "endMs": 62799,
+      "durationMs": 3880,
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox"
+    },
+    "sections": [
+      {
+        "title": "Episode 1: Asteroid generation, orbit inspection, and survey telemetry",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 62801,
+        "durationMs": 62910
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Asteroid Generation & Survey",
+      "startMs": 15,
+      "endMs": 2542,
+      "box": {
+        "x": 168.4,
+        "y": 316.7,
+        "width": 1103.2,
+        "height": 402.6,
+        "normX": 0.1169,
+        "normY": 0.3167,
+        "normWidth": 0.7661,
+        "normHeight": 0.4026
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "Asteroid Generation & Survey",
+        "subtitle": "Generate deterministic 3D voxel asteroids across structural classes, orbit the body, and read live survey telemetry.",
+        "commands": [
+          "Seed",
+          "Class",
+          "Radius",
+          "Generate",
+          "Orbit / F"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2527
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3440,
+      "endMs": 12320,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Labrek Space Mining, a microgravity physics sandbox where every two-meter voxel has real mass, cohesion, and self-gravity.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-rubble-default",
+      "startMs": 12785,
+      "endMs": 13054,
+      "data": {
+        "slug": "01-rubble-default",
+        "narrative": "Default labrek-1 rubble pile with live Inspector and Survey panels.",
+        "imageRelPath": "screenshots/01-01-rubble-default.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 269
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 13054,
+      "endMs": 26014,
+      "durationMs": 12960,
+      "data": {
+        "cueIndex": 2,
+        "text": "Drag anywhere in the viewport to orbit the tumbling rubble pile, and press F to re-center. On the right, the Inspector and Survey panels track live mass, spin period, escape speed, and material composition.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "drag",
+      "label": "#view canvas",
+      "startMs": 13912,
+      "endMs": 15462,
+      "from": {
+        "x": 860,
+        "y": 511.6,
+        "normX": 0.5972,
+        "normY": 0.5116
+      },
+      "to": {
+        "x": 520,
+        "y": 373.1,
+        "normX": 0.3611,
+        "normY": 0.3731
+      },
+      "box": {
+        "x": 200,
+        "y": 44,
+        "width": 1000,
+        "height": 866,
+        "normX": 0.1389,
+        "normY": 0.044,
+        "normWidth": 0.6944,
+        "normHeight": 0.866
+      },
+      "target": {
+        "selector": "#view canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.66,
+          0.54
+        ],
+        "toNorm": [
+          0.32,
+          0.38
+        ],
+        "glideStartMs": 13065
+      },
+      "id": 5,
+      "durationMs": 1550
+    },
+    {
+      "kind": "drag",
+      "label": "#view canvas",
+      "startMs": 16601,
+      "endMs": 18110,
+      "from": {
+        "x": 560,
+        "y": 407.7,
+        "normX": 0.3889,
+        "normY": 0.4077
+      },
+      "to": {
+        "x": 780,
+        "y": 529,
+        "normX": 0.5417,
+        "normY": 0.529
+      },
+      "box": {
+        "x": 200,
+        "y": 44,
+        "width": 1000,
+        "height": 866,
+        "normX": 0.1389,
+        "normY": 0.044,
+        "normWidth": 0.6944,
+        "normHeight": 0.866
+      },
+      "target": {
+        "selector": "#view canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.36,
+          0.42
+        ],
+        "toNorm": [
+          0.58,
+          0.56
+        ],
+        "glideStartMs": 15968
+      },
+      "id": 6,
+      "durationMs": 1509
+    },
+    {
+      "kind": "key",
+      "label": "f",
+      "startMs": 18597,
+      "endMs": 18905,
+      "data": {
+        "key": "f"
+      },
+      "id": 7,
+      "durationMs": 308
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-orbit-inspect",
+      "startMs": 26474,
+      "endMs": 26795,
+      "data": {
+        "slug": "02-orbit-inspect",
+        "narrative": "Orbited 3D view showing tumbling voxels and live Survey breakdown.",
+        "imageRelPath": "screenshots/02-02-orbit-inspect.png",
+        "index": 2
+      },
+      "id": 8,
+      "durationMs": 321
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 26795,
+      "endMs": 36475,
+      "durationMs": 9680,
+      "data": {
+        "cueIndex": 3,
+        "text": "The top bar builds deterministic bodies from any seed, class, and radius. Let's generate a thirty-meter solid monolith under the seed ceres-nine.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 9
+    },
+    {
+      "kind": "click",
+      "label": "seed",
+      "startMs": 28029,
+      "endMs": 28266,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 26812
+      },
+      "id": 10,
+      "durationMs": 237
+    },
+    {
+      "kind": "type",
+      "label": "seed",
+      "startMs": 28266,
+      "endMs": 28731,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "text": "ceres-9"
+      },
+      "id": 11,
+      "durationMs": 465
+    },
+    {
+      "kind": "select",
+      "label": "cls",
+      "startMs": 28732,
+      "endMs": 30162,
+      "point": {
+        "x": 283.6,
+        "y": 21.5,
+        "normX": 0.197,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 219.1,
+        "y": 7.5,
+        "width": 129,
+        "height": 28,
+        "normX": 0.1522,
+        "normY": 0.0075,
+        "normWidth": 0.0896,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "cls",
+        "text": "Rubble pile Monolith Stratified Cometary Metal fragment Contact binary"
+      },
+      "data": {
+        "value": "monolith"
+      },
+      "id": 12,
+      "durationMs": 1430
+    },
+    {
+      "kind": "click",
+      "label": "radius",
+      "startMs": 31280,
+      "endMs": 31574,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 30178
+      },
+      "id": 13,
+      "durationMs": 294
+    },
+    {
+      "kind": "type",
+      "label": "radius",
+      "startMs": 31574,
+      "endMs": 31866,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "text": "30"
+      },
+      "id": 14,
+      "durationMs": 292
+    },
+    {
+      "kind": "click",
+      "label": "gen",
+      "startMs": 33116,
+      "endMs": 33529,
+      "point": {
+        "x": 620.3,
+        "y": 21.5,
+        "normX": 0.4307,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 583.2,
+        "y": 8.5,
+        "width": 74.1,
+        "height": 26,
+        "normX": 0.405,
+        "normY": 0.0085,
+        "normWidth": 0.0515,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "id": "gen",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 31866
+      },
+      "id": 15,
+      "durationMs": 413
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-monolith-generated",
+      "startMs": 36958,
+      "endMs": 37467,
+      "data": {
+        "slug": "03-monolith-generated",
+        "narrative": "Thirty-meter solid monolith generated from seed ceres-9.",
+        "imageRelPath": "screenshots/03-03-monolith-generated.png",
+        "index": 3
+      },
+      "id": 16,
+      "durationMs": 509
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 37467,
+      "endMs": 46507,
+      "durationMs": 9040,
+      "data": {
+        "cueIndex": 4,
+        "text": "Switching to a contact binary creates two weakly joined lobes with a much slower breakup limit—ideal for testing tidal and rotational stress.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "click",
+      "label": "seed",
+      "startMs": 39048,
+      "endMs": 39354,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 37485
+      },
+      "id": 18,
+      "durationMs": 306
+    },
+    {
+      "kind": "type",
+      "label": "seed",
+      "startMs": 39354,
+      "endMs": 39778,
+      "point": {
+        "x": 108.8,
+        "y": 21.5,
+        "normX": 0.0756,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 43.8,
+        "y": 8.5,
+        "width": 130,
+        "height": 26,
+        "normX": 0.0304,
+        "normY": 0.0085,
+        "normWidth": 0.0903,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "seed"
+      },
+      "data": {
+        "text": "twin-7"
+      },
+      "id": 19,
+      "durationMs": 424
+    },
+    {
+      "kind": "select",
+      "label": "cls",
+      "startMs": 39778,
+      "endMs": 41755,
+      "point": {
+        "x": 283.6,
+        "y": 21.5,
+        "normX": 0.197,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 219.1,
+        "y": 7.5,
+        "width": 129,
+        "height": 28,
+        "normX": 0.1522,
+        "normY": 0.0075,
+        "normWidth": 0.0896,
+        "normHeight": 0.028
+      },
+      "target": {
+        "tag": "select",
+        "id": "cls",
+        "text": "Rubble pile Monolith Stratified Cometary Metal fragment Contact binary"
+      },
+      "data": {
+        "value": "binary"
+      },
+      "id": 20,
+      "durationMs": 1977
+    },
+    {
+      "kind": "click",
+      "label": "radius",
+      "startMs": 43520,
+      "endMs": 43850,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 41773
+      },
+      "id": 21,
+      "durationMs": 330
+    },
+    {
+      "kind": "type",
+      "label": "radius",
+      "startMs": 43850,
+      "endMs": 44139,
+      "point": {
+        "x": 436.1,
+        "y": 21.5,
+        "normX": 0.3029,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 403.1,
+        "y": 8.5,
+        "width": 66,
+        "height": 26,
+        "normX": 0.2799,
+        "normY": 0.0085,
+        "normWidth": 0.0458,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "input",
+        "id": "radius"
+      },
+      "data": {
+        "text": "26"
+      },
+      "id": 22,
+      "durationMs": 289
+    },
+    {
+      "kind": "click",
+      "label": "gen",
+      "startMs": 45596,
+      "endMs": 46077,
+      "point": {
+        "x": 620.3,
+        "y": 21.5,
+        "normX": 0.4307,
+        "normY": 0.0215
+      },
+      "box": {
+        "x": 583.2,
+        "y": 8.5,
+        "width": 74.1,
+        "height": 26,
+        "normX": 0.405,
+        "normY": 0.0085,
+        "normWidth": 0.0515,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "id": "gen",
+        "text": "Generate"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44139
+      },
+      "id": 23,
+      "durationMs": 481
+    },
+    {
+      "kind": "drag",
+      "label": "#view canvas",
+      "startMs": 46729,
+      "endMs": 48000,
+      "from": {
+        "x": 840,
+        "y": 494.3,
+        "normX": 0.5833,
+        "normY": 0.4943
+      },
+      "to": {
+        "x": 560,
+        "y": 407.7,
+        "normX": 0.3889,
+        "normY": 0.4077
+      },
+      "box": {
+        "x": 200,
+        "y": 44,
+        "width": 1000,
+        "height": 866,
+        "normX": 0.1389,
+        "normY": 0.044,
+        "normWidth": 0.6944,
+        "normHeight": 0.866
+      },
+      "target": {
+        "selector": "#view canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.64,
+          0.52
+        ],
+        "toNorm": [
+          0.36,
+          0.42
+        ],
+        "glideStartMs": 46116
+      },
+      "id": 24,
+      "durationMs": 1271
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-contact-binary",
+      "startMs": 48347,
+      "endMs": 48532,
+      "data": {
+        "slug": "04-contact-binary",
+        "narrative": "Two-lobed contact binary asteroid orbiting in microgravity.",
+        "imageRelPath": "screenshots/04-04-contact-binary.png",
+        "index": 4
+      },
+      "id": 25,
+      "durationMs": 185
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 48532,
+      "endMs": 58452,
+      "durationMs": 9920,
+      "data": {
+        "cueIndex": 5,
+        "text": "Every parameter stays synced in the URL so you can share exact asteroids with a single link. Next up, we bolt on a rocket engine and test structural fracture.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 26
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+      "startMs": 58919,
+      "endMs": 62799,
+      "box": {
+        "x": 168.4,
+        "y": 206.6,
+        "width": 1103.2,
+        "height": 622.7,
+        "normX": 0.1169,
+        "normY": 0.2066,
+        "normWidth": 0.7661,
+        "normHeight": 0.6227
+      },
+      "data": {
+        "heading": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+        "repoUrl": "https://games.cognotik.com/games/labrek-space-mining/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 27,
+      "durationMs": 3880
+    }
+  ]
+}

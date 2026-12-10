@@ -11,8 +11,8 @@ import { add, sub, scale, cross, len, mv, mtv, mm, mt, madd, msub, mscale, skew,
 export const N_BREAK = 256;
 
 export class World {
-  constructor({ seed = 1, G = 6.674e-11, gridThreshold = 2000 } = {}) {
-    this.G = G; this.rng = mulberry32(seed);
+  constructor({ seed = 1, G = 6.674e-11, gridThreshold = 2000, planar = false } = {}) {
+    this.G = G; this.planar = !!planar; this.rng = mulberry32(seed);
     this.vox = new VoxelStore(); this.bonds = new BondStore(this.vox);
     this.clusters = new Map(); this.nextId = 1;
     this.particles = new ParticlePool();
@@ -137,8 +137,15 @@ export class World {
   }
 
   integrate(c, dt) {
+    if (this.planar) {
+      c.F[2] = 0;
+      c.T[0] = 0;
+      c.T[1] = 0;
+    }
     c.V = add(c.V, scale(c.F, dt / c.M));
+    if (this.planar) c.V[2] = 0;
     c.X = add(c.X, scale(c.V, dt));
+    if (this.planar) c.X[2] = 0;
     const R = quatToMat(c.q);
     // implicit gyroscopic (Catto), body frame
     let wb = mtv(R, c.w);
@@ -148,8 +155,10 @@ export class World {
     wb = sub(wb, mv(inv3(J), f));
     wb = add(wb, mv(c.IbInv, scale(mtv(R, c.T), dt)));
     c.w = mv(R, wb);
+    if (this.planar) { c.w[0] = 0; c.w[1] = 0; }
     const dq = qmul([0, c.w[0], c.w[1], c.w[2]], c.q);
     c.q = qnorm(c.q.map((x, i) => x + 0.5 * dq[i] * dt));
+    if (this.planar) c.q = qnorm([c.q[0], 0, 0, c.q[3]]);
     c.A = scale(sub(c.V, c.V0), 1 / dt);
     c.alpha = scale(sub(c.w, c.w0), 1 / dt);
   }
@@ -207,7 +216,7 @@ export class World {
     for (const id of [...B.voxels]) {
       const pw = worldPos(vox, B, id, Rb);
       const pl = add(mtv(Ra, sub(pw, A.X)), A.com);
-      const x = Math.round(pl[0] / L), y = Math.round(pl[1] / L), z = Math.round(pl[2] / L);
+      const x = Math.round(pl[0] / L), y = Math.round(pl[1] / L), z = this.planar ? 0 : Math.round(pl[2] / L);
       const k = key(x, y, z);
       B.voxels.delete(id); B.occ.delete(key(vox.x[id], vox.y[id], vox.z[id]));
       if (A.occ.has(k)) { // collision on re-lattice: eject as particle (mass-conserving)

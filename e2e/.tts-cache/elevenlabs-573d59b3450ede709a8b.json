@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Now let's generate an icy cometary body and boost gravity to one hundred times normal. The Inspector flags unphysical gravity while escape speed jumps tenfold, pulling ejected dust right back toward the surface.",
+  "durationMs": 13120,
+  "createdAt": "2026-12-10T19:48:19.177Z"
+}

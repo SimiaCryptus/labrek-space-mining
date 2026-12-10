@@ -1,0 +1,24 @@
+1
+00:00:03,181 --> 00:00:12,941
+Labrek includes six distinct asteroid classes and an adjustable gravity multiplier so you can compare realistic microgravity against accelerated dynamics.
+
+2
+00:00:13,396 --> 00:00:20,036
+Here is a stratified asteroid with layered internal materials, visible right in the Survey composition breakdown.
+
+3
+00:00:20,781 --> 00:00:33,901
+Now let's generate an icy cometary body and boost gravity to one hundred times normal. The Inspector flags unphysical gravity while escape speed jumps tenfold, pulling ejected dust right back toward the surface.
+
+4
+00:00:34,769 --> 00:00:45,009
+Finally, Labrek supports full perceptual color themes that restyle both the HUD and the Three.js lighting live. Let's inspect a contact binary in Synthwave.
+
+5
+00:00:49,475 --> 00:00:57,555
+Switching to New Game transforms the entire sandbox into a crisp daylight palette while keeping stress overlays and telemetry legible.
+
+6
+00:01:00,897 --> 00:01:08,097
+That wraps up our tour of Labrek Space Mining. Pick a seed, fire a thruster, and see what survives microgravity.
+

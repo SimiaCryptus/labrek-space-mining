@@ -1,0 +1,20 @@
+1
+00:00:03,440 --> 00:00:12,320
+Welcome to Labrek Space Mining, a microgravity physics sandbox where every two-meter voxel has real mass, cohesion, and self-gravity.
+
+2
+00:00:13,054 --> 00:00:26,014
+Drag anywhere in the viewport to orbit the tumbling rubble pile, and press F to re-center. On the right, the Inspector and Survey panels track live mass, spin period, escape speed, and material composition.
+
+3
+00:00:26,795 --> 00:00:36,475
+The top bar builds deterministic bodies from any seed, class, and radius. Let's generate a thirty-meter solid monolith under the seed ceres-nine.
+
+4
+00:00:37,467 --> 00:00:46,507
+Switching to a contact binary creates two weakly joined lobes with a much slower breakup limit—ideal for testing tidal and rotational stress.
+
+5
+00:00:48,532 --> 00:00:58,452
+Every parameter stays synced in the URL so you can share exact asteroids with a single link. Next up, we bolt on a rocket engine and test structural fracture.
+

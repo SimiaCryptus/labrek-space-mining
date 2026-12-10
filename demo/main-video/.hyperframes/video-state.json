@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "historyId": "44014320-cd51-465b-849e-46fe3a8a11f6",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "build-composition.mjs": {
+      "hash": "6ef20f25b40bd1547730fb80c0aacd32b3863a453a8ff903a92e795ec4cab4f9",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/6e/6ef20f25b40bd1547730fb80c0aacd32b3863a453a8ff903a92e795ec4cab4f9"
+    },
+    "compositions/chapter-banner.html": {
+      "hash": "bc8f78b2ba87111a027ab9fbae57e945a38f0b224dc99acfff580bd7f97eeaaf",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/bc/bc8f78b2ba87111a027ab9fbae57e945a38f0b224dc99acfff580bd7f97eeaaf"
+    },
+    "compositions/fx-overlay.html": {
+      "hash": "62a52f928193b61cb16d0ecdcf1cde04a6cf537b8ff4be3ed4b034702c443bb7",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/62/62a52f928193b61cb16d0ecdcf1cde04a6cf537b8ff4be3ed4b034702c443bb7"
+    },
+    "compositions/generated/banner-1.html": {
+      "hash": "5f8bf94bae0dccde1e149665386ad7cda3c0aa240ea49e5b5c3564bae8303563",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/5f/5f8bf94bae0dccde1e149665386ad7cda3c0aa240ea49e5b5c3564bae8303563"
+    },
+    "compositions/generated/banner-2.html": {
+      "hash": "dbc39e54c9c8d72f01b817977f23345473b4311f73a0d1e9108934440abb6daf",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/db/dbc39e54c9c8d72f01b817977f23345473b4311f73a0d1e9108934440abb6daf"
+    },
+    "compositions/generated/banner-3.html": {
+      "hash": "e5bcffcfaac35204c0e88f55bb7956a2a4f5e4a21f43dee3c617598373201684",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/e5/e5bcffcfaac35204c0e88f55bb7956a2a4f5e4a21f43dee3c617598373201684"
+    },
+    "compositions/generated/banner-4.html": {
+      "hash": "e8c0251c3fbc316c322bcef1e41f08940d8e5a366cc039245f3b055aa6410eab",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/e8/e8c0251c3fbc316c322bcef1e41f08940d8e5a366cc039245f3b055aa6410eab"
+    },
+    "compositions/generated/fx-2-1.html": {
+      "hash": "bcf1e06254afb8f019ca21263b81fff0d52cf2a23dc22ff7eaeccf5dd9bde26b",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/bc/bcf1e06254afb8f019ca21263b81fff0d52cf2a23dc22ff7eaeccf5dd9bde26b"
+    },
+    "compositions/generated/fx-3-1.html": {
+      "hash": "5775db2f645271db41190bf6b2d8d85e5c81f93ceb9d4bb9ea0b829b686bb760",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/57/5775db2f645271db41190bf6b2d8d85e5c81f93ceb9d4bb9ea0b829b686bb760"
+    },
+    "compositions/intro.html": {
+      "hash": "bf87ee69885535bf37d49fd5c3ed915a60b00065ef2ce7098a4fc236d1521dc2",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/bf/bf87ee69885535bf37d49fd5c3ed915a60b00065ef2ce7098a4fc236d1521dc2"
+    },
+    "compositions/outro.html": {
+      "hash": "0609097b3fc194be2549b5ea6babfb4ac5a40ea7af5555d12fae07c4c2e03a1e",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/06/0609097b3fc194be2549b5ea6babfb4ac5a40ea7af5555d12fae07c4c2e03a1e"
+    },
+    "index.html": {
+      "hash": "9e4a0e3b0f5fd7da4f98ea4ebad220d1d79786d8462174dfbb8301aa2fd0a37e",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/9e/9e4a0e3b0f5fd7da4f98ea4ebad220d1d79786d8462174dfbb8301aa2fd0a37e"
+    },
+    "render.sh": {
+      "hash": "b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/b0/b0129dd8d52831623cb2ff722425c81f5be58c29adf7fe78ed23b074d900ade4"
+    },
+    "trailer.config.json": {
+      "hash": "e6b28c1b760df10e7b6a3b6d10886dad07caab8649bc059ad74781f72b9696b0",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/e6/e6b28c1b760df10e7b6a3b6d10886dad07caab8649bc059ad74781f72b9696b0"
+    },
+    "assets/clips/01-asteroid-survey.mp4": {
+      "hash": "d9ab984c2431790e8717825cfdfafb5a957101fbdfc34c29fc80a8dd8722af1c",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/d9/d9ab984c2431790e8717825cfdfafb5a957101fbdfc34c29fc80a8dd8722af1c"
+    },
+    "assets/clips/02-thrust-and-fracture.mp4": {
+      "hash": "6963606a4a4ee2116e954fd51ce26a72ab816e141e355c698e0de879f320b430",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/69/6963606a4a4ee2116e954fd51ce26a72ab816e141e355c698e0de879f320b430"
+    },
+    "assets/clips/03-impacts-and-overlays.mp4": {
+      "hash": "6eeb330748f9f30d00d4b7290778c9e87cbd0ff34bdf7ad344d218a813eb9076",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/6e/6eeb330748f9f30d00d4b7290778c9e87cbd0ff34bdf7ad344d218a813eb9076"
+    },
+    "assets/clips/04-gravity-classes-and-themes.mp4": {
+      "hash": "09ad54779a86c1fbf8addf8f1f5058254699f12157779ddaad80a699bba47a1b",
+      "content": "/home/andrew/.cache/hyperframes/history/44014320-cd51-465b-849e-46fe3a8a11f6/blobs/09/09ad54779a86c1fbf8addf8f1f5058254699f12157779ddaad80a699bba47a1b"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": {
+      "revision": null,
+      "id": "c4e3486c-ecc5-4fa6-8684-8b585c1e0dcf"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "id": "c4e3486c-ecc5-4fa6-8684-8b585c1e0dcf",
+        "scope": "project",
+        "report": "/home/andrew/code/cognotik-sites/Games/games/labrek-space-mining/demo/main-video/.hyperframes/artifacts/checks/c4e3486c-ecc5-4fa6-8684-8b585c1e0dcf.json",
+        "metadata": {
+          "ok": true,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796932197819,
+        "contentHash": "ff2204dc27f5ccaf836d62c69cfb6350f65cf3145e7096ade4a993294baa66ca",
+        "revision": null,
+        "inputFingerprint": "752318de5ffdb6262c1c6cb2014f0d762a5b6af053b7eaf51a25ea8f750b0378",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "4b4fefd9-0771-406b-bbdc-d8ebb7649516",
+      "completedAt": 1796932231511,
+      "output": "/home/andrew/code/cognotik-sites/Games/games/labrek-space-mining/demo/demo.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}

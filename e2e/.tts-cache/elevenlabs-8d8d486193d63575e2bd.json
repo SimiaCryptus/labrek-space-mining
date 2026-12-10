@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Finally, Labrek supports full perceptual color themes that restyle both the HUD and the Three.js lighting live. Let's inspect a contact binary in Synthwave.",
+  "durationMs": 10240,
+  "createdAt": "2026-12-10T19:48:22.383Z"
+}

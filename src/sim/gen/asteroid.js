@@ -9,7 +9,7 @@ const POROSITY = { rubble: 0.4, monolith: 0.05, stratified: 0.18, cometary: 0.55
 
 export function breakupPeriod(G, M, R) { return 2 * PI * Math.sqrt(R * R * R / (G * M)); }
 
-export function generateAsteroid(world, { seed = 'labrek', cls = 'rubble', radius = 24 } = {}) {
+export function generateAsteroid(world, { seed = 'labrek', cls = 'rubble', radius = 24, classic = false } = {}) {
   const rng = mulberry32(hashString(seed + '|' + cls));
   const noise = createNoise3D(rng), noise2 = createNoise3D(rng);
   const R0 = radius / L;
@@ -20,21 +20,23 @@ export function generateAsteroid(world, { seed = 'labrek', cls = 'rubble', radiu
   const boulders = [];
   if (cls === 'rubble') {
     for (let t = 0; t < 400 && boulders.length < 40; t++) {
-      const p = [range(rng, -1, 1) * ax[0], range(rng, -1, 1) * ax[1], range(rng, -1, 1) * ax[2]];
+      const p = [range(rng, -1, 1) * ax[0], range(rng, -1, 1) * ax[1], classic ? 0 : range(rng, -1, 1) * ax[2]];
       const r = range(rng, 1.5, R0 * 0.3);
       if (boulders.every((b) => len([p[0] - b.p[0], p[1] - b.p[1], p[2] - b.p[2]]) > b.r + r)) boulders.push({ p, r });
     }
   }
   const craters = [];
   for (let i = 0; i < 4; i++) {
-    const d = norm([range(rng, -1, 1), range(rng, -1, 1), range(rng, -1, 1)]);
-    craters.push({ p: [d[0] * ax[0] * 1.05, d[1] * ax[1] * 1.05, d[2] * ax[2] * 1.05], r: range(rng, 0.15, 0.35) * R0 });
+    const d = norm([range(rng, -1, 1), range(rng, -1, 1), classic ? 0 : range(rng, -1, 1)]);
+    craters.push({ p: [d[0] * ax[0] * 1.05, d[1] * ax[1] * 1.05, classic ? 0 : d[2] * ax[2] * 1.05], r: range(rng, 0.15, 0.35) * R0 });
   }
-  const strataN = norm([range(rng, -1, 1), range(rng, -1, 1), range(rng, -1, 1)]);
+  const strataN = norm([range(rng, -1, 1), range(rng, -1, 1), classic ? 0 : range(rng, -1, 1)]);
   const por = POROSITY[cls] ?? 0.2;
   const c = world.newCluster();
   const n = Math.ceil(R0 * 1.8) + 2;
-  for (let x = -n; x <= n; x++) for (let y = -n; y <= n; y++) for (let z = -n; z <= n; z++) {
+  const zMin = classic ? 0 : -n;
+  const zMax = classic ? 0 : n;
+  for (let x = -n; x <= n; x++) for (let y = -n; y <= n; y++) for (let z = zMin; z <= zMax; z++) {
     let inside = false, lobeIdx = 0, rr = 1;
     for (let li = 0; li < lobes.length; li++) {
       const lb = lobes[li];
@@ -74,8 +76,8 @@ export function generateAsteroid(world, { seed = 'labrek', cls = 'rubble', radiu
   // initial spin
   const { vals, vecs } = jacobiEigen(c.Ib);
   let k = 0; if (vals[1] > vals[k]) k = 1; if (vals[2] > vals[k]) k = 2;
-  let axis = [vecs[k], vecs[3 + k], vecs[6 + k]];
-  if (rng() < 0.2) axis = norm([range(rng, -1, 1), range(rng, -1, 1), range(rng, -1, 1)]);
+  let axis = classic ? [0, 0, rng() < 0.5 ? 1 : -1] : [vecs[k], vecs[3 + k], vecs[6 + k]];
+  if (!classic && rng() < 0.2) axis = norm([range(rng, -1, 1), range(rng, -1, 1), range(rng, -1, 1)]);
   const Reff = radius;
   const Pb = breakupPeriod(world.G, c.M, Reff);
   const period = Math.max(range(rng, 3, 12) * 3600, 1.2 * Pb);
@@ -87,7 +89,7 @@ export function generateAsteroid(world, { seed = 'labrek', cls = 'rubble', radiu
   for (const id of c.voxels) { const m = MATERIALS[world.vox.mat[id]].id; counts[m] = (counts[m] || 0) + 1; }
   const [a0, a1, a2, b0, b1, b2] = c.aabb;
   return {
-    seed, cls, mass: c.M, voxels: c.voxels.size,
+    seed, cls, classic, mass: c.M, voxels: c.voxels.size,
     dims: [(b0 - a0 + 1) * L, (b1 - a1 + 1) * L, (b2 - a2 + 1) * L],
     period, breakup: breakupPeriod(world.G, c.M, Reff),
     escape: Math.sqrt(2 * world.G * c.M / Reff), materials: counts,

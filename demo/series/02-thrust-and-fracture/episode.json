@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-thrust-and-fracture",
+  "title": "Episode 2 — Thrust, Spin & Microgravity Fracture",
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:46:32.025Z",
+  "theme": "mainMenu",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 4
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 65.16,
+    "cueCount": 5
+  },
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Bare 50 kN engine burn, spin-up breakup, and monolith comparison",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Intact rubble pile before mounting the bare 50 kN engine.",
+          "imageRelPath": "screenshots/01-01-rubble-ready.png",
+          "alt": "Intact rubble pile before mounting the bare 50 kN engine."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Bare 50 kN engine firing into the rubble pile and logging fracture events.",
+          "imageRelPath": "screenshots/02-02-rubble-engine-burn.png",
+          "alt": "Bare 50 kN engine firing into the rubble pile and logging fracture events."
+        },
+        {
+          "kind": "screenshot",
+          "text": "After cutting thrust and spinning up by ×1.25 per click.",
+          "imageRelPath": "screenshots/03-03-spin-up-breakup.png",
+          "alt": "After cutting thrust and spinning up by ×1.25 per click."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Solid monolith sustaining the 50 kN burn intact under live stress coloring.",
+          "imageRelPath": "screenshots/04-04-monolith-thrust.png",
+          "alt": "Solid monolith sustaining the 50 kN burn intact under live stress coloring."
+        }
+      ],
+      "durationMs": 64889
+    }
+  ]
+}

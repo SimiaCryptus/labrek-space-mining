@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "Welcome to Labrek Space Mining, a microgravity physics sandbox where every two-meter voxel has real mass, cohesion, and self-gravity.",
+  "durationMs": 8880,
+  "createdAt": "2026-12-10T19:43:37.236Z"
+}

@@ -1,0 +1,484 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-impacts-and-overlays",
+  "title": "Episode 3 — Impacts, Dust & Diagnostic Overlays",
+  "projectName": "Labrek Space Mining",
+  "generatedAt": "2026-12-10T19:48:09.120Z",
+  "clockOriginEpochMs": 1796932009663,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 70560,
+    "rawVideoDurationMs": 70040
+  },
+  "segments": {
+    "introSplash": {
+      "startMs": 18,
+      "endMs": 2517,
+      "durationMs": 2499,
+      "label": "Impacts & Diagnostic Overlays"
+    },
+    "gameplay": {
+      "startMs": 2517,
+      "endMs": 66059,
+      "durationMs": 63542,
+      "label": "gameplay"
+    },
+    "outroSplash": {
+      "startMs": 66059,
+      "endMs": 69942,
+      "durationMs": 3883,
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox"
+    },
+    "sections": [
+      {
+        "title": "Episode 3: Boulder impacts, dust bursts, stress & vector overlays, and time warp",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 69944,
+        "durationMs": 70012
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "splash_intro",
+      "label": "Impacts & Diagnostic Overlays",
+      "startMs": 18,
+      "endMs": 2517,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Impacts & Diagnostic Overlays",
+        "subtitle": "Launch silicate boulders, eject microgravity dust plumes, inspect stress and vector overlays, and control time warp.",
+        "commands": [
+          "Throw boulder",
+          "Dust burst",
+          "1 / 2 / 4 / 6",
+          ", . Warp",
+          "Space"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2499
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 3332,
+      "endMs": 12532,
+      "durationMs": 9200,
+      "data": {
+        "cueIndex": 1,
+        "text": "Beyond engines and spin, Labrek lets you test kinetic impacts, eject regolith plumes, and inspect internal forces with diagnostic overlays.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 12989,
+      "endMs": 21869,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 2,
+        "text": "Clicking Throw boulder spawns a silicate projectile on a collision course. Speeding up time warp with the period key brings the impact into view quickly.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "Throw boulder",
+      "startMs": 14336,
+      "endMs": 14846,
+      "point": {
+        "x": 99.5,
+        "y": 187,
+        "normX": 0.0691,
+        "normY": 0.187
+      },
+      "box": {
+        "x": 8,
+        "y": 174,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.174,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Throw boulder"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 12989
+      },
+      "id": 4,
+      "durationMs": 510
+    },
+    {
+      "kind": "key",
+      "label": ".",
+      "startMs": 14851,
+      "endMs": 15118,
+      "data": {
+        "key": "."
+      },
+      "id": 5,
+      "durationMs": 267
+    },
+    {
+      "kind": "screenshot",
+      "label": "01-boulder-throw",
+      "startMs": 22338,
+      "endMs": 22609,
+      "data": {
+        "slug": "01-boulder-throw",
+        "narrative": "Silicate boulder projectile thrown at ×10 time warp.",
+        "imageRelPath": "screenshots/01-01-boulder-throw.png",
+        "index": 1
+      },
+      "id": 6,
+      "durationMs": 271
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 22609,
+      "endMs": 31329,
+      "durationMs": 8720,
+      "data": {
+        "cueIndex": 3,
+        "text": "Triggering a dust burst ejects three hundred fine regolith particles into microgravity, forming a slow drifting cloud around the tumbling body.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
+    },
+    {
+      "kind": "click",
+      "label": "Dust burst",
+      "startMs": 24035,
+      "endMs": 24531,
+      "point": {
+        "x": 99.5,
+        "y": 217,
+        "normX": 0.0691,
+        "normY": 0.217
+      },
+      "box": {
+        "x": 8,
+        "y": 204,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.204,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Dust burst"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 22609
+      },
+      "id": 8,
+      "durationMs": 496
+    },
+    {
+      "kind": "drag",
+      "label": "#view canvas",
+      "startMs": 25298,
+      "endMs": 27210,
+      "from": {
+        "x": 820,
+        "y": 477,
+        "normX": 0.5694,
+        "normY": 0.477
+      },
+      "to": {
+        "x": 600,
+        "y": 407.7,
+        "normX": 0.4167,
+        "normY": 0.4077
+      },
+      "box": {
+        "x": 200,
+        "y": 44,
+        "width": 1000,
+        "height": 866,
+        "normX": 0.1389,
+        "normY": 0.044,
+        "normWidth": 0.6944,
+        "normHeight": 0.866
+      },
+      "target": {
+        "selector": "#view canvas",
+        "tag": "canvas"
+      },
+      "data": {
+        "fromNorm": [
+          0.62,
+          0.5
+        ],
+        "toNorm": [
+          0.4,
+          0.42
+        ],
+        "glideStartMs": 24545
+      },
+      "id": 9,
+      "durationMs": 1912
+    },
+    {
+      "kind": "screenshot",
+      "label": "02-dust-burst",
+      "startMs": 31789,
+      "endMs": 32090,
+      "data": {
+        "slug": "02-dust-burst",
+        "narrative": "Three hundred regolith dust particles dispersing in microgravity.",
+        "imageRelPath": "screenshots/02-02-dust-burst.png",
+        "index": 2
+      },
+      "id": 10,
+      "durationMs": 301
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 32090,
+      "endMs": 43370,
+      "durationMs": 11280,
+      "data": {
+        "cueIndex": 4,
+        "text": "Hotkeys reveal what is happening inside the rock: press two for live per-voxel stress, four for relative velocity vectors, and six for spin and angular-momentum axes.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 11
+    },
+    {
+      "kind": "click",
+      "label": "Spin up ×1.25",
+      "startMs": 33473,
+      "endMs": 33934,
+      "point": {
+        "x": 99.5,
+        "y": 157,
+        "normX": 0.0691,
+        "normY": 0.157
+      },
+      "box": {
+        "x": 8,
+        "y": 144,
+        "width": 183,
+        "height": 26,
+        "normX": 0.0056,
+        "normY": 0.144,
+        "normWidth": 0.1271,
+        "normHeight": 0.026
+      },
+      "target": {
+        "tag": "button",
+        "text": "Spin up ×1.25"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 32090
+      },
+      "id": 12,
+      "durationMs": 461
+    },
+    {
+      "kind": "key",
+      "label": "2",
+      "startMs": 33938,
+      "endMs": 34310,
+      "data": {
+        "key": "2"
+      },
+      "id": 13,
+      "durationMs": 372
+    },
+    {
+      "kind": "key",
+      "label": "4",
+      "startMs": 34506,
+      "endMs": 34873,
+      "data": {
+        "key": "4"
+      },
+      "id": 14,
+      "durationMs": 367
+    },
+    {
+      "kind": "key",
+      "label": "6",
+      "startMs": 35015,
+      "endMs": 35386,
+      "data": {
+        "key": "6"
+      },
+      "id": 15,
+      "durationMs": 371
+    },
+    {
+      "kind": "screenshot",
+      "label": "03-stress-and-vectors",
+      "startMs": 43850,
+      "endMs": 44263,
+      "data": {
+        "slug": "03-stress-and-vectors",
+        "narrative": "Live stress coloring (2) with relative velocity vectors (4) and spin/angular-momentum axes (6).",
+        "imageRelPath": "screenshots/03-03-stress-and-vectors.png",
+        "index": 3
+      },
+      "id": 16,
+      "durationMs": 413
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44263,
+      "endMs": 53223,
+      "durationMs": 8960,
+      "data": {
+        "cueIndex": 5,
+        "text": "Press one to return to material coloring, comma to step time warp back down, and Space to pause the simulation for a clean inspection frame.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 17
+    },
+    {
+      "kind": "key",
+      "label": "1",
+      "startMs": 44267,
+      "endMs": 44580,
+      "data": {
+        "key": "1"
+      },
+      "id": 18,
+      "durationMs": 313
+    },
+    {
+      "kind": "key",
+      "label": ",",
+      "startMs": 44739,
+      "endMs": 45049,
+      "data": {
+        "key": ","
+      },
+      "id": 19,
+      "durationMs": 310
+    },
+    {
+      "kind": "key",
+      "label": " ",
+      "startMs": 45143,
+      "endMs": 45501,
+      "data": {
+        "key": " "
+      },
+      "id": 20,
+      "durationMs": 358
+    },
+    {
+      "kind": "screenshot",
+      "label": "04-paused-material-view",
+      "startMs": 53697,
+      "endMs": 54079,
+      "data": {
+        "slug": "04-paused-material-view",
+        "narrative": "Returned to material view (1) at ×1 warp and paused with Space.",
+        "imageRelPath": "screenshots/04-04-paused-material-view.png",
+        "index": 4
+      },
+      "id": 21,
+      "durationMs": 382
+    },
+    {
+      "kind": "key",
+      "label": " ",
+      "startMs": 54082,
+      "endMs": 54294,
+      "data": {
+        "key": " "
+      },
+      "id": 22,
+      "durationMs": 212
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 54395,
+      "endMs": 65595,
+      "durationMs": 11200,
+      "data": {
+        "cueIndex": 6,
+        "text": "These diagnostic views make it easy to trace every fracture and momentum exchange. In our final episode, we explore gravity multipliers, exotic classes, and color themes.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 23
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+      "startMs": 66059,
+      "endMs": 69942,
+      "box": {
+        "x": 168.4,
+        "y": 206.6,
+        "width": 1103.2,
+        "height": 622.7,
+        "normX": 0.1169,
+        "normY": 0.2066,
+        "normWidth": 0.7661,
+        "normHeight": 0.6227
+      },
+      "data": {
+        "heading": "Explore Labrek Space Mining · Microgravity Voxel Sandbox",
+        "repoUrl": "https://games.cognotik.com/games/labrek-space-mining/",
+        "installCmd": "python3 -m http.server 8766",
+        "theme": "newGame",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 24,
+      "durationMs": 3883
+    }
+  ]
+}

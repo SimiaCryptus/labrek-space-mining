@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "provider": "elevenlabs",
+  "voice": "eVbXsk380msCd98VvvmQ",
+  "model": "eleven_v4",
+  "text": "The top bar builds deterministic bodies from any seed, class, and radius. Let's generate a thirty-meter solid monolith under the seed ceres-nine.",
+  "durationMs": 9680,
+  "createdAt": "2026-12-10T19:43:44.685Z"
+}
