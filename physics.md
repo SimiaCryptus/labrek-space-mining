@@ -18,15 +18,15 @@ Where this document conflicts with `idea.md` §4, **this document wins**. The de
 
 ## 0. Design Decisions at a Glance
 
-| #  | Decision                                                                                                                                                                                            | Why                                                                                                                          |
-|----|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------------------------------------------|
-| D1 | **One simulation frame.** It rotates at a constant angular velocity `Ω`, chosen to match the primary body's spin. `Ω` is piecewise constant and changes only by discrete *re-basing* between steps. | The primary is nearly at rest in this frame. Frame velocities are small, gravity grids stay valid, and precision stays high. |
-| D2 | **Voxels are Lagrangian material cells** of edge `h`, a world parameter with default 2 m. Each voxel is carried by its cluster.                                                                     | Mass is conserved exactly. There is no numerical diffusion of rock.                                                          |
-| D3 | **The mechanics is a discrete Cauchy momentum ("Navier–Stokes") equation.** The viscous law is replaced by a rigid-plastic Mohr–Coulomb friction law, evaluated on voxel faces.                     | This is the high-friction regime. Material is mostly locked (static) and yields into heat-producing slip (dynamic).          |
-| D4 | **Connected sets of static faces are solved exactly as rigid clusters.** Only dynamic faces enter the contact/friction solver.                                                                      | This is mathematically exact (§A.4.5) and cheap, because most faces are static most of the time.                             |
-| D5 | **Gravity uses FFT convolution** (Hockney zero-padded, isolated boundaries) on grids that share the frame's geometry. Small movers use direct terms. The far field uses multipoles.                 | O(P³ log P) per rebuild. The field is recomputed only when the mass distribution changes significantly.                      |
-| D6 | **Every joule dissipated by slip or inelastic contact becomes voxel heat.**                                                                                                                         | Friction heats rock. This feeds volatiles and sintering, and it closes the energy ledger for tests.                          |
-| D7 | **Determinism:**<br>- Float64 state<br>- fixed step<br>- sorted iteration<br>- no transcendental `Math.*` in state paths<br>- work slicing measured in *work units*, not milliseconds               | Enables bit-identical replays and regression tests.                                                                          |
+| #   | Decision                                                                                                                                                                                            | Why                                                                                                                          |
+| --- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| D1  | **One simulation frame.** It rotates at a constant angular velocity `Ω`, chosen to match the primary body's spin. `Ω` is piecewise constant and changes only by discrete _re-basing_ between steps. | The primary is nearly at rest in this frame. Frame velocities are small, gravity grids stay valid, and precision stays high. |
+| D2  | **Voxels are Lagrangian material cells** of edge `h`, a world parameter with default 2 m. Each voxel is carried by its cluster.                                                                     | Mass is conserved exactly. There is no numerical diffusion of rock.                                                          |
+| D3  | **The mechanics is a discrete Cauchy momentum ("Navier–Stokes") equation.** The viscous law is replaced by a rigid-plastic Mohr–Coulomb friction law, evaluated on voxel faces.                     | This is the high-friction regime. Material is mostly locked (static) and yields into heat-producing slip (dynamic).          |
+| D4  | **Connected sets of static faces are solved exactly as rigid clusters.** Only dynamic faces enter the contact/friction solver.                                                                      | This is mathematically exact (§A.4.5) and cheap, because most faces are static most of the time.                             |
+| D5  | **Gravity uses FFT convolution** (Hockney zero-padded, isolated boundaries) on grids that share the frame's geometry. Small movers use direct terms. The far field uses multipoles.                 | O(P³ log P) per rebuild. The field is recomputed only when the mass distribution changes significantly.                      |
+| D6  | **Every joule dissipated by slip or inelastic contact becomes voxel heat.**                                                                                                                         | Friction heats rock. This feeds volatiles and sintering, and it closes the energy ledger for tests.                          |
+| D7  | **Determinism:**<br>- Float64 state<br>- fixed step<br>- sorted iteration<br>- no transcendental `Math.*` in state paths<br>- work slicing measured in _work units_, not milliseconds               | Enables bit-identical replays and regression tests.                                                                          |
 
 ---
 
@@ -44,12 +44,12 @@ SI units are used throughout.
 - `|a|` is the Euclidean norm.
 
 | Symbol     | Meaning                                                                                 | Default / typical         |
-|------------|-----------------------------------------------------------------------------------------|---------------------------|
+| ---------- | --------------------------------------------------------------------------------------- | ------------------------- |
 | `h`        | Voxel edge (simulation resolution)                                                      | 2.0 m                     |
 | `H`        | Gravity grid spacing, `H = n_g·h`                                                       | `n_g = 1` or `2`          |
 | `dt`       | Physics step                                                                            | 1/60 s                    |
 | `Ω`        | Angular velocity of the simulation frame relative to inertial space                     | Primary spin, ~1e-4 rad/s |
-| `x, u`     | Position and velocity *in the rotating frame*                                           | —                         |
+| `x, u`     | Position and velocity _in the rotating frame_                                           | —                         |
 | `m_i, φ_i` | Voxel mass and fill fraction, `m_i = ρ_mat·φ_i·h³`                                      | —                         |
 | `X, U`     | Cluster COM position and frame velocity                                                 | —                         |
 | `q, R`     | Cluster orientation (body → frame) as a quaternion and as a matrix                      | —                         |
@@ -76,39 +76,39 @@ The simulation uses a single frame `𝓕` with these properties:
 
 Let `R_f(t)` be the orientation of `𝓕` in `𝓘`. Then:
 
-~~~
+```
 x_I = R_f · x
 v_I = R_f · (u + Ω × x)
-~~~
+```
 
 Because `Ω` is constant between re-basings, the **Euler force** `−Ω̇ × x` is identically zero. Only two fictitious
 accelerations remain:
 
-~~~
+```
 a_cor  = −2 Ω × u              (Coriolis;   does no work)
 a_cent = −Ω × (Ω × x)          (centrifugal; derivable from −∇(−½|Ω×x|²))
-~~~
+```
 
 > **Terminology note.** A rotating frame is not inertial. "Single rotating inertial reference frame" in the brief is
 > implemented as follows:
 >
 > - one frame, rotating at constant rate, with its fictitious forces added exactly;
-> - all *constitutive* physics (stress, friction, heat) computed from frame-independent quantities.
+> - all _constitutive_ physics (stress, friction, heat) computed from frame-independent quantities.
 >
 > Setting `Ω = 0` recovers a true inertial frame. This is used as the reference in tests.
 
 ### A.2.2 Point-mass equation of motion
 
-~~~
+```
 ẋ = u
 u̇ = g(x) + f/m − 2 Ω × u − Ω × (Ω × x)
-~~~
+```
 
 For a static potential `Φ` (with `g = −∇Φ`) and no applied force, the **Jacobi integral** is conserved:
 
-~~~
+```
 C_J = ½|u|² + Φ(x) − ½|Ω × x|²
-~~~
+```
 
 `C_J` is a primary regression quantity for the frame integrator (§B.7).
 
@@ -120,18 +120,18 @@ massive cluster.
 **Re-basing trigger.** Players despin, spin up and fracture the body, so the primary drifts relative to the frame.
 Re-base at the start of a step if:
 
-~~~
+```
 |ω_r,p| · R_p > u_rebase        (u_rebase = 1 mm/s; R_p = primary bounding radius)
-~~~
+```
 
 **Re-basing** is an instantaneous change of observer, `Ω_old → Ω_new`. No physical state changes, so it cannot inject
 energy. For every cluster `k` and particle `j`:
 
-~~~
+```
 U_k ← U_k + (Ω_old − Ω_new) × X_k
 u_j ← u_j + (Ω_old − Ω_new) × x_j
 ω_b,k unchanged                          (absolute, body coordinates)
-~~~
+```
 
 Positions, orientations and gravity grids are unchanged. The next step simply uses the new `Ω`.
 
@@ -155,30 +155,30 @@ Correctness does not depend on how well `Ω` is chosen. The choice only affects 
 It is stored as a quaternion `q_f` and advanced by a constant step quaternion. The step quaternion is built without
 trigonometry, using the Cayley map:
 
-~~~
+```
 q_step = normalize( [1, ½·Ω·dt] )          (rotation angle 2·atan(½|Ω|dt) ≈ |Ω|dt)
 q_f    ← normalize( q_f ⊗ q_step )
 ŝ_𝓕    ← Cayley(−Ω·dt) · ŝ_𝓕               (sun direction seen from the frame)
-~~~
+```
 
-This defines the *effective* frame rate as `Ω_eff = 2·atan(½|Ω|dt)/dt`. The relative difference from `|Ω|` is below
+This defines the _effective_ frame rate as `Ω_eff = 2·atan(½|Ω|dt)/dt`. The relative difference from `|Ω|` is below
 1e-14 at game rates. The same Cayley map is used for Coriolis (§A.5.3), so the frame is self-consistent.
 
 ### A.2.5 Inertial invariants expressed in the frame
 
 For tests and the ledger, the inertial momenta are written in frame coordinates. With `d_k = X_k − X_sys`:
 
-~~~
+```
 P   = Σ_k M_k (U_k + Ω × X_k)
 L   = Σ_k [ R_k I_b,k ω_b,k + M_k X_k × (U_k + Ω × X_k) ]
-~~~
+```
 
 In an isolated system these are constant in `𝓘`. In `𝓕` they therefore precess:
 
-~~~
+```
 dP/dt|_𝓕 = −Ω × P
 dL/dt|_𝓕 = −Ω × L
-~~~
+```
 
 Tests rotate them back with `q_f` and check them for constancy.
 
@@ -191,10 +191,10 @@ Tests rotate them back with `q_f` and check them for constancy.
 A voxel `i` is a cube of edge `h`, owned by cluster `c(i)`, at integer lattice coordinates `k_i ∈ ℤ³` in that
 cluster's body lattice. Its frame position is:
 
-~~~
+```
 x_i = X_c + R_c · r_i,     r_i = h·k_i − s_c      (s_c = COM offset of the lattice origin, body coords)
 m_i = ρ(mat_i) · φ_i · h³
-~~~
+```
 
 **Resolution:**
 
@@ -212,7 +212,7 @@ m_i = ρ(mat_i) · φ_i · h³
 A **face** `f = (a, b)` is an interface between two voxels. It carries these fields:
 
 | Field      | Meaning                                                                                                |
-|------------|--------------------------------------------------------------------------------------------------------|
+| ---------- | ------------------------------------------------------------------------------------------------------ |
 | `a, b`     | Voxel indices (with `a < b` for canonical ordering)                                                    |
 | `n_f`      | Unit normal from `a` to `b`. Intra-cluster: a lattice axis in body coords. Contact: from narrow phase. |
 | `A_f`      | Effective area, `h² · min(φ_a, φ_b)`                                                                   |
@@ -247,11 +247,11 @@ Grids are used **only** for gravity. They never store momentum. See §A.7.
 For a continuum with density `ρ`, velocity `u`, Cauchy stress `σ`, temperature `T` and material derivative
 `D/Dt = ∂/∂t + u·∇`:
 
-~~~
+```
 Mass:      Dρ/Dt + ρ ∇·u = 0
 Momentum:  ρ Du/Dt = ∇·σ + ρ g − 2ρ Ω × u − ρ Ω × (Ω × x) + f_ext
 Energy:    ρ c_p DT/Dt = σ : D_p + ∇·(k ∇T) + q_ext
-~~~
+```
 
 Here `D = ½(∇u + ∇uᵀ)` is the rate of deformation and `D_p` is its plastic (irreversible) part.
 
@@ -262,13 +262,13 @@ Reynolds number is effectively zero, they are frictional, and they are rigid unt
 replaced with a **rigid-plastic, pressure-dependent yield law** (Mohr–Coulomb with cohesion and tension cut-off). On
 any material plane with normal stress `σ_n` (compression positive) and shear `τ`:
 
-~~~
+```
 yield function    Y(σ) = τ − (c + μ σ_n)          plus tension cut-off  −σ_n ≤ T
 
 if Y < 0 and −σ_n < T:   D = 0                    (rigid: "static friction status")
 if Y = 0:                D = λ̇ ∂Y/∂σ,  λ̇ ≥ 0      (flow:  "dynamic friction status")
 plastic dissipation      σ : D_p = τ_y |γ̇| ≥ 0     (all of it → heat)
-~~~
+```
 
 This is the `η → ∞` limit below yield. It is a Bingham fluid whose yield stress grows with pressure. It is a
 "Navier–Stokes" system in structure (the same balance laws) but not in closure.
@@ -278,11 +278,11 @@ This is the `η → ∞` limit below yield. It is a Bingham fluid whose yield st
 Integrate the momentum equation over a voxel cell `V_i` that moves with the material. Because the cell is Lagrangian,
 the material derivative becomes an ordinary time derivative of the voxel velocity `u_i`:
 
-~~~
+```
 m_i u̇_i = Σ_{f ∋ i} s_{i,f} F_f + m_i g_i − 2 m_i Ω × u_i − m_i Ω × (Ω × x_i) + F_ext,i
 F_f = ∫_f σ·n dA ≈ A_f · t_f
 s_{i,f} = +1 if i = a(f), −1 if i = b(f)
-~~~
+```
 
 - Mass conservation is exact, because `m_i` travels with the voxel.
 - The energy equation is discretized per voxel in §A.8.
@@ -292,15 +292,15 @@ s_{i,f} = +1 if i = a(f), −1 if i = b(f)
 On a voxel lattice, velocity gradients are concentrated in jumps across faces. Define the **slip velocity** of face
 `f` at its contact point `p_f` (the face centre):
 
-~~~
+```
 v_f = u_b(p_f) − u_a(p_f)
 u_k(p) = U_c(k) + ω_r,c(k) × (p − X_c(k))       (rigid velocity of the owning cluster at p)
 v_n = v_f · n_f,     v_t = v_f − v_n n_f
-~~~
+```
 
 The discrete yield law of §A.4.2 becomes a **face law**:
 
-~~~
+```
 σ_n = −(F_f · n_f)/A_f            τ = |F_f − (F_f·n_f) n_f| / A_f
 
 Admissible static set   K_f = { τ ≤ c_f + μ_s σ_n,  σ_n ≥ −T_f }
@@ -309,9 +309,9 @@ STATIC face  (BONDED / STICK):   v_f = 0,       F_f ∈ K_f        (any force in
 DYNAMIC face (SLIP):             v_n ≥ 0 ⟂ σ_n ≥ 0               (Signorini, no adhesion)
                                  F_t = −μ_d σ_n A_f · v_t/|v_t|  (Coulomb, opposes slip)
 OPEN face:                       F_f = 0
-~~~
+```
 
-This is the precise meaning of *"intervoxel faces are classified as static or dynamic friction surfaces"*:
+This is the precise meaning of _"intervoxel faces are classified as static or dynamic friction surfaces"_:
 
 - A face is static exactly when its slip velocity is zero **and** its force is strictly admissible.
 - A face is dynamic when it slides at the friction limit.
@@ -345,10 +345,10 @@ Only the (few) dynamic faces need an iterative velocity solve.
 Sum `u_i · (momentum equation)` over all voxels. Coriolis does no work. The static faces do no work, because `v_f = 0`.
 This gives:
 
-~~~
+```
 d/dt (K + W_grav + W_cent) = P_ext − Σ_{f ∈ SLIP} μ_d σ_n A_f |v_t| − P_inelastic,n
 W_cent = −½ Σ m_i |Ω × x_i|²
-~~~
+```
 
 The two dissipation terms on the right are deposited as heat (§A.8). The **total ledger**
 `K + W_grav + W_cent + E_heat − ∫P_ext dt` must therefore be constant. This is the key regression check.
@@ -360,7 +360,7 @@ The two dissipation terms on the right are deposited as heat (§A.8). The **tota
 ### A.5.1 States
 
 | State    | Static? | In cluster graph? | Carries                                           |
-|----------|---------|-------------------|---------------------------------------------------|
+| -------- | ------- | ----------------- | ------------------------------------------------- |
 | `BONDED` | yes     | yes               | Cohesion `c_f`, tension `T_f`, friction `μ_s σ_n` |
 | `STICK`  | yes     | yes               | Friction only: `c = 0`, `T = 0`, `τ ≤ μ_s σ_n`    |
 | `SLIP`   | no      | no                | Coulomb `μ_d σ_n`, compression only               |
@@ -377,7 +377,7 @@ The two dissipation terms on the right are deposited as heat (§A.8). The **tota
 **Static → dynamic transitions are force-driven** and evaluated by the stress solver (§A.7.2):
 
 | From     | To     | Condition                                           | Side effects                                 |
-|----------|--------|-----------------------------------------------------|----------------------------------------------|
+| -------- | ------ | --------------------------------------------------- | -------------------------------------------- |
 | `BONDED` | `OPEN` | `−σ_n > T_f (1 − D_f)`                              | Cohesion destroyed; event `FRACTURE_TENSION` |
 | `BONDED` | `SLIP` | `τ > c_f (1 − D_f) + μ_s max(σ_n, 0)` and `σ_n ≥ 0` | Cohesion destroyed; event `FRACTURE_SHEAR`   |
 | `STICK`  | `OPEN` | `σ_n < 0` (after the unilateral re-solve, §A.7.2.4) | —                                            |
@@ -386,8 +386,8 @@ The two dissipation terms on the right are deposited as heat (§A.8). The **tota
 **Dynamic → static transitions are velocity-driven** and evaluated after the contact solve:
 
 | From    | To       | Condition                                                                                            | Side effects                                               |
-|---------|----------|------------------------------------------------------------------------------------------------------|------------------------------------------------------------|
-| `SLIP`  | `STICK`  | `                                                                                                    | v_f                                                        | < v_stick` and `σ_n > 0` continuously for `t_stick`                                         | Clusters merge (§A.6.5)                        |
+| ------- | -------- | ---------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------- | ----------------------- |
+| `SLIP`  | `STICK`  | `                                                                                                    | v_f                                                        | < v_stick`and`σ_n > 0`continuously for`t_stick` | Clusters merge (§A.6.5) |
 | `SLIP`  | `OPEN`   | Contact lost (`δ < −δ_sep`)                                                                          | Face record retired                                        |
 | `OPEN`  | `SLIP`   | Narrow phase reports overlap                                                                         | New contact face                                           |
 | `STICK` | `BONDED` | `T_face > T_sinter` for `t_sinter`, or a player bond, or slow cold-welding (`t_heal`, regolith only) | `c_f`, `T_f` set from the bond or healed fraction `κ_heal` |
@@ -399,10 +399,10 @@ The two dissipation terms on the right are deposited as heat (§A.8). The **tota
 
 **Fatigue** (from `idea.md` §4.6) applies to `BONDED` faces:
 
-~~~
+```
 r_f = max( τ / (c_f + μ_s σ_n⁺),  −σ_n / T_f )
 if r_f > 0.6:   D_f += (r_f − 0.6) · k_fatigue(mat) · dt_eval
-~~~
+```
 
 **Rate limit:**
 
@@ -428,18 +428,18 @@ Per cluster:
 - `Σ m_i Ω×(Ω×x_i) = M Ω×(Ω×X)`, by linearity.
 - `Σ m_i 2Ω×u_i = 2M Ω×U`, because `Σ m_i ω_r×r_i = 0`.
 
-~~~
+```
 Ẋ = U
 M U̇ = F − 2 M Ω × U − M Ω × (Ω × X)          F = Σ real external forces
-~~~
+```
 
-**Rotation.** The fictitious torques are not added explicitly. Instead, the *absolute* angular velocity is integrated
-in *body* coordinates. Euler's equations there are the same whatever frame observes the body:
+**Rotation.** The fictitious torques are not added explicitly. Instead, the _absolute_ angular velocity is integrated
+in _body_ coordinates. Euler's equations there are the same whatever frame observes the body:
 
-~~~
+```
 I_b ω̇_b + ω_b × (I_b ω_b) = τ_b              τ_b = Rᵀ τ,  τ = Σ real external torques about X
 q̇ = ½ · q ⊗ [0, ω_b − Rᵀ Ω]                  (orientation relative to the rotating frame)
-~~~
+```
 
 This is exactly equivalent to adding the centrifugal torque `−Ω×(IΩ)` and the Coriolis torque. It avoids both, and it
 makes the `Ω = 0` vs `Ω ≠ 0` equivalence test (§B.7) exact up to roundoff.
@@ -448,9 +448,9 @@ makes the `Ω = 0` vs `Ω ≠ 0` equivalence test (§B.7) exact up to roundoff.
 
 Per voxel, with body offset `r` from the COM:
 
-~~~
+```
 I_b = Σ_i [ m_i (|r_i|² 𝟙 − r_i r_iᵀ) + (m_i h²/6) 𝟙 ]         (the second term is a cube's own inertia)
-~~~
+```
 
 **Incremental add/remove** (mining, deposition, placement) is O (1):
 
@@ -468,7 +468,7 @@ velocity, expressed in the current frame axes. The result is then re-expressed i
 the same Cayley map that advances `q_f` (§A.2.4). Coriolis and centrifugal terms never appear explicitly; they are
 exactly the effect of the observer rotation. No trigonometry is needed.
 
-~~~
+```
 
 
 W   = U + Ω × X                    (inertial velocity, frame-n axes)
@@ -476,39 +476,40 @@ W  += dt · F/M
 X'  = X + dt · W
 X⁺  = C(b) X',   W⁺ = C(b) W,      C(b) = (𝟙 + [b]×)⁻¹(𝟙 − [b]×),  b = ½ dt Ω   (= R_stepᵀ)
 U⁺  = W⁺ − Ω × X⁺
-~~~
+```
+
 Properties:
+
 - A free body in `𝓕` maps through `q_f` to an exact straight line in `𝓘` (to roundoff).
 - `Ω = 0` and `Ω ≠ 0` runs are the same inertial scheme, so re-basing changes only roundoff.
 - The Jacobi integral is conserved with the bounded O(dt) oscillation of symplectic Euler.
-An earlier draft integrated Coriolis by an implicit-midpoint Cayley solve with explicit centrifugal force. That
-scheme carries an O(Ω dt) phase error and is superseded. Particles (§A.9 step 6) use the same step.
-
+  An earlier draft integrated Coriolis by an implicit-midpoint Cayley solve with explicit centrifugal force. That
+  scheme carries an O(Ω dt) phase error and is superseded. Particles (§A.9 step 6) use the same step.
 
 **2. Rotation.** Explicit torque, then an implicit gyroscopic step (Catto 2015). This is one Newton iteration in body
 coordinates:
 
-~~~
+```
 ω₀ = ω_b + dt · I_b⁻¹ τ_b
 f(ω) = I_b (ω − ω₀) + dt · ω × (I_b ω)
 J    = I_b + dt ( [ω₀]× I_b − [I_b ω₀]× )
 ω_b⁺ = ω₀ − J⁻¹ f(ω₀)
-~~~
+```
 
 **3. Orientation.** The body increment is a Cayley quaternion of the absolute spin. The frame increment is undone on
 the left:
 
-~~~
+```
 q⁺ = normalize( q_step⁻¹ ⊗ q ⊗ normalize([1, ½ dt ω_b⁺]) )
-~~~
-As a result, `q_f⁺ ⊗ q⁺ = q_f ⊗ q ⊗ Δq_body` exactly, independent of `Ω`.
+```
 
+As a result, `q_f⁺ ⊗ q⁺ = q_f ⊗ q ⊗ Δq_body` exactly, independent of `Ω`.
 
 The conservation properties are summarized below. Non-principal tumbling, precession and Dzhanibekov flips emerge
 from step 2. They are acceptance tests.
 
 | Property                                | Status                             |
-|-----------------------------------------|------------------------------------|
+| --------------------------------------- | ---------------------------------- |
 | Linear momentum (in `𝓘`)                | Symplectic, bounded error          |
 | Angular momentum magnitude, torque-free | Bounded drift                      |
 | Rotational kinetic energy               | Implicit scheme damps, never grows |
@@ -521,10 +522,10 @@ After breaks, run union-find over the `BONDED ∪ STICK` lattice faces of the af
 2. Keep the parent's body axes, so `q_C = q`.
 3. Set the rigid velocity at the new COM, and keep the same absolute spin:
 
-~~~
+```
 U_C   = U + ω_r × (X_C − X)          (frame velocity of the parent's rigid field at X_C)
 ω_b,C = ω_b
-~~~
+```
 
 This conserves `P` and `L` exactly, because the velocity field is unchanged pointwise. Gravity grids sourced by the
 parent are invalidated (§A.7.3.6).
@@ -534,11 +535,11 @@ parent are invalidated (§A.7.3.6).
 Clusters merge when a `SLIP → STICK` transition joins them, or when a player bond is applied. Let
 `d_k = X_k − X` be each part's offset from the new COM. Then:
 
-~~~
+```
 M = Σ M_k,   X = Σ M_k X_k / M,   U = Σ M_k U_k / M
 L = Σ_k [ R_k I_b,k ω_b,k + M_k d_k × ( (U_k − U) + Ω × d_k ) ]     (absolute, about the new COM)
 ω_b = I_b⁻¹ Rᵀ L                                                     (new body axes = frame axes at merge time)
-~~~
+```
 
 The kinetic energy lost in a merge (always ≥ 0) is booked as heat, split over the joining faces in proportion to
 their area.
@@ -554,23 +555,23 @@ their area.
 - **Broad phase:** sweep-and-prune over frame-space cluster AABBs, sorted on x.
 - **Narrow phase:** the surface voxels of the smaller cluster are tested against the occupancy hash of the larger
   cluster. For each overlapping voxel pair, the narrow phase reports:
-    - normal `n_f` (the face direction of minimum penetration),
-    - depth `δ_f`,
-    - point `p_f`,
-    - area `A_f`.
+  - normal `n_f` (the face direction of minimum penetration),
+  - depth `δ_f`,
+  - point `p_f`,
+  - area `A_f`.
 
 **Velocity-level solve.** This is projected Gauss–Seidel (sequential impulses) with warm start and `K_c = 8`
 iterations, over faces in canonical order. Offsets are `r_a = p_f − X_a` and `r_b = p_f − X_b`. The world inverse
 inertia is `I⁻¹ = R I_b⁻¹ Rᵀ`.
 
-~~~
+```
 effective mass    k_n = 1/M_a + 1/M_b + (r_a×n)·I_a⁻¹(r_a×n) + (r_b×n)·I_b⁻¹(r_b×n)
 normal target     v_n* = max( −e·v_n⁻ · [|v_n⁻| > v_bounce],  β·max(δ − δ_slop, 0)/dt )   (capped at v_push)
 normal update     Δλ_n = k_n⁻¹ (v_n* − v_n);   λ_n ← max(λ_n + Δλ_n, 0)
 friction μ_f      μ_s if |v_t| < v_stick, else μ_d
 tangent update    Δλ_t = K_t⁻¹(−v_t);   λ_t ← clampDisk(λ_t + Δλ_t, μ_f λ_n)       (isotropic Coulomb disk)
 apply             U_a −= λ/M_a,  ω_a,abs −= I_a⁻¹(r_a×λ);   U_b += λ/M_b,  ω_b,abs += I_b⁻¹(r_b×λ)
-~~~
+```
 
 - Impulses change the absolute angular velocity. Convert with `ω_b += Rᵀ Δω`.
 - Face velocities use frame-relative spin `ω_r`.
@@ -582,9 +583,9 @@ apply             U_a −= λ/M_a,  ω_a,abs −= I_a⁻¹(r_a×λ);   U_b += λ
 - `F_f = λ_f / dt`. This feeds the stress solver as `F_ext` on the touching voxels, so impacts can fracture bodies.
 - The slip dissipation is accumulated for heat (§A.8):
 
-~~~
+```
 Q_f = −λ_t · v_t,final  +  ½ k_n⁻¹ (v_n,before² − v_n,after²)⁺
-~~~
+```
 
 - The global step dissipation is `ΔK_contact = K_before − K_after`, computed exactly from cluster velocities. The
   per-face `Q_f` values are rescaled so that `Σ Q_f = ΔK_contact` to the bit. This closes the ledger.
@@ -596,22 +597,22 @@ Q_f = −λ_t · v_t,final  +  ½ k_n⁻¹ (v_n,before² − v_n,after²)⁺
 Stress is frame-independent, so it is computed from **inertial** accelerations and **real** forces only. Fictitious
 forces cancel identically.
 
-~~~
+```
 A_I   = F / M                                   (inertial COM acceleration from real forces)
 α     = R I_b⁻¹ ( τ_b − ω_b × I_b ω_b )          (absolute angular acceleration, frame coords)
 ω     = R ω_b
 a_i   = A_I + α × r_i + ω × (ω × r_i)            (r_i = x_i − X)
 f_i   = m_i a_i − m_i g_i − F_ext,i               (force voxel i must receive from its neighbours)
-~~~
+```
 
 Here `g_i` includes the cluster's **own** gravity. Self-gravity loads the faces even though it cannot move the COM.
 
 **Rigid-mode projection.** Grid interpolation error means `Σ f_i` and `Σ r_i × f_i` are not exactly zero. Project
 them out:
 
-~~~
+```
 f_i ← f_i − m_i ( ε_F / M + (I⁻¹ ε_τ) × r_i ),     ε_F = Σ f_i,   ε_τ = Σ r_i × f_i
-~~~
+```
 
 After projection, `Σ f = 0` and `Σ r × f = 0` to roundoff. This is required for solvability.
 
@@ -620,19 +621,19 @@ After projection, `Σ f = 0` and `Σ r × f = 0` to roundoff. This is required f
 The face forces must satisfy equilibrium at every voxel. With `B` the signed incidence matrix (voxels × static
 faces), the problem is underdetermined. Choose the distribution of least complementary energy:
 
-~~~
+```
 minimize   ½ Σ_f |F_f|² / k_f
 subject to Σ_{f ∋ i} s_{i,f} F_f = f_i     for all voxels i        (i.e.  B F = f)
-~~~
+```
 
 **Stationarity** gives `F_f = k_f (Ψ_a − Ψ_b)` for a vector potential `Ψ` on voxels. Substituting:
 
-~~~
+```
 L Ψ = f,        L = B K Bᵀ     (weighted graph Laplacian; three decoupled scalar systems sharing L)
-~~~
+```
 
 | Aspect             | Specification                                                                                                                                               |
-|--------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Face stiffness     | `k_f = A_f · E_pair / h`. `E` is a per-material modulus-like weight. The harmonic mean is used for pairs.                                                   |
 | Solvability        | `L` is singular only on constants per component. `Σ f_i = 0` guarantees solvability. The gauge is fixed by projecting `Ψ` to zero mean.                     |
 | Solver             | Jacobi-preconditioned conjugate gradient, warm-started from the previous `Ψ`, capped at `K_s` iterations.                                                   |
@@ -668,19 +669,19 @@ Following `idea.md` §4.6, the stress solve runs:
 
 #### A.7.3.1 Model
 
-~~~
+```
 Φ(x) = −G Σ_j m_j / |x − x_j|,     g = −∇Φ
-~~~
+```
 
 Sources are partitioned into three kinds:
 
 | Source kind            | Who                                                                                                 | Field evaluation                                                                              |
-|------------------------|-----------------------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------|
+| ---------------------- | --------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
 | **Grid source**        | Clusters with `N_vox ≥ N_grid` (default 2,000) — the primary and big fragments; at most `S_max = 4` | Its own FFT potential grid (below) inside its domain; monopole + quadrupole outside           |
 | **Direct source**      | All other clusters                                                                                  | Monopole + quadrupole about its COM. When within 2 radii, per-voxel sum (small clusters only) |
 | **Dust pseudo-source** | Particle pool, when its total mass exceeds 0.1% of the system mass                                  | Monopole at the particle COM                                                                  |
 
-The field on cluster `c` is the sum over all sources `s ≠ c`, so self-force is excluded exactly. The *stress* solve
+The field on cluster `c` is the sum over all sources `s ≠ c`, so self-force is excluded exactly. The _stress_ solve
 also adds `c`'s own grid, when it has one, to get self-gravity loading.
 
 #### A.7.3.2 Body-attached sampling of a frame-geometry grid
@@ -688,10 +689,10 @@ also adds `c`'s own grid, when it has one, to get self-gravity loading.
 A grid for source `s` is built on a frame-aligned lattice using `s`'s pose at deposit time, `(X_s⁰, R_s⁰)`. When the
 field is sampled at time `t`, the sample point is mapped back to the deposit pose and the result is rotated forward:
 
-~~~
+```
 x' = X_s⁰ + R_s⁰ R_sᵀ (x − X_s)
 g_s(x) = R_s R_s⁰ᵀ · g_grid,s(x')
-~~~
+```
 
 Rigid motion of the source (spin, drift, tumble) therefore **never** makes its grid stale. Grids are rebuilt only when
 the source's **mass distribution** changes.
@@ -701,9 +702,9 @@ the source's **mass distribution** changes.
 Rebuild `s`'s grid when any of these holds:
 
 - The mass change since the last deposit exceeds `ε_M = 0.5%`:
-  ~~~
+  ```
   ΔM_rel = Σ_voxels |m_i − m_i⁰| / M_s > ε_M        (tracked incrementally: every add/remove/fill change adds |Δm|)
-  ~~~
+  ```
 - A topology event occurs: split, merge, or voxels moved between clusters.
 - The COM has shifted by more than `H/4` in body coordinates.
 
@@ -722,31 +723,31 @@ The old grid remains in use until the new one is committed (§A.7.3.6).
 1. **Mass assignment (CIC).** Deposit each voxel mass `m_i`, as a point at its centre, trilinearly onto the 8
    surrounding nodes. This gives `ρ̃[n]`, the mass per node.
 2. **Green's function on the padded lattice.** For signed offsets `Δ = n` with `n_α ≥ P_α/2 → n_α − P_α`:
-   ~~~
+   ```
    𝒢[Δ] = −G / (H·|Δ|)           Δ ≠ 0
    𝒢[0] = −G · C_cube / H         C_cube = 2.3800772…  (∫ over the unit cube, centred, of 1/r dV)
-   ~~~
+   ```
    `𝒢[0]` is the potential at the centre of a uniform cube of unit mass and side `H`. It regularizes the self-cell.
    `𝒢̂ = FFT(𝒢)` is real and even. It is computed once per padded geometry and cached, keyed by `(P_x, P_y, P_z, H)`.
 3. **Convolution:**
-   ~~~
+   ```
    Φ[n] = IFFT( FFT(ρ̃) · 𝒢̂ )[n]       (only n inside the unpadded domain are kept)
-   ~~~
+   ```
 4. **Field.** Take second-order central differences at nodes:
-   ~~~
+   ```
    g_α[n] = −(Φ[n + e_α] − Φ[n − e_α]) / (2H)
-   ~~~
+   ```
    One-sided differences are used on the domain boundary.
-5. **Interpolation.** Sample `g` with the *same* CIC weights used for deposition. Same-kernel assignment and
+5. **Interpolation.** Sample `g` with the _same_ CIC weights used for deposition. Same-kernel assignment and
    interpolation, a symmetric `𝒢` and an antisymmetric gradient together make pairwise PM forces antisymmetric. Total
    self-force of a deposit is then zero to roundoff. This is tested.
 6. **Outside the domain.** Use the moments computed directly from voxels at deposit time. With
    `r = x' − X_s⁰` expressed in the deposit pose:
-   ~~~
+   ```
    Q_ab = Σ m_i (3 r_i,a r_i,b − |r_i|² δ_ab)
    Φ(r) = −G M / |r|  −  G (rᵀ Q r) / (2|r|⁵)
    g(r) = −G M r/|r|³ + G [ Q r / |r|⁵ − (5/2)(rᵀ Q r) r / |r|⁷ ]
-   ~~~
+   ```
    A linear blend over the outermost margin cell keeps `g` continuous at the domain boundary.
 
 **Accuracy targets:**
@@ -766,16 +767,16 @@ drop-in upgrades.
 - The product with real `𝒢̂` preserves Hermitian symmetry, so the inverse is packed the same way.
 - **Deterministic twiddles:** there are no `Math.sin`/`Math.cos` calls. The principal roots `w_{2^k}` are built by
   half-angle recursion using only `sqrt`, which IEEE-754 rounds correctly:
-  ~~~
+  ```
   c_{k+1} = sqrt((1 + c_k)/2),   s_{k+1} = s_k / (2 c_{k+1}),   starting at (c, s) = (−1, 0) for k = 1
-  ~~~
+  ```
   The full twiddle table is filled by complex multiplication, re-seeded from the recursion every 64 entries to bound
   error growth. The results are bit-identical across engines.
 
 **Cost:**
 
 | Grid  | Padded | FFT work                                       | Estimated JS time |
-|-------|--------|------------------------------------------------|-------------------|
+| ----- | ------ | ---------------------------------------------- | ----------------- |
 | `32³` | `64³`  | Forward + inverse, ≈ 2 × 5 N log₂ N ≈ 4e7 flop | ≈ 30 ms           |
 | `48³` | `128³` | ≈ 4.4e8 flop                                   | ≈ 300 ms          |
 
@@ -786,9 +787,9 @@ With `H = 2h`, a 120 m body (≈ 60 voxels, ≈ 30 grid cells plus margin) fits 
 
 A rebuild is a resumable job with these phases:
 
-~~~
+```
 DEPOSIT → FWD_X → FWD_Y → FWD_Z → MULTIPLY → INV_Z → INV_Y → INV_X → GRADIENT → MOMENTS
-~~~
+```
 
 - Each step, the job advances by a fixed quantum of **work units** (default 4,096 FFT lines or equivalent), never by
   elapsed milliseconds.
@@ -801,9 +802,9 @@ DEPOSIT → FWD_X → FWD_Y → FWD_Z → MULTIPLY → INV_Z → INV_Y → INV_X
 
 The quasi-static surface force per unit mass, used for slope and avalanche logic and for UI overlays, is:
 
-~~~
+```
 g_eff(x) = g(x) − Ω × (Ω × x)          (in the frame; exact for material co-rotating with Ω)
-~~~
+```
 
 ---
 
@@ -812,12 +813,12 @@ g_eff(x) = g(x) − Ω × (Ω × x)          (in the frame; exact for material c
 Per-voxel temperature `T_i` has heat capacity `C_i = m_i c_p(mat)`. The update runs every `N_th = 4` steps, with
 `Δt_th = N_th·dt`:
 
-~~~
+```
 C_i ΔT_i = Σ_f Q_f,i                                      (friction / inelastic, §A.7.1; split ½ to each side)
          + Δt_th Σ_{f static} k_th,f A_f (T_j − T_i)/h    (conduction across BONDED/STICK faces only)
          + Δt_th A_exp,i [ α S₀ (r₀/r)² max(0, n_i·ŝ) − ε σ_SB T_i⁴ ]   (sun + radiation, exposed faces)
          + Δt_th Q_mod,i                                   (module heat)
-~~~
+```
 
 **Stability.** Explicit conduction is stable when `Δt_th ≤ h² ρ c_p / (6 k_th)`. For rock at `h = 2 m` this is hours,
 so it is always satisfied at game rates. Under warp, `N_th` is clamped to the stability bound.
@@ -838,7 +839,7 @@ excluded from the conservation check.
 
 ## A.9 The Step
 
-~~~
+```
 step(world, inputs):
    0. maybe re-base Ω (§A.2.3); advance q_f, ŝ (§A.2.4)
    1. apply inputs for this tick (sorted by input id)
@@ -853,7 +854,7 @@ step(world, inputs):
   10. thermal update if tick % N_th == 0 (§A.8)
   11. book escaped momentum (particles beyond bound) into barycenter Δv via R_f
   12. ledger & diagnostics (debug/test builds); emit events; warp eligibility
-~~~
+```
 
 ---
 
@@ -861,12 +862,12 @@ step(world, inputs):
 
 All ledger quantities are computed in `𝓘`-equivalent form from frame state.
 
-~~~
+```
 K        = Σ_c ½ M_c |U_c + Ω×X_c|² + ½ ω_b,cᵀ I_b,c ω_b,c + Σ_particles ½ m |u + Ω×x|²
 W_grav   = ½ Σ_i m_i Φ(x_i)                (Φ from grids + direct sources; self terms included once)
 E_total  = K + W_grav + E_heat + E_escaped − W_ext
 P, L     as in §A.2.5, rotated to 𝓘 by q_f
-~~~
+```
 
 `K` here is the inertial kinetic energy. It is conserved in isolated systems. `C_J` (§A.2.2) is the frame-side
 counterpart.
@@ -878,7 +879,7 @@ Tests assert bounded drift of `E_total`, `P` and `L`. The game's debug overlay s
 ## A.11 Parameters
 
 | Parameter           | Default              | Notes                                       |
-|---------------------|----------------------|---------------------------------------------|
+| ------------------- | -------------------- | ------------------------------------------- |
 | `h`                 | 2.0 m                | World parameter; 4.0 m for bodies > 120 m   |
 | `n_g`               | 2                    | Gravity grid spacing `H = n_g·h`            |
 | `dt`                | 1/60 s               | Fixed                                       |
@@ -908,10 +909,10 @@ Tests assert bounded drift of `E_total`, `P` and `L`. The game's debug overlay s
 2. **Relative imports with explicit `.js` extensions.** These resolve identically in Node (`"type": "module"` in
    `games/labrek-space-mining/package.json`) and in module Workers, where import maps do not apply.
 3. **Deterministic by construction:**
-    - Float64 for all state that feeds back into dynamics. Float32 only for render snapshots and load/UI fields.
-    - No `Math.random`, `Date`, or `Math.sin`/`cos`/`exp`/`pow`/`atan2` in state paths. Use `sim/math.js`
-      (`sqrt`-only helpers, Cayley rotations) and `sim/rng.js`.
-    - Iterate in id order. Hash maps are used for lookup only, never for iteration order.
+   - Float64 for all state that feeds back into dynamics. Float32 only for render snapshots and load/UI fields.
+   - No `Math.random`, `Date`, or `Math.sin`/`cos`/`exp`/`pow`/`atan2` in state paths. Use `sim/math.js`
+     (`sqrt`-only helpers, Cayley rotations) and `sim/rng.js`.
+   - Iterate in id order. Hash maps are used for lookup only, never for iteration order.
 4. **Allocation-free hot loops.** SoA typed arrays and preallocated scratch buffers. Vector math writes into output
    arrays at offsets (`vadd(out, o, a, ia, b, ib)`), with object-style wrappers for tests and cold code.
 5. **Injectable time slicing.** Long jobs (gravity rebuild, large stress solves) expose `advance(workUnits)`. The
@@ -920,7 +921,7 @@ Tests assert bounded drift of `E_total`, `P` and `L`. The game's debug overlay s
 ## B.2 Module Map (`src/sim/`)
 
 | File                 | Responsibility                                                                                                                                               | Key exports                                                                   |
-|----------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------|
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
 | `math.js`            | Float64 vec3/mat3/quat on arrays; Cayley solve; 3×3 symmetric inverse; deterministic `sqrtSafe`, `hypot3`                                                    | `v3.*`, `m3.*`, `quat.*`, `cayleySolve(out, b, v)`, `invSym3`                 |
 | `rng.js`             | `sfc32`, `mulberry32`; seed from string (FNV-1a)                                                                                                             | `createRng(seed)`                                                             |
 | `hash.js`            | FNV-1a/xxhash32 over typed-array bytes (state hashes, no crypto dependency in sim)                                                                           | `hashState(world)`                                                            |
@@ -945,26 +946,30 @@ Tests assert bounded drift of `E_total`, `P` and `L`. The game's debug overlay s
 
 ## B.3 Core Data Layout
 
-~~~js
+```js
 // faces.js — structure of arrays, capacity FCAP = 262144
 faces = {
-    a: new Int32Array(FCAP), b: new Int32Array(FCAP),
-    kind: new Uint8Array(FCAP),          // 0 lattice, 1 contact
-    axis: new Uint8Array(FCAP),          // lattice: 0..5 (±x,±y,±z in body frame of a's cluster)
-    n: new Float64Array(3 * FCAP),       // contact normal (frame); lattice normal derived from axis
-    state: new Uint8Array(FCAP),         // BONDED=0 STICK=1 SLIP=2 OPEN=3
-    area: new Float64Array(FCAP),
-    coh: new Float32Array(FCAP), ten: new Float32Array(FCAP),
-    mus: new Float32Array(FCAP), mud: new Float32Array(FCAP),
-    dmg: new Float32Array(FCAP), k: new Float64Array(FCAP),
-    F: new Float64Array(3 * FCAP),       // last force on a from b
-    lam: new Float64Array(3 * FCAP),     // contact warm start impulse
-    tStick: new Float32Array(FCAP),
-    alive: new Uint8Array(FCAP),
+  a: new Int32Array(FCAP),
+  b: new Int32Array(FCAP),
+  kind: new Uint8Array(FCAP), // 0 lattice, 1 contact
+  axis: new Uint8Array(FCAP), // lattice: 0..5 (±x,±y,±z in body frame of a's cluster)
+  n: new Float64Array(3 * FCAP), // contact normal (frame); lattice normal derived from axis
+  state: new Uint8Array(FCAP), // BONDED=0 STICK=1 SLIP=2 OPEN=3
+  area: new Float64Array(FCAP),
+  coh: new Float32Array(FCAP),
+  ten: new Float32Array(FCAP),
+  mus: new Float32Array(FCAP),
+  mud: new Float32Array(FCAP),
+  dmg: new Float32Array(FCAP),
+  k: new Float64Array(FCAP),
+  F: new Float64Array(3 * FCAP), // last force on a from b
+  lam: new Float64Array(3 * FCAP), // contact warm start impulse
+  tStick: new Float32Array(FCAP),
+  alive: new Uint8Array(FCAP),
 };
 // per-voxel adjacency: fixed 6 slots for lattice faces
 voxelFace = new Int32Array(6 * VCAP).fill(-1);
-~~~
+```
 
 - Cluster state is `Float64Array` blocks of stride 32 per cluster: `X(3) U(3) q(4) ω_b(3) M(1) I_b(6 sym) Iinv(6 sym)`
   plus moments.
@@ -975,58 +980,69 @@ voxelFace = new Int32Array(6 * VCAP).fill(-1);
 
 ## B.4 Key Algorithms as Code Sketches
 
-~~~js
+```js
 // math.js — Cayley solve  (𝟙 + [b]×) w = v   → used for Coriolis and sun rotation
 export function cayleySolve(out, o, b, v) {
-    const bx = b[0], by = b[1], bz = b[2], vx = v[0], vy = v[1], vz = v[2];
-    const cx = by * vz - bz * vy, cy = bz * vx - bx * vz, cz = bx * vy - by * vx;   // b × v
-    const d = bx * vx + by * vy + bz * vz, s = 1 / (1 + bx * bx + by * by + bz * bz);
-    out[o] = (vx - cx + bx * d) * s;
-    out[o + 1] = (vy - cy + by * d) * s;
-    out[o + 2] = (vz - cz + bz * d) * s;
+  const bx = b[0],
+    by = b[1],
+    bz = b[2],
+    vx = v[0],
+    vy = v[1],
+    vz = v[2];
+  const cx = by * vz - bz * vy,
+    cy = bz * vx - bx * vz,
+    cz = bx * vy - by * vx; // b × v
+  const d = bx * vx + by * vy + bz * vz,
+    s = 1 / (1 + bx * bx + by * by + bz * bz);
+  out[o] = (vx - cx + bx * d) * s;
+  out[o + 1] = (vy - cy + by * d) * s;
+  out[o + 2] = (vz - cz + bz * d) * s;
 }
-~~~
+```
 
-~~~js
+```js
 // rigid.js — translation step for cluster c (§A.6.3)
 //  rhs = (𝟙 − dt[Ω]×)U + dt·(F/M − Ω×(Ω×X));  U⁺ = cayleySolve(dt·Ω, rhs);  X += dt·U⁺
-~~~
+```
 
-~~~js
+```js
 // stress.js — outline
 export function evaluateStress(world, cid, out) {
-    buildStaticFaceList(world, cid, scratch);   // BONDED ∪ STICK lattice faces, sorted by face id
-    computeResiduals(world, cid, scratch);      // §A.7.2.1 with inertial accelerations
-    projectRigidModes(world, cid, scratch);     // Σf = 0, Σ r×f = 0
-    for (let pass = 0; pass <= K_u; pass++) {
-        pcgLaplacian(scratch, warmPsi(cid), K_s); // three RHS, shared L (k_f weights)
-        facesFromPsi(scratch);                    // F_f = k_f (Ψ_a − Ψ_b)
-        if (!zeroTensileStick(scratch)) break;    // unilateral correction
-    }
-    collectCandidates(scratch, out);            // ratio r_f, fatigue, sorted (r desc, id asc)
+  buildStaticFaceList(world, cid, scratch); // BONDED ∪ STICK lattice faces, sorted by face id
+  computeResiduals(world, cid, scratch); // §A.7.2.1 with inertial accelerations
+  projectRigidModes(world, cid, scratch); // Σf = 0, Σ r×f = 0
+  for (let pass = 0; pass <= K_u; pass++) {
+    pcgLaplacian(scratch, warmPsi(cid), K_s); // three RHS, shared L (k_f weights)
+    facesFromPsi(scratch); // F_f = k_f (Ψ_a − Ψ_b)
+    if (!zeroTensileStick(scratch)) break; // unilateral correction
+  }
+  collectCandidates(scratch, out); // ratio r_f, fatigue, sorted (r desc, id asc)
 }
-~~~
+```
 
-~~~js
+```js
 // gravity/pmGrid.js — resumable job
-const job = createGridJob(world, sourceClusterId);  // snapshots deposit pose + masses
-while (!job.done) job.advance(params.gravityWorkQuantum);  // tests: loop; world.step: one call per tick
-commitGrid(world, sourceClusterId, job.result);      // at a deterministic tick
-~~~
+const job = createGridJob(world, sourceClusterId); // snapshots deposit pose + masses
+while (!job.done) job.advance(params.gravityWorkQuantum); // tests: loop; world.step: one call per tick
+commitGrid(world, sourceClusterId, job.result); // at a deterministic tick
+```
 
 ## B.5 Public API (used by Node tests and by the worker)
 
-~~~js
-import {createWorld, step} from './src/sim/world.js';
-import {generateAsteroid} from './src/sim/gen/asteroid.js';
-import {measure} from './src/sim/ledger.js';
-import {hashState} from './src/sim/hash.js';
+```js
+import { createWorld, step } from './src/sim/world.js';
+import { generateAsteroid } from './src/sim/gen/asteroid.js';
+import { measure } from './src/sim/ledger.js';
+import { hashState } from './src/sim/hash.js';
 
-const world = createWorld({h: 2, G: 6.674e-11}, generateAsteroid({seed: 'labrek-001', cls: 'rubble'}));
+const world = createWorld(
+  { h: 2, G: 6.674e-11 },
+  generateAsteroid({ seed: 'labrek-001', cls: 'rubble' })
+);
 for (let t = 0; t < 600; t++) step(world, inputsForTick(t));
-const L = measure(world);        // { K, W, Eheat, P:[3], L:[3], CJ? }
-const h = hashState(world);      // 32-bit hex, deterministic
-~~~
+const L = measure(world); // { K, W, Eheat, P:[3], L:[3], CJ? }
+const h = hashState(world); // 32-bit hex, deterministic
+```
 
 **Test builders.** `tests/helpers/scenes.js` constructs worlds directly from voxel lists, without the generator. It
 provides:
@@ -1046,13 +1062,13 @@ provides:
 - Owns the fixed-step loop.
 - Receives `{ type: 'input', tick, cmd }` messages.
 - Posts snapshots:
-    - cluster transforms (Float32, *inertial-display* or *frame-display* selectable; the frame view keeps the primary
-      still),
-    - voxel diffs,
-    - particle positions (transferable),
-    - face-stress samples for overlay `2`,
-    - ledger scalars,
-    - events.
+  - cluster transforms (Float32, _inertial-display_ or _frame-display_ selectable; the frame view keeps the primary
+    still),
+  - voxel diffs,
+  - particle positions (transferable),
+  - face-stress samples for overlay `2`,
+  - ledger scalars,
+  - events.
 
 **Rendering in the frame.** The renderer can show the scene either:
 
@@ -1066,7 +1082,7 @@ Switching views is a pure display transform using `q_f`.
 ## B.7 Test Plan (`tests/`, `node --test`)
 
 | File                   | Test                                                                                        | Pass criterion            |
-|------------------------|---------------------------------------------------------------------------------------------|---------------------------|
+| ---------------------- | ------------------------------------------------------------------------------------------- | ------------------------- | ----------------------------------------- | ------- |
 | `math.test.js`         | Quaternion ops; `cayleySolve` inverse identity; Cayley preserves norm                       | 1e-15 relative            |
 | `purity.test.js`       | No DOM globals and no forbidden `Math.*` in `src/sim/**` (static scan; allowlist `math.js`) | 0 violations              |
 | `frame.test.js`        | Free particle integrated in `𝓕`, mapped to `𝓘` via `q_f`, is a straight line                | 1e-9 m over 1e5 steps     |
@@ -1075,7 +1091,7 @@ Switching views is a pure display transform using `q_f`.
 | `rigid.test.js`        | Same torque-free body with `Ω = 0` vs `Ω ≠ 0`; compare in `𝓘`                               | 1e-9                      |
 |                        | Dzhanibekov flip period vs analytic (elliptic integral, reference value precomputed)        | ±5%                       |
 |                        | Off-axis constant torque precession rate                                                    | ±2%                       |
-|                        | `                                                                                           | L                         |` conserved, rotational KE non-increasing                                                          | 1e-6 |
+|                        | `                                                                                           | L                         | ` conserved, rotational KE non-increasing | 1e-6    |
 | `fft.test.js`          | 1D/3D vs naive DFT (sizes 8…64); round trip; Parseval; two-real packing                     | 1e-12                     |
 |                        | Twiddles bit-identical to stored golden values                                              | exact                     |
 | `gravity.test.js`      | Uniform sphere: outside `GM/r²`, inside linear                                              | ≤ 1%                      |
@@ -1090,7 +1106,7 @@ Switching views is a pure display transform using `q_f`.
 |                        | Two parallel columns with equal stiffness share load equally                                | 1e-6                      |
 |                        | Equilibrium residual `‖BF − f‖/‖f‖`                                                         | < 1e-3                    |
 |                        | `STICK` faces never end in tension                                                          | exact                     |
-| `friction.test.js`     | Block on plate under uniform body force tilted by `θ`: static for `tanθ < μ_s`              | `                         |v| < 1e-9` |
+| `friction.test.js`     | Block on plate under uniform body force tilted by `θ`: static for `tanθ < μ_s`              | `                         | v                                         | < 1e-9` |
 |                        | Sliding for `tanθ > μ_s` with `a = g(sinθ − μ_d cosθ)`                                      | ±1%                       |
 |                        | Heat equals `μ_d N · distance`                                                              | ±1%                       |
 |                        | Re-sticks and merges after `t_stick` once the force is removed                              | exact event               |
@@ -1122,7 +1138,7 @@ This maps onto the `idea.md` §12 milestones.
 ## B.9 Deliberate Deviations from `idea.md` §4
 
 | `idea.md`                                           | This spec                                                                                                                      | Reason                                                                       |
-|-----------------------------------------------------|--------------------------------------------------------------------------------------------------------------------------------|------------------------------------------------------------------------------|
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
 | §4.3: local frame is non-rotating                   | Single frame rotating at `Ω` (re-based), with exact fictitious forces                                                          | Primary stays near-static; smaller velocities; simpler surface work          |
 | §4.2: bonds as a separate concept                   | Faces with states; player bonds are `BONDED` faces with specific `c`/`T`. Cables remain separate inter-cluster spring-dampers. | One mechanism covers cohesion, friction and contact                          |
 | §4.4: gravity grid built by direct/octree summation | FFT (Hockney) convolution with body-attached sampling                                                                          | O(P³ log P) rebuilds; never stale under rigid motion                         |
@@ -1136,8 +1152,8 @@ This maps onto the `idea.md` §12 milestones.
 2. Should the 4th-order gradient and integrated Green's function become the default, if surface-slope overlays show
    CIC artefacts? this should be configurable
 3. What regime should fluidized regolith use?
-    - Stay with small-cluster granular dynamics and particles, or
-    - add an optional Eulerian μ (I)-rheology layer on the gravity grid for large avalanches (v2)? leave a note but
-      leave it out
+   - Stay with small-cluster granular dynamics and particles, or
+   - add an optional Eulerian μ (I)-rheology layer on the gravity grid for large avalanches (v2)? leave a note but
+     leave it out
 4. Should re-basing of `Ω` be player-visible (camera jump in the frame view), or smoothed purely in the renderer? it
    should be invisible to the player

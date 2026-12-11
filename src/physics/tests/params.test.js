@@ -5,15 +5,27 @@ import { DEFAULTS, makeParams } from '../params.js';
 test('defaults match §A.11 and are frozen', () => {
   assert.ok(Object.isFrozen(DEFAULTS));
   const p = makeParams();
-  assert.equal(p.h, 2.0); assert.equal(p.ng, 2); assert.equal(p.dt, 1 / 60);
-  assert.equal(p.uRebase, 1e-3); assert.equal(p.kappaMu, 0.8);
-  assert.equal(p.vStick, 1e-3); assert.equal(p.tStick, 2);
-  assert.equal(p.kappaHeal, 0.1); assert.equal(p.tHeal, 3600);
-  assert.equal(p.Nbreak, 256); assert.equal(p.Kc, 8);
-  assert.equal(p.e, 0.2); assert.equal(p.vBounce, 5e-3);
-  assert.equal(p.beta, 0.2); assert.equal(p.slopFrac, 0.01); assert.equal(p.vPush, 5e-3);
-  assert.equal(p.Ks, 40); assert.equal(p.Ku, 2);
-  assert.equal(p.Ngrid, 2000); assert.equal(p.Smax, 4); assert.equal(p.epsM, 0.005);
+  assert.equal(p.h, 2.0);
+  assert.equal(p.ng, 2);
+  assert.equal(p.dt, 1 / 60);
+  assert.equal(p.uRebase, 1e-3);
+  assert.equal(p.kappaMu, 0.8);
+  assert.equal(p.vStick, 1e-3);
+  assert.equal(p.tStick, 2);
+  assert.equal(p.kappaHeal, 0.1);
+  assert.equal(p.tHeal, 3600);
+  assert.equal(p.Nbreak, 256);
+  assert.equal(p.Kc, 8);
+  assert.equal(p.e, 0.2);
+  assert.equal(p.vBounce, 5e-3);
+  assert.equal(p.beta, 0.2);
+  assert.equal(p.slopFrac, 0.01);
+  assert.equal(p.vPush, 5e-3);
+  assert.equal(p.Ks, 40);
+  assert.equal(p.Ku, 2);
+  assert.equal(p.Ngrid, 2000);
+  assert.equal(p.Smax, 4);
+  assert.equal(p.epsM, 0.005);
   assert.equal(p.Nth, 4);
 });
 
@@ -37,7 +49,17 @@ test('makeParams: accepts valid options', () => {
 });
 
 test('makeParams: rejects invalid options', () => {
-  for (const k of ['h', 'dt', 'vcap', 'fcap', 'Kc', 'Ks', 'Nth', 'stressEvery', 'gravityWorkQuantum']) {
+  for (const k of [
+    'h',
+    'dt',
+    'vcap',
+    'fcap',
+    'Kc',
+    'Ks',
+    'Nth',
+    'stressEvery',
+    'gravityWorkQuantum',
+  ]) {
     assert.throws(() => makeParams({ [k]: 0 }), new RegExp(`param ${k}`));
     assert.throws(() => makeParams({ [k]: -1 }), new RegExp(`param ${k}`));
     assert.throws(() => makeParams({ [k]: NaN }), new RegExp(`param ${k}`));

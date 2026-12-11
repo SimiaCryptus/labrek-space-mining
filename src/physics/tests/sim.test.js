@@ -12,8 +12,12 @@ test.todo('gravity: uniform sphere outside field within 1% of GM/r² (≥ 2 cell
 test.todo('gravity: zero net self-force of a deposit (1e-10 relative)');
 test.todo('gravity: body-attached sampling rotates exactly under 90° source rotation');
 test.todo('gravity: contact-binary field points toward the lobes');
-test.todo('contacts: block on plate is static for tanθ < μ_s and slides with a = g(sinθ − μ_d cosθ)');
+test.todo(
+  'contacts: block on plate is static for tanθ < μ_s and slides with a = g(sinθ − μ_d cosθ)'
+);
 test.todo('contacts: slow SLIP contact re-sticks and merges after t_stick');
 test.todo('conservation: inelastic collision closes the energy ledger with booked heat');
-test.todo('structure: rubble pile at 0.9× breakup spin stays intact; at 1.1× it sheds from the equator');
+test.todo(
+  'structure: rubble pile at 0.9× breakup spin stays intact; at 1.1× it sheds from the equator'
+);
 test.todo('structure: settling pass produces zero failures on the first real step');

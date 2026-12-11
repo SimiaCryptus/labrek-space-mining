@@ -79,5 +79,14 @@ export function createRenderer(container, { onContextLost, onContextRestored } =
     ambient.intensity = p.isLight ? 0.95 : 0.65;
     sun.color.setRGB(p.sceneSun[0], p.sceneSun[1], p.sceneSun[2]);
   }
-  return { renderer, scene, camera, controls, applyPalette, setCameraMode, setReducedMotion, resize };
+  return {
+    renderer,
+    scene,
+    camera,
+    controls,
+    applyPalette,
+    setCameraMode,
+    setReducedMotion,
+    resize,
+  };
 }

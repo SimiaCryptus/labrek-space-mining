@@ -13,15 +13,18 @@ test('material table order matches MAT and overrides do not leak', () => {
   const o = createMaterials({ REG: { rho: 1 }, BOGUS: { rho: 2 } });
   assert.equal(o[MAT.REG].rho, 1);
   assert.equal(createMaterials()[MAT.REG].rho, 1500);
-  for (const m of mats) for (const k of ['rho', 'ten', 'shear', 'mu', 'E', 'kth', 'cp']) assert.ok(m[k] > 0, `${m.name}.${k}`);
+  for (const m of mats)
+    for (const k of ['rho', 'ten', 'shear', 'mu', 'E', 'kth', 'cp'])
+      assert.ok(m[k] > 0, `${m.name}.${k}`);
 });
 
 test('compatibility rules', () => {
-  for (const a of ids) for (const b of ids) {
-    assert.equal(compatibility(a, b), compatibility(b, a), `symmetric ${a},${b}`);
-    const k = compatibility(a, b);
-    assert.ok(k > 0 && k <= 1);
-  }
+  for (const a of ids)
+    for (const b of ids) {
+      assert.equal(compatibility(a, b), compatibility(b, a), `symmetric ${a},${b}`);
+      const k = compatibility(a, b);
+      assert.ok(k > 0 && k <= 1);
+    }
   for (const a of ids) if (a !== MAT.ICE) assert.equal(compatibility(a, a), 1);
   assert.equal(compatibility(MAT.ICE, MAT.ICE), 0.5);
   assert.equal(compatibility(MAT.ICE, MAT.SIL), 0.5);
@@ -31,15 +34,21 @@ test('compatibility rules', () => {
 
 test('pairProps: symmetric, harmonic/arithmetic means, compatibility scaling', () => {
   const mats = createMaterials();
-  const ab = {}, ba = {};
-  for (const a of ids) for (const b of ids) {
-    pairProps(mats, a, b, ab); pairProps(mats, b, a, ba);
-    assert.deepEqual(ab, ba, `symmetric ${a},${b}`);
-    const A = mats[a], B = mats[b];
-    assert.ok(ab.E >= Math.min(A.E, B.E) * (1 - 1e-15) && ab.E <= Math.max(A.E, B.E) * (1 + 1e-15));
-    assert.ok(ab.E <= 2 * Math.min(A.E, B.E));
-    relClose(ab.mus, 0.5 * (A.mu + B.mu), 1e-15);
-  }
+  const ab = {},
+    ba = {};
+  for (const a of ids)
+    for (const b of ids) {
+      pairProps(mats, a, b, ab);
+      pairProps(mats, b, a, ba);
+      assert.deepEqual(ab, ba, `symmetric ${a},${b}`);
+      const A = mats[a],
+        B = mats[b];
+      assert.ok(
+        ab.E >= Math.min(A.E, B.E) * (1 - 1e-15) && ab.E <= Math.max(A.E, B.E) * (1 + 1e-15)
+      );
+      assert.ok(ab.E <= 2 * Math.min(A.E, B.E));
+      relClose(ab.mus, 0.5 * (A.mu + B.mu), 1e-15);
+    }
   pairProps(mats, MAT.SIL, MAT.SIL, ab);
   relClose(ab.coh, mats[MAT.SIL].shear, 1e-15);
   relClose(ab.ten, mats[MAT.SIL].ten, 1e-15);

@@ -46,7 +46,7 @@ export function parseOklchToOklab(str) {
 export function oklabToLinearSrgb(c) {
   const l_ = c.L + 0.3963377774 * c.a + 0.2158037573 * c.b;
   const m_ = c.L - 0.1055613458 * c.a - 0.0638541728 * c.b;
-  const s_ = c.L - 0.0894841775 * c.a - 1.2914855480 * c.b;
+  const s_ = c.L - 0.0894841775 * c.a - 1.291485548 * c.b;
 
   const l = l_ * l_ * l_;
   const m = m_ * m_ * m_;
@@ -54,13 +54,9 @@ export function oklabToLinearSrgb(c) {
 
   const r = +4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
   const g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
-  const b = -0.0041960863 * l - 0.7034186147 * m + 1.7076147010 * s;
+  const b = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
 
-  return [
-    r < 0 ? 0 : r > 1 ? 1 : r,
-    g < 0 ? 0 : g > 1 ? 1 : g,
-    b < 0 ? 0 : b > 1 ? 1 : b,
-  ];
+  return [r < 0 ? 0 : r > 1 ? 1 : r, g < 0 ? 0 : g > 1 ? 1 : g, b < 0 ? 0 : b > 1 ? 1 : b];
 }
 
 /**

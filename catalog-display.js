@@ -27,7 +27,7 @@ export function createCatalogDisplay({ THREE, group, accentColor }) {
   function buildAsteroid(seed, count) {
     const ast = new THREE.Group();
     for (let i = 0; i < count; i++) {
-      const a1 = ((i * 2.399 + seed) % (Math.PI * 2));
+      const a1 = (i * 2.399 + seed) % (Math.PI * 2);
       const a2 = ((i * 1.17 + seed) % Math.PI) - Math.PI / 2;
       const r = 0.25 + ((i * 0.37) % 0.95);
       const mat = i % 5 === 0 ? iceMat : i % 3 === 0 ? metalMat : rockMat;

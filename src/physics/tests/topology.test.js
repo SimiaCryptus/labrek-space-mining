@@ -16,12 +16,14 @@ function scene() {
   const w = createWorld({ Omega: [1e-3, -2e-3, 5e-3], gravity: false });
   const c = box(w, 4, 3, 2, MAT.SIL, [10, -5, 3], true);
   quat.normalize(c.q, [0.9, 0.2, -0.3, 0.1]);
-  v3.set(c.wb, 0.01, 0.02, -0.03); v3.set(c.U, 0.1, 0, -0.05);
+  v3.set(c.wb, 0.01, 0.02, -0.03);
+  v3.set(c.U, 0.1, 0, -0.05);
   return { w, c };
 }
 
 function cut(w, x0) {
-  const F = w.faces, V = w.voxels;
+  const F = w.faces,
+    V = w.voxels;
   for (let f = 0; f < F.hi; f++) {
     if (F.alive[f] && V.kx[F.a[f]] === x0 && V.kx[F.b[f]] === x0 + 1) setState(w, f, FS.OPEN);
   }
@@ -35,7 +37,8 @@ function conserved(m0, m1, tol, withL = true) {
 
 test('split conserves P, L, K, mass; world positions and velocities are unchanged', () => {
   const { w, c } = scene();
-  const V = w.voxels, ids = [...c.voxels];
+  const V = w.voxels,
+    ids = [...c.voxels];
   const before = ids.map((v) => {
     const p = voxelPos(V3(), c, V, v);
     return [p, pointVelocity(V3(), w, c, p)];
@@ -70,7 +73,8 @@ test('merge conserves P and L exactly, loses no energy for co-moving parts, rest
   assert.equal(w.clusters.filter((k) => k.alive).length, 1);
   const ev = w.events.find((e) => e.type === 'merge');
   assert.ok(ev && Math.abs(ev.dK) < 1e-9 * m0.K);
-  const F = w.faces, count = [0, 0, 0, 0];
+  const F = w.faces,
+    count = [0, 0, 0, 0];
   for (let f = 0; f < F.hi; f++) if (F.alive[f]) count[F.state[f]]++;
   assert.equal(count[FS.BONDED], 40);
   assert.equal(count[FS.STICK], 6);
@@ -82,7 +86,8 @@ test('inelastic merge books the lost kinetic energy as heat', () => {
   const w = createWorld({ gravity: false });
   const a = box(w, 2, 2, 2, MAT.SIL, [0, 0, 0]);
   const b = box(w, 2, 2, 2, MAT.SIL, [4, 0, 0]);
-  v3.set(a.U, 0.05, 0, 0); v3.set(b.U, -0.05, 0, 0);
+  v3.set(a.U, 0.05, 0, 0);
+  v3.set(b.U, -0.05, 0, 0);
   const m0 = measure(w);
   mergeClusters(w, a, b);
   const m1 = measure(w);
@@ -94,7 +99,8 @@ test('inelastic merge books the lost kinetic energy as heat', () => {
 test('small fast fragments are demoted to particles (P and mass conserved)', () => {
   const w = createWorld({ gravity: false });
   const c = box(w, 6, 1, 1, MAT.SIL, [0, 0, 0], true);
-  v3.set(c.wb, 0, 0, 0.02); v3.set(c.U, 0.01, 0, 0);
+  v3.set(c.wb, 0, 0, 0.02);
+  v3.set(c.U, 0.01, 0, 0);
   const m0 = measure(w);
   cut(w, 4);
   const parts = splitCluster(w, c);

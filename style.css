@@ -1,12 +1,12 @@
 :root,
-[data-theme-scheme="dark"] {
+[data-theme-scheme='dark'] {
   color-scheme: dark;
 }
 
-[data-theme-scheme="light"],
-[data-theme="newGame"],
-[data-theme="questLog"],
-[data-theme="powerUp"] {
+[data-theme-scheme='light'],
+[data-theme='newGame'],
+[data-theme='questLog'],
+[data-theme='powerUp'] {
   color-scheme: light;
 }
 
@@ -17,7 +17,9 @@ body {
   height: 100dvh;
   background: var(--color-canvas);
   color: var(--color-text);
-  font: 13px system-ui, sans-serif;
+  font:
+    13px system-ui,
+    sans-serif;
   overflow: hidden;
   overscroll-behavior: none;
 }
@@ -136,7 +138,7 @@ a {
   flex-shrink: 0;
 }
 
-.mode-toggle-btn[aria-pressed="true"] {
+.mode-toggle-btn[aria-pressed='true'] {
   background: color-mix(in oklab, var(--color-accent) 22%, var(--color-surface-2));
   border-color: var(--color-accent);
   color: var(--color-accent);
@@ -195,7 +197,8 @@ a {
   touch-action: pan-y;
   background: var(--color-surface-1);
   border-top: 1px solid var(--color-border);
-  padding: 4px max(10px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+  padding: 4px max(10px, env(safe-area-inset-right, 0px)) max(4px, env(safe-area-inset-bottom, 0px))
+    max(10px, env(safe-area-inset-left, 0px));
   box-sizing: border-box;
   font-family: monospace;
   color: var(--color-text-muted);
@@ -234,7 +237,9 @@ button {
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-  transition: background-color 120ms ease, border-color 120ms ease;
+  transition:
+    background-color 120ms ease,
+    border-color 120ms ease;
 }
 
 @media (hover: hover) {
@@ -347,7 +352,7 @@ select:focus-visible,
   font-size: 12px;
 }
 
-.theme-option[aria-checked="true"] {
+.theme-option[aria-checked='true'] {
   background: color-mix(in oklab, var(--color-brand) 22%, transparent);
   border-color: var(--color-brand);
   font-weight: 600;
@@ -362,7 +367,8 @@ select:focus-visible,
   bottom: 0;
   z-index: 25;
   gap: 6px;
-  padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px)) max(8px, env(safe-area-inset-left, 0px));
+  padding: 6px max(8px, env(safe-area-inset-right, 0px)) max(8px, env(safe-area-inset-bottom, 0px))
+    max(8px, env(safe-area-inset-left, 0px));
   background: var(--color-surface-1);
   border-top: 1px solid var(--color-border);
   box-sizing: border-box;
@@ -403,7 +409,8 @@ select:focus-visible,
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: max(16px, env(safe-area-inset-top, 16px)) max(16px, env(safe-area-inset-right, 16px)) max(16px, env(safe-area-inset-bottom, 16px)) max(16px, env(safe-area-inset-left, 16px));
+  padding: max(16px, env(safe-area-inset-top, 16px)) max(16px, env(safe-area-inset-right, 16px))
+    max(16px, env(safe-area-inset-bottom, 16px)) max(16px, env(safe-area-inset-left, 16px));
   background: color-mix(in oklab, var(--color-canvas) 68%, transparent);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -465,7 +472,7 @@ select:focus-visible,
 }
 
 .mode-pill.active,
-.mode-pill[aria-checked="true"] {
+.mode-pill[aria-checked='true'] {
   background: var(--color-brand);
   color: var(--color-on-brand, var(--color-on-accent));
   border-color: var(--color-brand);
@@ -681,7 +688,8 @@ kbd {
     right: 0;
     z-index: 38;
     flex-wrap: wrap;
-    padding: 8px max(10px, env(safe-area-inset-right, 10px)) 8px max(10px, env(safe-area-inset-left, 10px));
+    padding: 8px max(10px, env(safe-area-inset-right, 10px)) 8px
+      max(10px, env(safe-area-inset-left, 10px));
     background: var(--color-surface-1);
     border-bottom: 1px solid var(--color-border);
   }

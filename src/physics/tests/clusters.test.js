@@ -1,7 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createWorld } from '../world.js';
-import { removeVoxel, updateMassProps, recomputeMassProps, voxelPos, pointVelocity, voxelKey } from '../clusters.js';
+import {
+  removeVoxel,
+  updateMassProps,
+  recomputeMassProps,
+  voxelPos,
+  pointVelocity,
+  voxelKey,
+} from '../clusters.js';
 import { MAT } from '../materials.js';
 import { v3, m3, quat } from '../math.js';
 import { box } from './helpers/scenes.js';
@@ -13,7 +20,9 @@ test('box mass properties match the continuous box', () => {
   const M = w.mats[MAT.SIL].rho * 24 * 8;
   relClose(c.M, M, 1e-14);
   closeVec(c.s, [3, 2, 1], 1e-12);
-  const a = 8, b = 6, d = 4;
+  const a = 8,
+    b = 6,
+    d = 4;
   relClose(c.Ib[0], (M * (b * b + d * d)) / 12, 1e-12);
   relClose(c.Ib[4], (M * (a * a + d * d)) / 12, 1e-12);
   relClose(c.Ib[8], (M * (a * a + b * b)) / 12, 1e-12);
@@ -28,7 +37,9 @@ test('incremental removal matches exact recompute; slots and occupancy stay cons
   const c = box(w, 5, 4, 3, MAT.SIL);
   for (const k of [0, 7, 13, 21, 40]) removeVoxel(w, c.voxels[k % c.voxels.length]);
   updateMassProps(w, c);
-  const s = Float64Array.from(c.s), I = Float64Array.from(c.Ib), M = c.M;
+  const s = Float64Array.from(c.s),
+    I = Float64Array.from(c.Ib),
+    M = c.M;
   recomputeMassProps(w, c);
   relClose(c.M, M, 1e-13);
   closeVec(c.s, s, 1e-12);
@@ -47,8 +58,11 @@ test('COM re-base keeps world positions and material velocities fixed', () => {
   const w = createWorld({ Omega: [1e-3, -2e-3, 5e-3] });
   const c = box(w, 4, 3, 2, MAT.SIL, [10, -5, 3]);
   quat.normalize(c.q, [0.9, 0.2, -0.3, 0.1]);
-  v3.set(c.wb, 0.01, 0.02, -0.03); v3.set(c.U, 0.1, 0, -0.05);
-  const V = w.voxels, gone = c.voxels[0], keep = c.voxels.slice(1);
+  v3.set(c.wb, 0.01, 0.02, -0.03);
+  v3.set(c.U, 0.1, 0, -0.05);
+  const V = w.voxels,
+    gone = c.voxels[0],
+    keep = c.voxels.slice(1);
   const before = keep.map((v) => {
     const p = voxelPos(new Float64Array(3), c, V, v);
     return [p, pointVelocity(new Float64Array(3), w, c, p)];

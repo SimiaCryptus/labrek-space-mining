@@ -16,7 +16,10 @@ test('Big Rocket: 50 kN on a bare regolith mount tears it off within 1 s', () =>
   let t = -1;
   for (let i = 0; i < 60; i++) {
     step(w, [{ voxel: mount, F: [5e4, 0, 0] }]);
-    if (V.cluster[mount] !== id) { t = i; break; }
+    if (V.cluster[mount] !== id) {
+      t = i;
+      break;
+    }
   }
   assert.ok(t >= 0, 'mount voxel should have detached');
   assert.ok(w.events.some((e) => e.type === 'fracture'));

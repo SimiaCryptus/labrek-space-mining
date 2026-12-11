@@ -16,9 +16,8 @@ let colorMode = 'material';
 let lastSnap = null;
 let gmul = 1;
 
-const { renderer, scene, camera, controls, applyPalette, setCameraMode, setReducedMotion, resize } = createRenderer(
-  $('view'),
-  {
+const { renderer, scene, camera, controls, applyPalette, setCameraMode, setReducedMotion, resize } =
+  createRenderer($('view'), {
     onContextLost() {
       pausedBeforeContextLoss = isPaused;
       $('webgl-banner')?.classList.remove('hidden');
@@ -30,8 +29,7 @@ const { renderer, scene, camera, controls, applyPalette, setCameraMode, setReduc
         setSimPaused(false);
       }
     },
-  }
-);
+  });
 
 const reducedMotionQuery = window.matchMedia?.('(prefers-reduced-motion: reduce)');
 if (reducedMotionQuery?.addEventListener) {
@@ -202,8 +200,7 @@ function updateBestDisplay() {
   const modeLabel = classicMode ? 'Classic 2D' : 'Signature 3D';
   const bestPanel = $('best-panel');
   if (bestPanel) {
-    bestPanel.textContent =
-      `mode ${modeLabel}\nmax Δv ${fmt(best.bestDv)} m/s\nmax fragments ${best.maxClusters}`;
+    bestPanel.textContent = `mode ${modeLabel}\nmax Δv ${fmt(best.bestDv)} m/s\nmax fragments ${best.maxClusters}`;
   }
   const welcomeBest = $('welcome-best');
   if (welcomeBest) {
@@ -236,7 +233,9 @@ function recordSessionStats(hud) {
 
 const worker = new Worker(new URL('./sim/worker.js', import.meta.url), { type: 'module' });
 worker.onerror = (e) => {
-  const msg = e.message || 'worker failed to load (missing vendor/simplex-noise? run node scripts/vendor.mjs)';
+  const msg =
+    e.message ||
+    'worker failed to load (missing vendor/simplex-noise? run node scripts/vendor.mjs)';
   console.error(msg);
   $('survey').textContent = 'Simulation error: ' + msg;
 };
@@ -654,7 +653,8 @@ function applySnap(s) {
   for (const ev of s.events) log(ev);
 }
 
-const fmt = (x, d = 3) => (Math.abs(x) >= 1e4 || (Math.abs(x) < 1e-2 && x !== 0) ? x.toExponential(d - 1) : x.toFixed(d));
+const fmt = (x, d = 3) =>
+  Math.abs(x) >= 1e4 || (Math.abs(x) < 1e-2 && x !== 0) ? x.toExponential(d - 1) : x.toFixed(d);
 function showHud(h) {
   $('insp').textContent =
     `cluster #${h.id}\nmass ${fmt(h.M)} kg\nvoxels ${h.n}\nradius ${fmt(h.rad)} m\n` +
@@ -668,7 +668,9 @@ function showSurvey(s) {
     `class ${s.cls}  seed ${s.seed}${s.classic ? '  [2D slice]' : ''}\nmass ${fmt(s.mass)} kg (${s.voxels} voxels)\n` +
     `dims ${s.dims.map((x) => x.toFixed(0)).join('×')} m\nspin ${(s.period / 3600).toFixed(2)} h\n` +
     `breakup ${(s.breakup / 3600).toFixed(2)} h\nescape ${fmt(s.escape * 100)} cm/s\n` +
-    Object.entries(s.materials).map(([k, v]) => `${k}: ${v}`).join('  ');
+    Object.entries(s.materials)
+      .map(([k, v]) => `${k}: ${v}`)
+      .join('  ');
 }
 function log(ev) {
   const div = document.createElement('div');

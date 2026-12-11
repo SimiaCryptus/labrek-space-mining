@@ -1,21 +1,21 @@
 {
-    "id": "labrek-space-mining",
-    "title": "Labrek Space Mining",
-    "category": "game",
-    "href": "index.html",
-    "readme": "README.md",
-    "thumbnail": "logo.svg",
-    "screenshots": [
-        "demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
-        "demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
-        "demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
-        "demo/series/03-impacts-and-overlays/screenshots/03-03-stress-and-vectors.png",
-        "demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
-        "demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png"
-    ],
-    "display": "catalog-display.js",
-    "section": "games",
-    "icon": "LS",
-    "launchLabel": "Play Labrek Space Mining",
-    "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart."
+  "id": "labrek-space-mining",
+  "title": "Labrek Space Mining",
+  "category": "game",
+  "href": "index.html",
+  "readme": "COGNOTIK.md",
+  "thumbnail": "logo.svg",
+  "screenshots": [
+    "demo/series/02-thrust-and-fracture/screenshots/02-02-rubble-engine-burn.png",
+    "demo/series/01-asteroid-survey/screenshots/04-04-contact-binary.png",
+    "demo/series/03-impacts-and-overlays/screenshots/02-02-dust-burst.png",
+    "demo/series/03-impacts-and-overlays/screenshots/03-03-stress-and-vectors.png",
+    "demo/series/02-thrust-and-fracture/screenshots/04-04-monolith-thrust.png",
+    "demo/series/04-gravity-classes-and-themes/screenshots/03-03-theme-synthwave.png"
+  ],
+  "display": "catalog-display.js",
+  "section": "games",
+  "icon": "LS",
+  "launchLabel": "Play Labrek Space Mining",
+  "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart."
 }

@@ -10,22 +10,36 @@ test('fnv1a reference values', () => {
 });
 
 test('createRng: same seed → same sequence; different seeds diverge', () => {
-  const a = createRng('labrek-001'), b = createRng('labrek-001'), c = createRng('labrek-002');
-  const sa = [], sb = [], sc = [];
-  for (let i = 0; i < 1000; i++) { sa.push(a()); sb.push(b()); sc.push(c()); }
+  const a = createRng('labrek-001'),
+    b = createRng('labrek-001'),
+    c = createRng('labrek-002');
+  const sa = [],
+    sb = [],
+    sc = [];
+  for (let i = 0; i < 1000; i++) {
+    sa.push(a());
+    sb.push(b());
+    sc.push(c());
+  }
   assert.deepEqual(sa, sb);
   assert.notDeepEqual(sa, sc);
-  const n1 = createRng(42), n2 = createRng(42);
+  const n1 = createRng(42),
+    n2 = createRng(42);
   for (let i = 0; i < 100; i++) assert.equal(n1(), n2());
 });
 
 test('createRng: range [0,1), roughly uniform', () => {
   const r = createRng('uniform');
-  const N = 100000, buckets = new Array(10).fill(0);
-  let sum = 0, min = 1, max = 0;
+  const N = 100000,
+    buckets = new Array(10).fill(0);
+  let sum = 0,
+    min = 1,
+    max = 0;
   for (let i = 0; i < N; i++) {
     const x = r();
-    sum += x; if (x < min) min = x; if (x > max) max = x;
+    sum += x;
+    if (x < min) min = x;
+    if (x > max) max = x;
     buckets[Math.floor(x * 10)]++;
   }
   assert.ok(min >= 0 && max < 1);
@@ -47,11 +61,15 @@ test('createRng: int and range helpers', () => {
 });
 
 test('raw generators are deterministic and in [0,1)', () => {
-  const m1 = mulberry32(123), m2 = mulberry32(123);
-  const s1 = sfc32(1, 2, 3, 4), s2 = sfc32(1, 2, 3, 4);
+  const m1 = mulberry32(123),
+    m2 = mulberry32(123);
+  const s1 = sfc32(1, 2, 3, 4),
+    s2 = sfc32(1, 2, 3, 4);
   for (let i = 0; i < 1000; i++) {
-    const a = m1(), b = s1();
-    assert.equal(a, m2()); assert.equal(b, s2());
+    const a = m1(),
+      b = s1();
+    assert.equal(a, m2());
+    assert.equal(b, s2());
     assert.ok(a >= 0 && a < 1 && b >= 0 && b < 1);
   }
 });
