@@ -104,11 +104,7 @@
             "craft": true,
             "strict": false,
             "snapshots": false,
-            "safeZones": [
-              "tiktok",
-              "reels",
-              "shorts"
-            ],
+            "safeZones": ["tiktok", "reels", "shorts"],
             "browserGpuMode": "auto",
             "includeUnmounted": false
           }

@@ -24,7 +24,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(96% 0.01 245);
 }
-[data-theme="mainMenu"] {
+[data-theme='mainMenu'] {
   --color-canvas: oklch(16% 0.025 252);
   --color-brand: oklch(74.214% 0.12971 238);
   --color-surface-1: oklch(21.5% 0.025 258);
@@ -74,7 +74,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(96% 0.01 245);
 }
-[data-theme="newGame"] {
+[data-theme='newGame'] {
   --color-canvas: oklch(92.803% 0.015 248);
   --color-brand: oklch(51.746% 0.14218 248);
   --color-surface-1: oklch(88.428% 0.015 254);
@@ -124,7 +124,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(18% 0.01 250);
 }
-[data-theme="hardcoreMode"] {
+[data-theme='hardcoreMode'] {
   --color-canvas: oklch(8% 0.005 260);
   --color-brand: oklch(89.91% 0.15992 95);
   --color-surface-1: oklch(14% 0.005 266);
@@ -174,7 +174,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(98.922% 0.00506 260);
 }
-[data-theme="synthwave"] {
+[data-theme='synthwave'] {
   --color-canvas: oklch(22% 0.09991 305);
   --color-brand: oklch(76.885% 0.1586 340);
   --color-surface-1: oklch(28% 0.09997 311);
@@ -224,7 +224,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(96% 0.00609 315);
 }
-[data-theme="hydroZone"] {
+[data-theme='hydroZone'] {
   --color-canvas: oklch(24.101% 0.10973 260);
   --color-brand: oklch(80.054% 0.14827 78);
   --color-surface-1: oklch(30.101% 0.10973 266);
@@ -274,7 +274,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(96% 0.00779 225);
 }
-[data-theme="jungleBiome"] {
+[data-theme='jungleBiome'] {
   --color-canvas: oklch(23.684% 0.06725 165);
   --color-brand: oklch(82% 0.14966 132);
   --color-surface-1: oklch(29.765% 0.0602 171);
@@ -324,7 +324,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(96% 0.01778 150);
 }
-[data-theme="questLog"] {
+[data-theme='questLog'] {
   --color-canvas: oklch(92% 0.042 64);
   --color-brand: oklch(46% 0.15 28);
   --color-surface-1: oklch(87% 0.042 70);
@@ -374,7 +374,7 @@
   --color-stress-mid: oklch(72% 0.16 55);
   --color-stress-over: oklch(18% 0.01976 45);
 }
-[data-theme="powerUp"] {
+[data-theme='powerUp'] {
   --color-canvas: oklch(92.092% 0.04 132);
   --color-brand: oklch(50.04% 0.13433 152);
   --color-surface-1: oklch(87.268% 0.04002 138);

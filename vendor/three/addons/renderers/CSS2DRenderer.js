@@ -1,58 +1,41 @@
-import {
-	Matrix4,
-	Object3D,
-	Vector2,
-	Vector3
-} from 'three';
+import { Matrix4, Object3D, Vector2, Vector3 } from 'three';
 
 class CSS2DObject extends Object3D {
+  constructor(element = document.createElement('div')) {
+    super();
 
-	constructor( element = document.createElement( 'div' ) ) {
+    this.isCSS2DObject = true;
 
-		super();
+    this.element = element;
 
-		this.isCSS2DObject = true;
+    this.element.style.position = 'absolute';
+    this.element.style.userSelect = 'none';
 
-		this.element = element;
+    this.element.setAttribute('draggable', false);
 
-		this.element.style.position = 'absolute';
-		this.element.style.userSelect = 'none';
+    this.center = new Vector2(0.5, 0.5); // ( 0, 0 ) is the lower left; ( 1, 1 ) is the top right
 
-		this.element.setAttribute( 'draggable', false );
+    this.addEventListener('removed', function () {
+      this.traverse(function (object) {
+        if (
+          object.element instanceof object.element.ownerDocument.defaultView.Element &&
+          object.element.parentNode !== null
+        ) {
+          object.element.remove();
+        }
+      });
+    });
+  }
 
-		this.center = new Vector2( 0.5, 0.5 ); // ( 0, 0 ) is the lower left; ( 1, 1 ) is the top right
+  copy(source, recursive) {
+    super.copy(source, recursive);
 
-		this.addEventListener( 'removed', function () {
+    this.element = source.element.cloneNode(true);
 
-			this.traverse( function ( object ) {
+    this.center = source.center;
 
-				if (
-					object.element instanceof object.element.ownerDocument.defaultView.Element &&
-					object.element.parentNode !== null
-				) {
-
-					object.element.remove();
-
-				}
-
-			} );
-
-		} );
-
-	}
-
-	copy( source, recursive ) {
-
-		super.copy( source, recursive );
-
-		this.element = source.element.cloneNode( true );
-
-		this.center = source.center;
-
-		return this;
-
-	}
-
+    return this;
+  }
 }
 
 //
@@ -64,175 +47,148 @@ const _a = new Vector3();
 const _b = new Vector3();
 
 class CSS2DRenderer {
+  constructor(parameters = {}) {
+    const _this = this;
 
-	constructor( parameters = {} ) {
+    let _width, _height;
+    let _widthHalf, _heightHalf;
+
+    const cache = {
+      objects: new WeakMap(),
+    };
+
+    const domElement =
+      parameters.element !== undefined ? parameters.element : document.createElement('div');
 
-		const _this = this;
+    domElement.style.overflow = 'hidden';
 
-		let _width, _height;
-		let _widthHalf, _heightHalf;
+    this.domElement = domElement;
 
-		const cache = {
-			objects: new WeakMap()
-		};
+    this.getSize = function () {
+      return {
+        width: _width,
+        height: _height,
+      };
+    };
 
-		const domElement = parameters.element !== undefined ? parameters.element : document.createElement( 'div' );
+    this.render = function (scene, camera) {
+      if (scene.matrixWorldAutoUpdate === true) scene.updateMatrixWorld();
+      if (camera.parent === null && camera.matrixWorldAutoUpdate === true)
+        camera.updateMatrixWorld();
 
-		domElement.style.overflow = 'hidden';
+      _viewMatrix.copy(camera.matrixWorldInverse);
+      _viewProjectionMatrix.multiplyMatrices(camera.projectionMatrix, _viewMatrix);
 
-		this.domElement = domElement;
+      renderObject(scene, scene, camera);
+      zOrder(scene);
+    };
 
-		this.getSize = function () {
+    this.setSize = function (width, height) {
+      _width = width;
+      _height = height;
 
-			return {
-				width: _width,
-				height: _height
-			};
+      _widthHalf = _width / 2;
+      _heightHalf = _height / 2;
 
-		};
+      domElement.style.width = width + 'px';
+      domElement.style.height = height + 'px';
+    };
 
-		this.render = function ( scene, camera ) {
+    function hideObject(object) {
+      if (object.isCSS2DObject) object.element.style.display = 'none';
 
-			if ( scene.matrixWorldAutoUpdate === true ) scene.updateMatrixWorld();
-			if ( camera.parent === null && camera.matrixWorldAutoUpdate === true ) camera.updateMatrixWorld();
+      for (let i = 0, l = object.children.length; i < l; i++) {
+        hideObject(object.children[i]);
+      }
+    }
 
-			_viewMatrix.copy( camera.matrixWorldInverse );
-			_viewProjectionMatrix.multiplyMatrices( camera.projectionMatrix, _viewMatrix );
+    function renderObject(object, scene, camera) {
+      if (object.visible === false) {
+        hideObject(object);
 
-			renderObject( scene, scene, camera );
-			zOrder( scene );
+        return;
+      }
 
-		};
+      if (object.isCSS2DObject) {
+        _vector.setFromMatrixPosition(object.matrixWorld);
+        _vector.applyMatrix4(_viewProjectionMatrix);
 
-		this.setSize = function ( width, height ) {
+        const visible =
+          _vector.z >= -1 && _vector.z <= 1 && object.layers.test(camera.layers) === true;
 
-			_width = width;
-			_height = height;
+        const element = object.element;
+        element.style.display = visible === true ? '' : 'none';
 
-			_widthHalf = _width / 2;
-			_heightHalf = _height / 2;
+        if (visible === true) {
+          object.onBeforeRender(_this, scene, camera);
 
-			domElement.style.width = width + 'px';
-			domElement.style.height = height + 'px';
+          element.style.transform =
+            'translate(' +
+            -100 * object.center.x +
+            '%,' +
+            -100 * object.center.y +
+            '%)' +
+            'translate(' +
+            (_vector.x * _widthHalf + _widthHalf) +
+            'px,' +
+            (-_vector.y * _heightHalf + _heightHalf) +
+            'px)';
 
-		};
+          if (element.parentNode !== domElement) {
+            domElement.appendChild(element);
+          }
 
-		function hideObject( object ) {
+          object.onAfterRender(_this, scene, camera);
+        }
 
-			if ( object.isCSS2DObject ) object.element.style.display = 'none';
+        const objectData = {
+          distanceToCameraSquared: getDistanceToSquared(camera, object),
+        };
 
-			for ( let i = 0, l = object.children.length; i < l; i ++ ) {
+        cache.objects.set(object, objectData);
+      }
 
-				hideObject( object.children[ i ] );
+      for (let i = 0, l = object.children.length; i < l; i++) {
+        renderObject(object.children[i], scene, camera);
+      }
+    }
 
-			}
+    function getDistanceToSquared(object1, object2) {
+      _a.setFromMatrixPosition(object1.matrixWorld);
+      _b.setFromMatrixPosition(object2.matrixWorld);
 
-		}
+      return _a.distanceToSquared(_b);
+    }
 
-		function renderObject( object, scene, camera ) {
+    function filterAndFlatten(scene) {
+      const result = [];
 
-			if ( object.visible === false ) {
+      scene.traverseVisible(function (object) {
+        if (object.isCSS2DObject) result.push(object);
+      });
 
-				hideObject( object );
+      return result;
+    }
 
-				return;
+    function zOrder(scene) {
+      const sorted = filterAndFlatten(scene).sort(function (a, b) {
+        if (a.renderOrder !== b.renderOrder) {
+          return b.renderOrder - a.renderOrder;
+        }
 
-			}
+        const distanceA = cache.objects.get(a).distanceToCameraSquared;
+        const distanceB = cache.objects.get(b).distanceToCameraSquared;
 
-			if ( object.isCSS2DObject ) {
+        return distanceA - distanceB;
+      });
 
-				_vector.setFromMatrixPosition( object.matrixWorld );
-				_vector.applyMatrix4( _viewProjectionMatrix );
+      const zMax = sorted.length;
 
-				const visible = ( _vector.z >= - 1 && _vector.z <= 1 ) && ( object.layers.test( camera.layers ) === true );
-
-				const element = object.element;
-				element.style.display = visible === true ? '' : 'none';
-
-				if ( visible === true ) {
-
-					object.onBeforeRender( _this, scene, camera );
-
-					element.style.transform = 'translate(' + ( - 100 * object.center.x ) + '%,' + ( - 100 * object.center.y ) + '%)' + 'translate(' + ( _vector.x * _widthHalf + _widthHalf ) + 'px,' + ( - _vector.y * _heightHalf + _heightHalf ) + 'px)';
-
-					if ( element.parentNode !== domElement ) {
-
-						domElement.appendChild( element );
-
-					}
-
-					object.onAfterRender( _this, scene, camera );
-
-				}
-
-				const objectData = {
-					distanceToCameraSquared: getDistanceToSquared( camera, object )
-				};
-
-				cache.objects.set( object, objectData );
-
-			}
-
-			for ( let i = 0, l = object.children.length; i < l; i ++ ) {
-
-				renderObject( object.children[ i ], scene, camera );
-
-			}
-
-		}
-
-		function getDistanceToSquared( object1, object2 ) {
-
-			_a.setFromMatrixPosition( object1.matrixWorld );
-			_b.setFromMatrixPosition( object2.matrixWorld );
-
-			return _a.distanceToSquared( _b );
-
-		}
-
-		function filterAndFlatten( scene ) {
-
-			const result = [];
-
-			scene.traverseVisible( function ( object ) {
-
-				if ( object.isCSS2DObject ) result.push( object );
-
-			} );
-
-			return result;
-
-		}
-
-		function zOrder( scene ) {
-
-			const sorted = filterAndFlatten( scene ).sort( function ( a, b ) {
-
-				if ( a.renderOrder !== b.renderOrder ) {
-
-					return b.renderOrder - a.renderOrder;
-
-				}
-
-				const distanceA = cache.objects.get( a ).distanceToCameraSquared;
-				const distanceB = cache.objects.get( b ).distanceToCameraSquared;
-
-				return distanceA - distanceB;
-
-			} );
-
-			const zMax = sorted.length;
-
-			for ( let i = 0, l = sorted.length; i < l; i ++ ) {
-
-				sorted[ i ].element.style.zIndex = zMax - i;
-
-			}
-
-		}
-
-	}
-
+      for (let i = 0, l = sorted.length; i < l; i++) {
+        sorted[i].element.style.zIndex = zMax - i;
+      }
+    }
+  }
 }
 
 export { CSS2DObject, CSS2DRenderer };

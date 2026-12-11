@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Thrust, Spin & Fracture",
         "subtitle": "Fire a bare 50 kN rocket into loose rubble, cut thrust, spin toward breakup, and compare against a solid monolith.",
-        "commands": [
-          "Mount 50 kN engine",
-          "Engine off",
-          "Spin up ×1.25"
-        ],
+        "commands": ["Mount 50 kN engine", "Engine off", "Spin up ×1.25"],
         "theme": "system"
       },
       "id": 1,
@@ -631,14 +627,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.62,
-          0.52
-        ],
-        "toNorm": [
-          0.42,
-          0.44
-        ],
+        "fromNorm": [0.62, 0.52],
+        "toNorm": [0.42, 0.44],
         "glideStartMs": 45506
       },
       "id": 23,

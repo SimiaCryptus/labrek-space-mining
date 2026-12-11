@@ -65,13 +65,7 @@
         "badge": "Episode 3",
         "title": "Impacts & Diagnostic Overlays",
         "subtitle": "Launch silicate boulders, eject microgravity dust plumes, inspect stress and vector overlays, and control time warp.",
-        "commands": [
-          "Throw boulder",
-          "Dust burst",
-          "1 / 2 / 4 / 6",
-          ", . Warp",
-          "Space"
-        ],
+        "commands": ["Throw boulder", "Dust burst", "1 / 2 / 4 / 6", ", . Warp", "Space"],
         "theme": "system"
       },
       "id": 1,
@@ -240,14 +234,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.62,
-          0.5
-        ],
-        "toNorm": [
-          0.4,
-          0.42
-        ],
+        "fromNorm": [0.62, 0.5],
+        "toNorm": [0.4, 0.42],
         "glideStartMs": 24545
       },
       "id": 9,

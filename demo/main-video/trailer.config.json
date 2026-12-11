@@ -19,11 +19,7 @@
     "eyebrow": "Cognotik Games",
     "title": "Labrek Space Mining",
     "subtitle": "3D microgravity asteroid physics, thrusters, impacts, and stress diagnostics.",
-    "badges": [
-      "3D Fracture Physics",
-      "Rubble, Ice & Metal",
-      "8 ThemeCAD Palettes"
-    ]
+    "badges": ["3D Fracture Physics", "Rubble, Ice & Metal", "8 ThemeCAD Palettes"]
   },
   "outro": {
     "durationSec": 3.8,

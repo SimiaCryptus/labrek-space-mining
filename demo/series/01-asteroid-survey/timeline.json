@@ -65,13 +65,7 @@
         "badge": "Episode 1",
         "title": "Asteroid Generation & Survey",
         "subtitle": "Generate deterministic 3D voxel asteroids across structural classes, orbit the body, and read live survey telemetry.",
-        "commands": [
-          "Seed",
-          "Class",
-          "Radius",
-          "Generate",
-          "Orbit / F"
-        ],
+        "commands": ["Seed", "Class", "Radius", "Generate", "Orbit / F"],
         "theme": "system"
       },
       "id": 1,
@@ -151,14 +145,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.66,
-          0.54
-        ],
-        "toNorm": [
-          0.32,
-          0.38
-        ],
+        "fromNorm": [0.66, 0.54],
+        "toNorm": [0.32, 0.38],
         "glideStartMs": 13065
       },
       "id": 5,
@@ -196,14 +184,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.36,
-          0.42
-        ],
-        "toNorm": [
-          0.58,
-          0.56
-        ],
+        "fromNorm": [0.36, 0.42],
+        "toNorm": [0.58, 0.56],
         "glideStartMs": 15968
       },
       "id": 6,
@@ -690,14 +672,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.64,
-          0.52
-        ],
-        "toNorm": [
-          0.36,
-          0.42
-        ],
+        "fromNorm": [0.64, 0.52],
+        "toNorm": [0.36, 0.42],
         "glideStartMs": 46116
       },
       "id": 24,

@@ -65,12 +65,7 @@
         "badge": "Episode 4",
         "title": "Gravity, Classes & Themes",
         "subtitle": "Compare stratified, cometary, and contact binary bodies, boost gravity to 100×, and switch ThemeCAD palettes live.",
-        "commands": [
-          "Stratified",
-          "Cometary",
-          "G× 100",
-          "Theme Picker"
-        ],
+        "commands": ["Stratified", "Cometary", "G× 100", "Theme Picker"],
         "theme": "system"
       },
       "id": 1,
@@ -136,14 +131,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.64,
-          0.5
-        ],
-        "toNorm": [
-          0.34,
-          0.42
-        ],
+        "fromNorm": [0.64, 0.5],
+        "toNorm": [0.34, 0.42],
         "glideStartMs": 13406
       },
       "id": 4,
@@ -782,14 +771,8 @@
         "tag": "canvas"
       },
       "data": {
-        "fromNorm": [
-          0.64,
-          0.52
-        ],
-        "toNorm": [
-          0.38,
-          0.44
-        ],
+        "fromNorm": [0.64, 0.52],
+        "toNorm": [0.38, 0.44],
         "glideStartMs": 47108
       },
       "id": 26,
