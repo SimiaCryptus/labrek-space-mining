@@ -22,5 +22,18 @@
   "section": "games",
   "icon": "LS",
   "launchLabel": "Play Labrek Space Mining",
-  "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart."
+  "pitch": "Build tumbling 3D asteroids of rubble, ice, or metal, then bolt on a rocket, spin them faster, or hurl boulders at them. Every block has real weight and grip—fire a rocket on loose rubble and it tears itself apart.",
+  "xr": {
+    "tier": "native-xr",
+    "modes": [
+      "immersive-ar",
+      "immersive-vr"
+    ],
+    "inputs": [
+      "hand-tracking",
+      "controllers",
+      "gaze-pinch"
+    ],
+    "comfort": "comfortable"
+  }
 }

@@ -774,15 +774,20 @@ addEventListener('keydown', (e) => {
   }
 });
 
-function frame() {
-  requestAnimationFrame(frame);
-  controls.update();
+let xrSession = null;
+let xrLastTime = performance.now();
+
+function frame(now = performance.now()) {
+  const dt = Math.min(0.05, (now - xrLastTime) / 1000);
+  xrLastTime = now;
+  if (controls.enabled) controls.update();
+  if (xrSession) xrSession.update(dt);
   renderer.render(scene, camera);
 }
 
 const initialSettings = readInitialUrlSettings();
 applySettingsToUi(initialSettings);
-frame();
+renderer.setAnimationLoop(frame);
 generate({ syncUrl: false });
 
 const bootParams = new URLSearchParams(window.location.search);
@@ -792,3 +797,51 @@ if (bypassWelcome) {
 } else {
   $('btn-play')?.focus();
 }
+
+// ---- WebXR (Lazy-loaded via CognotikXR) ----------------------------------
+async function enterLabrekXR(ctx = {}) {
+  const { CognotikXR } = await import('cognotik-xr');
+  closeWelcome();
+  const contentObjects = scene.children.filter((c) => !c.isLight && c.name !== 'cognotik-xr-root');
+  xrSession = await CognotikXR.start({
+    renderer,
+    scene,
+    camera,
+    controls,
+    contentObjects,
+    tabletopSizeMeters: 0.72,
+    tabletopHeightMeters: 1.05,
+    tabletopDistanceMeters: -0.82,
+    simulator: Boolean(ctx.simulator),
+    hud: {
+      controls: [
+        { id: 'pause', label: 'Play/Pause', onClick: () => setSimPaused(!isPaused) },
+        {
+          id: 'color',
+          label: 'Stress View',
+          onClick: () => {
+            colorMode = colorMode === 'material' ? 'stress' : 'material';
+            for (const v of views.values()) v.recolor(colorMode);
+          },
+        },
+        { id: 'gen', label: 'Regenerate', onClick: () => generate({ syncUrl: false }) },
+      ],
+    },
+    onSessionEnd: () => {
+      xrSession = null;
+    },
+  });
+  return xrSession;
+}
+
+if (window.CognotikGameBar && typeof window.CognotikGameBar.registerXR === 'function') {
+  window.CognotikGameBar.registerXR({
+    enter: enterLabrekXR,
+    exit: () => xrSession && xrSession.end(),
+  });
+}
+document.addEventListener('cognotik:xrrequest', (ev) => {
+  enterLabrekXR((ev && ev.detail) || {}).catch((err) =>
+    console.warn('[labrek-space-mining XR]', err)
+  );
+});
