@@ -1,6 +1,11 @@
 {
   "id": "labrek-space-mining",
   "title": "Labrek Space Mining",
+  "tags": [
+    "3D & Voxel",
+    "Educational",
+    "Creative & Sandbox"
+  ],
   "category": "game",
   "href": "index.html",
   "readme": "COGNOTIK.md",
